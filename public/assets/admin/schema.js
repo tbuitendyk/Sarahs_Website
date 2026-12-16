@@ -105,12 +105,21 @@ export const SECTIONS = [
     pageUrl: (b, slugify) => ((b.description || b.download || (b.downloads || []).some((d) => d && d.file)) ? `/books/${slugify(b.id || b.title)}.html` : null),
   },
   {
-    id: "blog", label: "Blog & reviews", kind: "list", key: "blog",
-    intro: "Blog posts and book reviews. The Blog page shows them newest date first, three in a row, with buttons for All, Blog and Book Reviews. Each one also gets its own page.",
+    id: "blog", label: "Blog and Reviews", kind: "list", key: "blog",
+    intro: "Blog posts and book reviews. The Blog and Reviews page shows them newest date first, three in a row, with buttons for All, Blog and Book Reviews and a search box. Each one also gets its own page.",
+    // Shown above the list, folded away until opened.
+    settings: {
+      key: "blog_page", label: "Page settings: the page’s name, “how my reviews and ratings work”, and the line under each review’s Info",
+      fields: [
+        { key: "title", label: "Page name (also used in the menu)", type: "string", help: "e.g. Blog and Reviews" },
+        { key: "reviews_intro", label: "How my reviews and ratings work", type: "rich", help: "Shown at the top of the page above the reviews. It’s left out when only Blog is chosen." },
+        { key: "rating_help", label: "Line under the Info on every review", type: "text", rows: 2, help: "Shown on each review that has ratings or Info, as a link to “How my reviews and ratings work”. Leave it empty to leave it out." },
+      ],
+    },
     addAt: "start",
     adds: [
       { label: "Write a new post", newItem: () => ({ type: "post", title: "New post", date: today(), body: "", slug: "" }) },
-      { label: "Write a book review", newItem: () => ({ type: "review", title: "", author: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", find_link: "", date: today(), body: "", slug: "" }) },
+      { label: "Write a book review", newItem: () => ({ type: "review", title: "", author: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", faith: "", youth_appropriate: "", find_link: "", date: today(), body: "", slug: "" }) },
     ],
     search: "Find a post or review by its title or author",
     summary: (p) => (p.type === "review" ? [p.title || "New book review", p.author ? `by ${p.author}` : ""].filter(Boolean).join(" ") : p.title),
@@ -121,6 +130,8 @@ export const SECTIONS = [
       { key: "content_rating", label: "Content Rating", type: "stars", showIf: isReview },
       { key: "content_notes", label: "Content Rating notes", type: "text", rows: 6, showIf: isReview, help: "Short notes shown under the Content Rating, one per line, e.g. “Romance: 5 (…)”." },
       { key: "personal_rating", label: "Personal Rating", type: "stars", showIf: isReview },
+      { key: "faith", label: "Info: Faith", type: "string", showIf: isReview, help: "Shown under the ratings, after “Info”." },
+      { key: "youth_appropriate", label: "Info: Youth Appropriate", type: "string", showIf: isReview },
       { key: "find_link", label: "Where to find the book (link)", type: "url", showIf: isReview, help: "Optional. Leave it empty and nothing shows on the website." },
       { key: "date", label: "Date", type: "date" },
       { key: "body", label: (p) => (p.type === "review" ? "Your review" : "Post"), type: "rich", help: RICH_HELP },

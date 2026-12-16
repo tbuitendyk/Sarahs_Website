@@ -563,7 +563,7 @@ const FILE_KINDS = { pdf: "PDF", doc: "Word document", docx: "Word document", ep
 function statsPageName(path) {
   const d = state.data || {};
   if (path === "/") return "Home page";
-  if (path === "/blog.html") return "Blog";
+  if (path === "/blog.html") return d.blog_page?.title || "Blog and Reviews";
   if (path === "/contact.html") return d.contact?.title || "Contact";
   if (path === "/in-progress.html") return d.progress?.title || "In Progress";
   const bm = path.match(/^\/blog\/([^/]+)\.html$/);
@@ -905,6 +905,13 @@ function renderMain(main) {
   if (sec.intro) parts.push(h("p", { class: "intro" }, sec.intro));
   if (sec.kind === "list") {
     if (!Array.isArray(state.data[sec.key])) state.data[sec.key] = [];
+    if (sec.settings) {
+      // Settings for the whole page (e.g. the Blog and Reviews page's name), folded away above the list.
+      const st = sec.settings;
+      const fold = h("details", { class: "list-settings" }, h("summary", {}, st.label));
+      fold.append(renderField(state.data, { key: st.key, label: "", type: "group", fields: st.fields }));
+      parts.push(fold);
+    }
     parts.push(listEditor(state.data[sec.key], sec, sec));
   } else if (sec.kind === "object") {
     let obj = state.data[sec.key];

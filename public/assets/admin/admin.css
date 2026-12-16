@@ -276,3 +276,7 @@ a { color: var(--gold-deep); }
 .star-preview .star { color: #dfd3bf; }
 .star-preview .star.full { color: #a86c10; }
 .star-preview .star.half { background: linear-gradient(90deg, #a86c10 50%, #dfd3bf 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.list-settings { margin: 0.5rem 0 1rem; }
+.list-settings > summary { cursor: pointer; font-weight: 600; color: var(--gold-deep); padding: 0.4rem 0; }
+.list-settings > .group { margin-top: 0.5rem; }
+.list-settings > .group > legend:empty { display: none; }

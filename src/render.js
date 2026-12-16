@@ -109,6 +109,7 @@ export class Site {
     this.contact = obj(c.contact);
     this.newsletter = obj(c.newsletter);
     this.progress = c.progress;
+    this.blogPage = obj(c.blog_page);
     this.posts = this.preparePosts(arr(c.blog));
     this.starCount = 0;
     this.pages = [];
@@ -117,6 +118,9 @@ export class Site {
   }
 
   warn(msg) { this.warnings.push(msg); }
+
+  // The Blog and Reviews page's name (also its menu label).
+  blogTitle() { return text(this.blogPage.title) || "Blog and Reviews"; }
 
   // Blog posts and book reviews (type "review"), newest date first, each with its own page at blog/<slug>.html.
   preparePosts(list) {
@@ -176,7 +180,7 @@ export class Site {
 
   // -- menu ------------------------------------------------------------------
   menu() {
-    const top = SPECIAL_MENU.map((m) => ({ ...m, children: [] }));
+    const top = SPECIAL_MENU.map((m) => ({ ...m, label: m.key === "blog" ? this.blogTitle() : m.label, children: [] }));
     const under = [];
     for (const pg of this.pages) {
       const where = squash(pg.menu);
@@ -653,6 +657,10 @@ ${indent(listing, 4)}
     }
     const personal = this.stars(post.personal_rating, "Personal Rating");
     if (personal) rows.push(`<div class="rating">\n  <dt>Personal Rating</dt>\n  <dd>${personal}</dd>\n</div>`);
+    // Info (Faith, Youth Appropriate) is under the ratings on the review's own page.
+    const info = notes ? [["Faith", post.faith], ["Youth Appropriate", post.youth_appropriate]]
+      .filter(([, v]) => text(v)).map(([k, v]) => `${k}: ${inline(text(v), "{P}")}`) : [];
+    if (info.length) rows.push(`<div class="rating rating-info">\n  <dt>Info</dt>\n  <dd><p class="rating-notes">${info.join("<br>\n")}</p></dd>\n</div>`);
     return rows.length ? `<dl class="ratings">\n${indent(rows.join("\n"), 2)}\n</dl>` : "";
   }
 
@@ -666,7 +674,8 @@ ${indent(listing, 4)}
 
   postCard(post, hidden) {
     const href = `{P}blog/${post.slug}.html`;
-    const attrs = `class="post-card ${post.review ? "is-review" : "is-post"}" data-type="${post.review ? "review" : "post"}"${hidden ? " hidden" : ""}`;
+    const words = [post.title, post.review ? text(post.author) : ""].join(" ").toLowerCase();
+    const attrs = `class="post-card ${post.review ? "is-review" : "is-post"}" data-type="${post.review ? "review" : "post"}" data-search="${esc(words)}"${hidden ? " hidden" : ""}`;
     if (post.review) {
       return `<li ${attrs}>\n` +
         `  <a class="cover-link" href="${href}" tabindex="-1" aria-hidden="true">\n${indent(this.reviewCover(post, true), 4)}\n  </a>\n` +
@@ -689,18 +698,29 @@ ${indent(listing, 4)}
   // opts.show ("posts" or "reviews") picks the starting filter; site.js switches it without reloading.
   blog_(p, opts = {}) {
     const show = opts.show === "posts" || opts.show === "reviews" ? opts.show : "all";
-    const wanted = (post) => show === "all" || post.review === (show === "reviews");
+    const q = text(opts.q).toLowerCase().slice(0, 100);
+    const found = (post) => !q || [post.title, post.review ? text(post.author) : ""].join(" ").toLowerCase().includes(q);
+    const wanted = (post) => (show === "all" || post.review === (show === "reviews")) && found(post);
     const filters = [["all", "All", "blog.html"], ["posts", "Blog", "blog.html?show=posts"], ["reviews", "Book Reviews", "blog.html?show=reviews"]]
       .map(([key, label, href]) => `  <a class="filter-btn" href="{P}${href}" data-show="${key}"${key === show ? ' aria-current="true"' : ""}>${label}</a>`);
     const visible = this.posts.filter(wanted).length;
     const parts = [];
     if (this.posts.length) {
-      parts.push('<nav class="post-filter" aria-label="Show">\n' + filters.join("\n") + "\n</nav>");
+      // Without JavaScript the search box is an ordinary form; site.js filters as you type.
+      const search = `<form class="post-search" action="{P}blog.html" method="get" role="search">\n` +
+        (show !== "all" ? `  <input type="hidden" name="show" value="${show}">\n` : "") +
+        `  <input type="search" name="q" value="${esc(opts.q || "")}" placeholder="Search by title or author" aria-label="Search by title or author">\n` +
+        '  <button type="submit" class="btn btn-outline">Search</button>\n</form>';
+      parts.push('<div class="post-tools">\n<nav class="post-filter" aria-label="Show">\n' + filters.join("\n") + "\n</nav>\n" + search + "\n</div>");
+      // How the reviews and ratings work: above the reviews, but not when only blog posts are shown.
+      const about = markdown(this.blogPage.reviews_intro, "{P}");
+      if (about) parts.push(`<div class="reviews-intro prose" id="about-reviews"${show === "posts" ? " hidden" : ""}>\n${about}\n</div>`);
       // (Not indented: with 160 reviews that would be most of the work of building this page.)
       parts.push('<ul class="post-grid">\n' + this.posts.map((post) => this.postCard(post, !wanted(post))).join("\n") + "\n</ul>");
     }
-    parts.push(`<p class="coming-soon post-empty"${visible ? " hidden" : ""}>Coming soon…</p>`);
-    const body = this.pageHero("Blog") + `
+    parts.push(`<p class="coming-soon post-empty"${visible || q ? " hidden" : ""}>Coming soon…</p>`);
+    parts.push(`<p class="post-none"${q && !visible ? "" : " hidden"}>Nothing matches your search.</p>`);
+    const body = this.pageHero(this.blogTitle()) + `
 
 <section class="section">
   <div class="wrap">
@@ -708,7 +728,7 @@ ${parts.join("\n")}
   </div>
 </section>
 `;
-    return this.shell({ p, title: "Blog", body, current: "blog", description: "News, writing updates and book reviews from author Sarah Buitendyk." });
+    return this.shell({ p, title: this.blogTitle(), body, current: "blog", description: "News, writing updates and book reviews from author Sarah Buitendyk." });
   }
 
   // One blog post or book review on its own page.
@@ -716,11 +736,15 @@ ${parts.join("\n")}
     const when = niceDate(post.date);
     const date = when ? `<p class="post-date"><time datetime="${esc(dateKey(post.date))}">${esc(when)}</time></p>` : "";
     const content = markdown(post.body, "{P}");
-    const back = `<p class="post-back"><a class="back-link" href="{P}blog.html${post.review ? "?show=reviews" : ""}">← Back to the blog</a></p>`;
+    const back = `<p class="post-back"><a class="back-link" href="{P}blog.html${post.review ? "?show=reviews" : ""}">← Back to ${esc(this.blogTitle())}</a></p>`;
     let inner;
     if (post.review) {
       const find = linkUrl(post.find_link, "{P}");
-      const details = [date, this.ratings(post, { notes: true }),
+      // The line about the rating system shows under the Info on reviews that have ratings or Info.
+      const rated = ["content_rating", "personal_rating", "content_notes", "faith", "youth_appropriate"].some((k) => text(post[k]));
+      const help = rated && text(this.blogPage.rating_help) && text(this.blogPage.reviews_intro)
+        ? `<p class="rating-help"><a href="{P}blog.html?show=reviews#about-reviews">${esc(text(this.blogPage.rating_help))}</a></p>` : "";
+      const details = [date, this.ratings(post, { notes: true }), help,
         find ? `<div class="btn-row"><a class="btn" href="${esc(find)}">Where to find the book</a></div>` : ""].filter(Boolean).join("\n");
       // Cover on the left; date, ratings, the link and then the review on the right (like a book's page).
       inner = '<div class="feature review-head">\n' +
@@ -862,7 +886,7 @@ ${indent(content + extra, 8)}
     const p = "../".repeat(depth);
     path = path.replace(/^\/+/, "").replace(/\.html$/, "");
     if (path === "" || path === "index") return { status: 200, html: this.home_(p) };
-    if (path === "blog") return { status: 200, html: this.blog_(p, { show: opts.show }) };
+    if (path === "blog") return { status: 200, html: this.blog_(p, { show: opts.show, q: opts.q }) };
     const pm = path.match(/^blog\/([a-z0-9-]+)$/);
     if (pm) {
       const post = this.posts.find((x) => x.slug === pm[1]);

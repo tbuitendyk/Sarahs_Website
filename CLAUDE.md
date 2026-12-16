@@ -76,18 +76,24 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   - The admin shows those boxes only when no book is chosen (`showIf` on group fields).
 - `contact`
 - `progress`: title, eyebrow and `items` (each with `show_bar` and `percent` 0–100)
-- `blog`: blog posts and book reviews (admin section "Blog & reviews"). Every entry has its own page at
+- `blog_page`: settings for the Blog and Reviews page, under "Page settings" at the top of the admin section.
+  - `title` (default "Blog and Reviews") is also the menu label, the page heading and the back link.
+  - `reviews_intro` is Markdown: Sarah's "how my reviews and ratings work", copied exactly from the Reader's Cove
+    sidebar. It shows above the grid as `#about-reviews`, but not when Blog is chosen (`site.js` toggles it).
+  - `rating_help` is shown under the Info on each review that has ratings or Info. It links to `#about-reviews`,
+    and only appears when `reviews_intro` is set.
+- `blog`: blog posts and book reviews (admin section "Blog and Reviews"). Every entry has its own page at
   `/blog/<slug>.html`.
   - **Common fields:** `type` (`post`, the default, or `review`), `title`, `date` (yyyy-mm-dd), `body` (Markdown),
     and `slug`.
     - The admin fills `slug` from the title on the first save (`fillPostSlugs`), so the address stays put.
     - `render.js` falls back to `slugify(title)` and de-duplicates.
   - **Review fields:** `author`, `cover`, `content_rating` and `personal_rating` (0–5 in halves, or "" for none),
-    `content_notes` (plain lines shown under the Content Rating, each through `inline()`), and `find_link` (no
-    button when empty).
+    `content_notes` (plain lines shown under the Content Rating, each through `inline()`), `faith` and
+    `youth_appropriate` (shown as "Info" under the ratings), and `find_link` (no button when empty).
   - **The Blog page** is a grid (3 / 2 / 1 columns) with All · Blog · Book Reviews filters.
-    - `?show=posts|reviews` is filtered by the server (cards get `hidden`); `site.js` switches instantly and updates
-      the address.
+    - `?show=posts|reviews` and `&q=` (search by title or author, using the card's `data-search`) are filtered by
+      the server (cards get `hidden`); `site.js` does both instantly and updates the address.
     - A review card shows only the cover, "Book Review", the title, the author, both ratings and Read more.
     - A post card shows the date, title, an excerpt and Read more.
   - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how half stars work.
@@ -98,6 +104,9 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - Covers are in `public/assets/images/reviews/`.
     - Ratings that weren't 0–5 in halves (4.64, 6, "3.5 – 4", emoji) kept Sarah's exact line. For Content it's in the
       notes; for Personal it's in the review text.
+    - "Info" sections moved into `faith`/`youth_appropriate`.
+    - The repeated "(If there is ever any confusion with my rating system check in my bio)" paragraph was removed
+      from 25 reviews, because `rating_help` now shows it.
 - `pages`: title, slug, menu (`main`, `under-my-books`, `no`), menu_position, body, book_list, list_id, hide_card_downloads, signup, unlock_box, subscribers_only, hidden…
   - `book_list` is `none`, one of the fixed lists (`my-books`, `anthologies`, `igs-files`, `subscribers`), or `own`.
     - `own` means the page has its own list, keyed `page:<list_id>`. `list_id` is set once, when `own` is first
@@ -164,7 +173,7 @@ Addresses:
 - `/` is home; `/blog.html`, `/contact.html` and `/in-progress.html` are built in.
 - `/<slug>.html` is a page.
 - `/books/<id>.html` is a book's page; it exists only if the book has a description or at least one download.
-- `/blog/<slug>.html` is a blog post or book review. `/blog.html?show=posts|reviews` opens the Blog page filtered.
+- `/blog/<slug>.html` is a blog post or book review. `/blog.html?show=posts|reviews&q=…` opens the Blog and Reviews page filtered.
 - `/files/<name>` serves an upload.
 
 Menu positions: Home 10, Blog 20, Contact 40, In Progress 50, About 30, My Books 60. Pages "under My Books" hang off the page with slug `books`.
@@ -185,7 +194,7 @@ Menu positions: Home 10, Blog 20, Contact 40, In Progress 50, About 30, My Books
   - **Content size:** about 440 KB with the 160 reviews.
     - Reading it takes about 1 ms. The whole Blog page takes about 4 ms, so keep the grid cheap: no `indent()` over
       it, and excerpts format only the start of a post.
-    - Undo & history keeps at most 250 versions (`trimHistory` in store.js), so 1 GB of KV can't fill up.
+    - Undo & history keeps at most 100 versions (`trimHistory` in store.js), so 1 GB of KV can't fill up.
     - `MAX_CONTENT_BYTES` is 2 MB.
 - **Test before committing:**
   - Run the dev server.
