@@ -2,7 +2,8 @@
 // for previews. The real site doesn't use this; Cloudflare runs functions/[[path]].js.
 // In the copy, nothing is sent to Kit (a practice script shows Kit's messages), any
 // subscriber password opens "Subscribers only" pages (they are saved as *.unlocked.html too),
-// and the comment form under posts and reviews only shows its thank-you message.
+// the comment form under posts and reviews only shows its thank-you message, and every page's
+// footer links to the practice admin.
 //
 //   node tools/export-static.mjs [output-folder] [content.json]
 //
@@ -37,6 +38,8 @@ const practice = (html, p) => {
     // Kit: never send anything from a preview
     .replace('<script src="https://f.convertkit.com/ckjs/ck.5.js" defer></script>', `<script src="${up}assets/preview/kit-practice.js" defer></script>`)
     .replace(/action="https:\/\/app\.kit\.com\/forms\/\d+\/subscriptions"/g, 'action="#"')
+    // A way into the practice admin, at the bottom of every page (the real site has no such link)
+    .replace(/(<p class="copyright">[^<]*<\/p>)/, `$1\n      <p class="copyright"><a href="${up}admin-login.html">Practice admin (preview only)</a></p>`)
     // Comments: never sent anywhere from a preview
     .replace(/<form class="comment-form" method="post" action="[^"]*">/, `<form class="comment-form" method="get" action="#" data-practice-message="${esc(thanks)}">`)
     .replace(/(<script src="[^"]*assets\/js\/site\.js" defer><\/script>)(?=[\s\S]*class="comment-form")/, `$1\n  <script src="${up}assets/preview/comments-practice.js" defer></script>`);
