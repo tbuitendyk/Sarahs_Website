@@ -82,6 +82,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   - `title` (default "Blog and Reviews") is also the menu label, the page heading and the back link.
   - `per_page` (default 10; empty or invalid means 10; 0 shows everything on one page) is how many cards each page
     of the grid shows. The admin's `upgradeContent` fills in 10 so the box isn't empty.
+  - `show_screen` (off unless true) adds the Movie & TV Reviews filter button, named `screen_label` (default
+    "Movie & TV Reviews"). Off: no button, `?show=movies` shows All, and movie/TV reviews still show under All.
   - `reviews_intro` is Markdown: Sarah's rating system, from the Reader's Cove sidebar.
     - It's its own page, `/ratings.html`, titled `rating_page_title` (default "My Rating System"). `ratings` is in
       `SPECIAL_SLUGS`.
@@ -89,16 +91,24 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
       `site.js` toggles it.
   - `rating_help` ("If you're confused with my rating system click here.") is shown under the Info on each review
     that has ratings or Info. It links to `/ratings.html`, and only appears when `reviews_intro` is set.
-- `blog`: blog posts and book reviews (admin section "Blog and Reviews"). Every entry has its own page at
-  `/blog/<slug>.html`.
-  - **Common fields:** `type` (`post`, the default, or `review`), `title`, `date` (yyyy-mm-dd), `body` (Markdown),
+- `blog`: blog posts, book reviews and movie/TV show reviews (admin section "Blog and Reviews"). Every entry has its
+  own page at `/blog/<slug>.html`.
+  - **Common fields:** `type` (`post`, the default; `review`, a book review; or `screen`, a movie or TV show review),
+    `title`, `date` (yyyy-mm-dd), `body` (Markdown),
     `slug` and `comments_off` (no comments section on that one).
     - The admin fills `slug` from the title on the first save (`fillPostSlugs`), so the address stays put.
     - `render.js` falls back to `slugify(title)` and de-duplicates.
   - **Review fields:** `author`, `cover`, `content_rating` and `personal_rating` (0–5 in halves, or "" for none),
     `content_notes` (plain lines shown under the Content Rating, each through `inline()`), `faith` and
     `youth_appropriate` (shown as "Info" under the ratings), and `find_link` (no button when empty).
-  - **The Blog page** is a grid (3 / 2 / 1 columns) with All · Blog · Book Reviews filters.
+  - **Movie/TV review fields** (`type: "screen"`): the same as a book review, but `screen_kind` (`movie`, the default,
+    or `tv`) and `year` (free text, e.g. "Season 2 (2021)", shown where a book shows "by" the author) instead of
+    `author`. `cover` is the poster. The page and card say "Movie Review" or "TV Show Review", and `find_link` is a
+    "Where to watch" button. In render.js, `post.review` / `post.screen` / `post.rated` (either) / `post.tv`, and
+    `postKind()`, `postByline()`, `postWords()` and `postShow()` hold the differences. Cards have
+    `data-type="screen"`; the filter is `?show=movies` (`TYPES` in site.js).
+  - **The Blog page** is a grid (3 / 2 / 1 columns) with All · Blog · Book Reviews filters (· Movie & TV Reviews
+    when `show_screen` is on).
     - `?show=posts|reviews` and `&q=` (search by title or author, using the card's `data-search`) are filtered by
       the server (cards get `hidden`); `site.js` does both instantly and updates the address.
     - **Page numbers:** `&page=N` shows that page of the matches (out of range is clamped). All cards are still in
@@ -224,7 +234,7 @@ Addresses:
 - `/` is home; `/blog.html`, `/contact.html` and `/in-progress.html` are built in.
 - `/<slug>.html` is a page.
 - `/books/<id>.html` is a book's page; it exists only if the book has a description or at least one download.
-- `/blog/<slug>.html` is a blog post or book review. `/blog.html?show=posts|reviews&q=…&page=N` opens the Blog and Reviews page filtered, on page N.
+- `/blog/<slug>.html` is a blog post or book review. `/blog.html?show=posts|reviews|movies&q=…&page=N` opens the Blog and Reviews page filtered, on page N.
 - `/files/<name>` serves an upload.
 
 Menu positions: Home 10, Blog 20, Contact 40, In Progress 50, About 30, My Books 60. Pages "under My Books" hang off the page with slug `books`.

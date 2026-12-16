@@ -271,6 +271,7 @@ a { color: var(--gold-deep); }
 .add-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .list-search { width: 100%; max-width: 32rem; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--white); }
 .badge-review { background: #f6ead2; color: #6e4a0e; }
+.badge-screen { background: #e4ebf3; color: #2d4a6b; }
 .stars-field { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .star-preview { display: inline-flex; gap: 2px; font-size: 1.35rem; line-height: 1; }
 .star-preview .star { color: #dfd3bf; }

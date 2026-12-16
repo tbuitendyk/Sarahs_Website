@@ -160,6 +160,17 @@ export class Site {
   // The rating system explanation has its own page (ratings.html), opened by a button on Blog and Reviews.
   ratingTitle() { return text(this.blogPage.rating_page_title) || "My Rating System"; }
   hasRatingPage() { return Boolean(text(this.blogPage.reviews_intro)); }
+  // The Movie & TV Reviews button on the Blog and Reviews page: off until Sarah switches it on.
+  screenButton() { return truthy(this.blogPage.show_screen ?? false); }
+  screenLabel() { return text(this.blogPage.screen_label) || "Movie & TV Reviews"; }
+  // What a post is called: its card's label and its page's small heading.
+  postKind(post) { return post.review ? "Book Review" : post.screen ? (post.tv ? "TV Show Review" : "Movie Review") : "Blog"; }
+  // The line under a review's title: "by" the author for a book; the year or season for a movie or show.
+  postByline(post) { return post.review ? (text(post.author) ? `by ${text(post.author)}` : "") : post.screen ? text(post.year) : ""; }
+  // Words the search box looks through: the title, and the author or year.
+  postWords(post) { return [post.title, post.rated ? (post.review ? text(post.author) : text(post.year)) : ""].join(" ").toLowerCase(); }
+  // Which Blog and Reviews filter a post belongs to (?show=…).
+  postShow(post) { return post.review ? "reviews" : post.screen ? "movies" : "posts"; }
   // How many posts and reviews each page of the Blog and Reviews page shows: 10 unless Sarah picks
   // another number; 0 shows them all on one page.
   perPage() {
@@ -174,13 +185,17 @@ export class Site {
   commentsAllowed(post) { return truthy(this.commentSettings.allow ?? true) && !truthy(post?.comments_off); }
   approveFirst() { return truthy(this.commentSettings.approve_first ?? true); }
 
-  // Blog posts and book reviews (type "review"), newest date first, each with its own page at blog/<slug>.html.
+  // Blog posts, book reviews (type "review") and movie or TV show reviews (type "screen"), newest date first,
+  // each with its own page at blog/<slug>.html. review / screen / rated (either kind of review) say which.
   preparePosts(list) {
     const posts = [];
     const seen = new Set();
     list.forEach((raw, order) => {
       if (!raw || typeof raw !== "object" || !text(raw.title)) return;
-      const post = { ...raw, title: text(raw.title), review: squash(raw.type) === "review", order };
+      const type = squash(raw.type);
+      const post = { ...raw, title: text(raw.title), review: type === "review", screen: type === "screen", order };
+      post.rated = post.review || post.screen;
+      post.tv = post.screen && squash(raw.screen_kind) === "tv";
       let slug = slugify(text(raw.slug) || post.title);
       while (seen.has(slug)) slug += "-2";
       seen.add(slug);
@@ -716,24 +731,27 @@ ${indent(listing, 4)}
     return rows.length ? `<dl class="ratings">\n${indent(rows.join("\n"), 2)}\n</dl>` : "";
   }
 
+  // A book's cover, or a movie's or show's poster; without a picture, a dark cover with the title.
   reviewCover(post, lazy) {
     if (text(post.cover)) {
-      return `<img class="cover" src="${esc(assetUrl(post.cover, "{P}"))}" alt="Cover of ${esc(post.title)}" width="663" height="1024"${lazy ? ' loading="lazy" decoding="async"' : ""}>`;
+      return `<img class="cover" src="${esc(assetUrl(post.cover, "{P}"))}" alt="${post.screen ? "Poster for" : "Cover of"} ${esc(post.title)}" width="663" height="1024"${lazy ? ' loading="lazy" decoding="async"' : ""}>`;
     }
+    const under = post.screen ? text(post.year) : text(post.author);
     return '<div class="cover-placeholder">\n' + `  <span class="ph-title">${esc(post.title)}</span>\n` +
-      (text(post.author) ? `  <span class="ph-author">${esc(post.author)}</span>\n` : "") + "</div>";
+      (under ? `  <span class="ph-author">${esc(under)}</span>\n` : "") + "</div>";
   }
 
   postCard(post, hidden) {
     const href = `{P}blog/${post.slug}.html`;
-    const words = [post.title, post.review ? text(post.author) : ""].join(" ").toLowerCase();
-    const attrs = `class="post-card ${post.review ? "is-review" : "is-post"}" data-type="${post.review ? "review" : "post"}" data-search="${esc(words)}"${hidden ? " hidden" : ""}`;
-    if (post.review) {
+    const type = post.review ? "review" : post.screen ? "screen" : "post";
+    const attrs = `class="post-card ${post.rated ? "is-review" : "is-post"}${post.screen ? " is-screen" : ""}" data-type="${type}" data-search="${esc(this.postWords(post))}"${hidden ? " hidden" : ""}`;
+    if (post.rated) {
+      const byline = this.postByline(post);
       return `<li ${attrs}>\n` +
         `  <a class="cover-link" href="${href}" tabindex="-1" aria-hidden="true">\n${indent(this.reviewCover(post, true), 4)}\n  </a>\n` +
-        '  <p class="post-kind">Book Review</p>\n' +
+        `  <p class="post-kind">${this.postKind(post)}</p>\n` +
         `  <h2 class="post-card-title"><a href="${href}">${esc(post.title)}</a></h2>\n` +
-        (text(post.author) ? `  <p class="post-card-author">by ${esc(post.author)}</p>\n` : "") +
+        (byline ? `  <p class="post-card-author">${esc(byline)}</p>\n` : "") +
         ((r) => (r ? r + "\n" : ""))(this.ratings(post)) +
         `  <div class="btn-row"><a class="btn btn-outline" href="${href}" aria-label="Read more: ${esc(post.title)}">Read more</a></div>\n</li>`;
     }
@@ -746,14 +764,17 @@ ${indent(listing, 4)}
       `  <div class="btn-row"><a class="btn btn-outline" href="${href}" aria-label="Read more: ${esc(post.title)}">Read more</a></div>\n</li>`;
   }
 
-  // The Blog page: every post and review as a grid, with All / Blog / Book Reviews buttons.
-  // opts.show ("posts" or "reviews") picks the starting filter; site.js switches it without reloading.
+  // The Blog page: every post and review as a grid, with All / Blog / Book Reviews buttons, and
+  // Movie & TV Reviews when Sarah has switched that button on.
+  // opts.show ("posts", "reviews" or "movies") picks the starting filter; site.js switches it without reloading.
   blog_(p, opts = {}) {
-    const show = opts.show === "posts" || opts.show === "reviews" ? opts.show : "all";
+    const buttons = [["all", "All", "blog.html"], ["posts", "Blog", "blog.html?show=posts"], ["reviews", "Book Reviews", "blog.html?show=reviews"]];
+    if (this.screenButton()) buttons.push(["movies", esc(this.screenLabel()), "blog.html?show=movies"]);
+    const show = buttons.some(([key]) => key !== "all" && key === opts.show) ? opts.show : "all";
     const q = text(opts.q).toLowerCase().slice(0, 100);
-    const found = (post) => !q || [post.title, post.review ? text(post.author) : ""].join(" ").toLowerCase().includes(q);
-    const wanted = (post) => (show === "all" || post.review === (show === "reviews")) && found(post);
-    const filters = [["all", "All", "blog.html"], ["posts", "Blog", "blog.html?show=posts"], ["reviews", "Book Reviews", "blog.html?show=reviews"]]
+    const found = (post) => !q || this.postWords(post).includes(q);
+    const wanted = (post) => (show === "all" || this.postShow(post) === show) && found(post);
+    const filters = buttons
       .map(([key, label, href]) => `  <a class="filter-btn" href="{P}${href}" data-show="${key}"${key === show ? ' aria-current="true"' : ""}>${label}</a>`);
     const visible = this.posts.filter(wanted).length;
     // Page numbers: only the wanted cards on this page are shown. site.js does the same without reloading.
@@ -818,17 +839,18 @@ ${indent(back, 4)}
     const when = niceDate(post.date);
     const date = when ? `<p class="post-date"><time datetime="${esc(dateKey(post.date))}">${esc(when)}</time></p>` : "";
     const content = markdown(post.body, "{P}");
-    const back = `<p class="post-back"><a class="back-link" href="{P}blog.html${post.review ? "?show=reviews" : ""}">← Back to ${esc(this.blogTitle())}</a></p>`;
+    const backTo = post.review ? "?show=reviews" : post.screen && this.screenButton() ? "?show=movies" : "";
+    const back = `<p class="post-back"><a class="back-link" href="{P}blog.html${backTo}">← Back to ${esc(this.blogTitle())}</a></p>`;
     let inner;
-    if (post.review) {
+    if (post.rated) {
       const find = linkUrl(post.find_link, "{P}");
       // The line about the rating system shows under the Info on reviews that have ratings or Info.
       const rated = ["content_rating", "personal_rating", "content_notes", "faith", "youth_appropriate"].some((k) => text(post[k]));
       const help = rated && text(this.blogPage.rating_help) && this.hasRatingPage()
         ? `<p class="rating-help"><a href="{P}ratings.html">${esc(smartQuotes(text(this.blogPage.rating_help)))}</a></p>` : "";
       const details = [date, this.ratings(post, { notes: true }), help,
-        find ? `<div class="btn-row"><a class="btn" href="${esc(find)}">Where to find the book</a></div>` : ""].filter(Boolean).join("\n");
-      // Cover on the left; date, ratings, the link and then the review on the right (like a book's page).
+        find ? `<div class="btn-row"><a class="btn" href="${esc(find)}">${post.screen ? "Where to watch" : "Where to find the book"}</a></div>` : ""].filter(Boolean).join("\n");
+      // Cover (or poster) on the left; date, ratings, the link and then the review on the right (like a book's page).
       inner = '<div class="feature review-head">\n' +
         `  <div class="feature-media">\n${indent(this.reviewCover(post, false), 4)}\n  </div>\n` +
         '  <div class="review-main">\n' +
@@ -838,9 +860,9 @@ ${indent(back, 4)}
     } else {
       inner = `<div class="prose post-body">\n${indent([date, content].filter(Boolean).join("\n"), 2)}\n</div>\n` + back;
     }
-    const lede = post.review && text(post.author) ? `by ${esc(post.author)}` : "";
+    const lede = esc(this.postByline(post));
     const comments = this.commentsSection(post, opts.comments);
-    const body = this.pageHero(post.title, post.review ? "Book Review" : "Blog", lede) + `
+    const body = this.pageHero(post.title, this.postKind(post), lede) + `
 
 <section class="section">
   <div class="wrap">

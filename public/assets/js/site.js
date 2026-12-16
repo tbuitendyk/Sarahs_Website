@@ -32,6 +32,9 @@
   if (!(per > 0)) per = 0;
   var show = "all";
   var page = 1;
+  // Which kind of card each button shows (Movie & TV Reviews only when Sarah has switched its button on).
+  var TYPES = { posts: "post", reviews: "review", movies: "screen" };
+  function hasButton(key) { return Boolean(bar.querySelector('a[data-show="' + key + '"]')); }
 
   // Reads show, q and page from the address (also when Back or Forward is pressed).
   function fromAddress() {
@@ -41,7 +44,7 @@
       if (i < 1) return;
       try { params[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, " ")); } catch (e) { /* ignore */ }
     });
-    show = params.show === "posts" || params.show === "reviews" ? params.show : "all";
+    show = TYPES[params.show] && hasButton(params.show) ? params.show : "all";
     page = Math.max(1, parseInt(params.page, 10) || 1);
     if (box) box.value = params.q || "";
   }
@@ -94,7 +97,7 @@
     var matches = [];
     for (var i = 0; i < cards.length; i++) {
       var type = cards[i].getAttribute("data-type");
-      var ok = (show === "all" || (show === "reviews" ? type === "review" : type === "post")) &&
+      var ok = (show === "all" || TYPES[show] === type) &&
         (!q || (cards[i].getAttribute("data-search") || "").indexOf(q) !== -1);
       if (ok) matches.push(cards[i]);
       else cards[i].hidden = true;

@@ -376,7 +376,8 @@ function listEditor(arr, cfg, sectionCfg) {
       else out.push(h("span", { class: "badge" }, item.menu === "under-my-books" ? "Under My Books" : "Main menu"));
     }
     if (sectionCfg?.id === "blog") {
-      out.push(h("span", { class: item.type === "review" ? "badge badge-review" : "badge" }, item.type === "review" ? "Book review" : "Blog post"));
+      const kind = item.type === "review" ? "Book review" : item.type === "screen" ? (item.screen_kind === "tv" ? "TV show review" : "Movie review") : "Blog post";
+      out.push(h("span", { class: item.type === "review" ? "badge badge-review" : item.type === "screen" ? "badge badge-screen" : "badge" }, kind));
       if (item.date) out.push(h("span", { class: "badge badge-muted" }, item.date));
     }
     return out;
@@ -406,7 +407,7 @@ function listEditor(arr, cfg, sectionCfg) {
       for (const f of cfg.fields) {
         const fieldEl = renderField(item, f, (key) => {
           if (key === "title" || cfg.summary) titleEl.textContent = summaryOf(item);
-          if (["show_on", "menu", "hidden", "date", "subscribers_only", "type"].includes(key)) badgeEl.replaceChildren(...badges(item));
+          if (["show_on", "menu", "hidden", "date", "subscribers_only", "type", "screen_kind"].includes(key)) badgeEl.replaceChildren(...badges(item));
           for (const [g, gEl] of conditional) gEl.hidden = !g.showIf(item);
         });
         if (f.showIf) { fieldEl.hidden = !f.showIf(item); conditional.push([f, fieldEl]); }
@@ -570,7 +571,7 @@ function statsPageName(path) {
   const bm = path.match(/^\/blog\/([^/]+)\.html$/);
   if (bm) {
     const post = (Array.isArray(d.blog) ? d.blog : []).find((x) => x && x.title && slugify(x.slug || x.title) === bm[1]);
-    return post ? (post.type === "review" ? `${post.title} (book review)` : post.title) : path;
+    return post ? (post.type === "review" ? `${post.title} (book review)` : post.type === "screen" ? `${post.title} (${post.screen_kind === "tv" ? "TV show" : "movie"} review)` : post.title) : path;
   }
   let m = path.match(/^\/books\/([^/]+)\.html$/);
   if (m) {
@@ -968,7 +969,7 @@ function commentsSection() {
   function card(c) {
     const post = postBySlug(c.slug);
     const where = post
-      ? h("a", { href: api.siteUrl(`/blog/${c.slug}.html#comments`), target: "_blank", rel: "noopener" }, `${post.type === "review" ? "Review" : "Post"}: ${post.title || c.slug} ↗`)
+      ? h("a", { href: api.siteUrl(`/blog/${c.slug}.html#comments`), target: "_blank", rel: "noopener" }, `${post.type === "review" || post.type === "screen" ? "Review" : "Post"}: ${post.title || c.slug} ↗`)
       : h("span", {}, `${c.slug} (this post isn’t on the website any more)`);
     const el = h("article", { class: `comment-card${c.status === "waiting" ? " is-waiting" : ""}` },
       h("p", { class: "comment-head" }, h("strong", {}, c.name), h("span", { class: "comment-when" }, when(c.created))),
@@ -1117,6 +1118,9 @@ function upgradeContent(data) {
     // 10 posts and reviews to a page, shown in the box so Sarah can see what it is.
     if (!data.blog_page || typeof data.blog_page !== "object" || Array.isArray(data.blog_page)) data.blog_page = {};
     if (data.blog_page.per_page === undefined) data.blog_page.per_page = 10;
+    // The Movie & TV Reviews button is off until Sarah ticks it; its name is filled in ready for then.
+    if (data.blog_page.show_screen === undefined) data.blog_page.show_screen = false;
+    if (data.blog_page.screen_label === undefined) data.blog_page.screen_label = "Movie & TV Reviews";
   }
   for (const p of Array.isArray(data?.pages) ? data.pages : []) {
     if (p && typeof p === "object" && p.book_list === "own" && !p.list_id) p.list_id = p.slug || "";
