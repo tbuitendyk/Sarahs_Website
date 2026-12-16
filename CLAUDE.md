@@ -78,10 +78,13 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
 - `progress`: title, eyebrow and `items` (each with `show_bar` and `percent` 0–100)
 - `blog_page`: settings for the Blog and Reviews page, under "Page settings" at the top of the admin section.
   - `title` (default "Blog and Reviews") is also the menu label, the page heading and the back link.
-  - `reviews_intro` is Markdown: Sarah's "how my reviews and ratings work", copied exactly from the Reader's Cove
-    sidebar. It shows above the grid as `#about-reviews`, but not when Blog is chosen (`site.js` toggles it).
-  - `rating_help` is shown under the Info on each review that has ratings or Info. It links to `#about-reviews`,
-    and only appears when `reviews_intro` is set.
+  - `reviews_intro` is Markdown: Sarah's rating system, from the Reader's Cove sidebar.
+    - It's its own page, `/ratings.html`, titled `rating_page_title` (default "My Rating System"). `ratings` is in
+      `SPECIAL_SLUGS`.
+    - A button on Blog and Reviews (`#rating-system-link`) opens it. The button is hidden when Blog is chosen, and
+      `site.js` toggles it.
+  - `rating_help` ("If you're confused with my rating system click here.") is shown under the Info on each review
+    that has ratings or Info. It links to `/ratings.html`, and only appears when `reviews_intro` is set.
 - `blog`: blog posts and book reviews (admin section "Blog and Reviews"). Every entry has its own page at
   `/blog/<slug>.html`.
   - **Common fields:** `type` (`post`, the default, or `review`), `title`, `date` (yyyy-mm-dd), `body` (Markdown),
@@ -107,6 +110,11 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - "Info" sections moved into `faith`/`youth_appropriate`.
     - The repeated "(If there is ever any confusion with my rating system check in my bio)" paragraph was removed
       from 25 reviews, because `rating_help` now shows it.
+    - **At Sarah's request, these typos were then corrected** (titles, slugs and picture names too):
+      - Hitler, Thief, Princess, Treader, Poppins, Devotions, Blue Sky, Sons of Day and Night, Hope’s, Melanie
+        Dickerson, profanity, gory;
+      - in the rating system: profanity, Steamy, Gory, NC-17.
+      - So those words no longer match the old blog word for word, on purpose.
 - `pages`: title, slug, menu (`main`, `under-my-books`, `no`), menu_position, body, book_list, list_id, hide_card_downloads, signup, unlock_box, subscribers_only, hidden…
   - `book_list` is `none`, one of the fixed lists (`my-books`, `anthologies`, `igs-files`, `subscribers`), or `own`.
     - `own` means the page has its own list, keyed `page:<list_id>`. `list_id` is set once, when `own` is first

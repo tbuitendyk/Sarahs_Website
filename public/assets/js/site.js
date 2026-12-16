@@ -20,7 +20,7 @@
   var cards = document.querySelectorAll(".post-card");
   var empty = document.querySelector(".post-empty");
   var none = document.querySelector(".post-none");
-  var about = document.getElementById("about-reviews");
+  var about = document.getElementById("rating-system-link");
   var form = document.querySelector(".post-search");
   var box = form ? form.querySelector("input[type=search]") : null;
   var hiddenShow = form ? form.querySelector("input[name=show]") : null;

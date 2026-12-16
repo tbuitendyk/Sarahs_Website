@@ -554,20 +554,12 @@ a:hover > .cover-placeholder { transform: translateY(-3px); }
 .post-search input[type=search]:focus { outline: 2px solid var(--gold-deep); outline-offset: 1px; }
 .post-search .btn { padding: 0.6rem 1rem; font-size: 0.72rem; }
 .post-none { text-align: center; color: var(--muted); font-style: italic; }
-/* How the reviews and ratings work (above the reviews) */
-.reviews-intro {
-  max-width: none;
-  background: var(--paper-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.75rem 2rem;
-  margin: 0 0 2.75rem;
-  columns: 2 22rem;
-  column-gap: 3rem;
-}
-.reviews-intro[hidden] { display: none; }
-.reviews-intro p { break-inside: avoid; margin: 0 0 1.1rem; font-size: 0.97rem; }
-@media (max-width: 560px) { .reviews-intro { padding: 1.25rem 1.1rem; } }
+/* The button to the rating system page, and that page */
+.rating-system-link { text-align: center; margin: -1.25rem 0 2.5rem; }
+.rating-system-link[hidden] { display: none; }
+.rating-system-link .btn { font-size: 0.72rem; padding: 0.6rem 1.4rem; }
+.rating-system { margin: 0 auto; }
+.rating-system ~ .post-back { max-width: var(--measure); margin-left: auto; margin-right: auto; }
 .filter-btn {
   font-family: var(--font-caps);
   font-size: 0.78rem;

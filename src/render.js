@@ -1,7 +1,7 @@
 // Builds every page of the website from the site content (what Sarah edits in /admin).
 // The same design as before; all words come from the content object.
 
-import { esc, text, assetUrl, linkUrl, inline, markdown } from "../public/assets/admin/markdown.js";
+import { esc, text, assetUrl, linkUrl, inline, markdown, smartQuotes } from "../public/assets/admin/markdown.js";
 
 const FONTS_BASE = "family=Cinzel:wght@400;600;700" +
   "&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500" +
@@ -15,7 +15,7 @@ const SPECIAL_MENU = [
   { key: "contact", href: "contact.html", label: "Contact", pos: 40 },
   { key: "in-progress", href: "in-progress.html", label: "In Progress", pos: 50 },
 ];
-export const SPECIAL_SLUGS = new Set(["index", "blog", "contact", "in-progress", "404", "books", "assets", "admin", "api", "files"]);
+export const SPECIAL_SLUGS = new Set(["index", "blog", "contact", "in-progress", "404", "books", "assets", "admin", "api", "files", "ratings"]);
 const BOOKS_PAGE = "books"; // the page whose menu item holds the "Under My Books" dropdown
 
 export const BOOK_LISTS = {
@@ -121,6 +121,9 @@ export class Site {
 
   // The Blog and Reviews page's name (also its menu label).
   blogTitle() { return text(this.blogPage.title) || "Blog and Reviews"; }
+  // The rating system explanation has its own page (ratings.html), opened by a button on Blog and Reviews.
+  ratingTitle() { return text(this.blogPage.rating_page_title) || "My Rating System"; }
+  hasRatingPage() { return Boolean(text(this.blogPage.reviews_intro)); }
 
   // Blog posts and book reviews (type "review"), newest date first, each with its own page at blog/<slug>.html.
   preparePosts(list) {
@@ -712,9 +715,10 @@ ${indent(listing, 4)}
         `  <input type="search" name="q" value="${esc(opts.q || "")}" placeholder="Search by title or author" aria-label="Search by title or author">\n` +
         '  <button type="submit" class="btn btn-outline">Search</button>\n</form>';
       parts.push('<div class="post-tools">\n<nav class="post-filter" aria-label="Show">\n' + filters.join("\n") + "\n</nav>\n" + search + "\n</div>");
-      // How the reviews and ratings work: above the reviews, but not when only blog posts are shown.
-      const about = markdown(this.blogPage.reviews_intro, "{P}");
-      if (about) parts.push(`<div class="reviews-intro prose" id="about-reviews"${show === "posts" ? " hidden" : ""}>\n${about}\n</div>`);
+      // A button to the rating system page: with the reviews, but not when only blog posts are shown.
+      if (this.hasRatingPage()) {
+        parts.push(`<p class="rating-system-link" id="rating-system-link"${show === "posts" ? " hidden" : ""}><a class="btn" href="{P}ratings.html">${esc(this.ratingTitle())}</a></p>`);
+      }
       // (Not indented: with 160 reviews that would be most of the work of building this page.)
       parts.push('<ul class="post-grid">\n' + this.posts.map((post) => this.postCard(post, !wanted(post))).join("\n") + "\n</ul>");
     }
@@ -731,6 +735,23 @@ ${parts.join("\n")}
     return this.shell({ p, title: this.blogTitle(), body, current: "blog", description: "News, writing updates and book reviews from author Sarah Buitendyk." });
   }
 
+  // The rating system page: Sarah's explanation of her Content and Personal ratings.
+  ratings_(p) {
+    const back = `<p class="post-back"><a class="back-link" href="{P}blog.html?show=reviews">← Back to ${esc(this.blogTitle())}</a></p>`;
+    const body = this.pageHero(this.ratingTitle(), this.blogTitle()) + `
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose rating-system">
+${indent(markdown(this.blogPage.reviews_intro, "{P}"), 6)}
+    </div>
+${indent(back, 4)}
+  </div>
+</section>
+`;
+    return this.shell({ p, title: this.ratingTitle(), body, current: "blog", description: plainText(this.blogPage.reviews_intro, 155) });
+  }
+
   // One blog post or book review on its own page.
   post_(post, p) {
     const when = niceDate(post.date);
@@ -742,8 +763,8 @@ ${parts.join("\n")}
       const find = linkUrl(post.find_link, "{P}");
       // The line about the rating system shows under the Info on reviews that have ratings or Info.
       const rated = ["content_rating", "personal_rating", "content_notes", "faith", "youth_appropriate"].some((k) => text(post[k]));
-      const help = rated && text(this.blogPage.rating_help) && text(this.blogPage.reviews_intro)
-        ? `<p class="rating-help"><a href="{P}blog.html?show=reviews#about-reviews">${esc(text(this.blogPage.rating_help))}</a></p>` : "";
+      const help = rated && text(this.blogPage.rating_help) && this.hasRatingPage()
+        ? `<p class="rating-help"><a href="{P}ratings.html">${esc(smartQuotes(text(this.blogPage.rating_help)))}</a></p>` : "";
       const details = [date, this.ratings(post, { notes: true }), help,
         find ? `<div class="btn-row"><a class="btn" href="${esc(find)}">Where to find the book</a></div>` : ""].filter(Boolean).join("\n");
       // Cover on the left; date, ratings, the link and then the review on the right (like a book's page).
@@ -887,6 +908,7 @@ ${indent(content + extra, 8)}
     path = path.replace(/^\/+/, "").replace(/\.html$/, "");
     if (path === "" || path === "index") return { status: 200, html: this.home_(p) };
     if (path === "blog") return { status: 200, html: this.blog_(p, { show: opts.show, q: opts.q }) };
+    if (path === "ratings" && this.hasRatingPage()) return { status: 200, html: this.ratings_(p) };
     const pm = path.match(/^blog\/([a-z0-9-]+)$/);
     if (pm) {
       const post = this.posts.find((x) => x.slug === pm[1]);
@@ -910,6 +932,7 @@ ${indent(content + extra, 8)}
     return ["index.html", "blog.html", "contact.html", "in-progress.html",
       ...this.pages.map((pg) => `${pg.slug}.html`),
       ...this.books.filter((b) => b.has_page).map((b) => `books/${b.id}.html`),
-      ...this.posts.map((post) => `blog/${post.slug}.html`)];
+      ...this.posts.map((post) => `blog/${post.slug}.html`),
+      ...(this.hasRatingPage() ? ["ratings.html"] : [])];
   }
 }

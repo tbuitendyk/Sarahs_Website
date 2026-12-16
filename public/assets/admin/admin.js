@@ -564,6 +564,7 @@ function statsPageName(path) {
   const d = state.data || {};
   if (path === "/") return "Home page";
   if (path === "/blog.html") return d.blog_page?.title || "Blog and Reviews";
+  if (path === "/ratings.html") return d.blog_page?.rating_page_title || "My Rating System";
   if (path === "/contact.html") return d.contact?.title || "Contact";
   if (path === "/in-progress.html") return d.progress?.title || "In Progress";
   const bm = path.match(/^\/blog\/([^/]+)\.html$/);
