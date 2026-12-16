@@ -12,33 +12,100 @@
   });
 })();
 
-// Blog and Reviews page: the All / Blog / Book Reviews buttons and the search box work together,
-// without reloading. Without JavaScript they are an ordinary link and form, handled by the server.
+// Blog and Reviews page: the All / Blog / Book Reviews buttons, the search box and the page numbers
+// work together, without reloading. Without JavaScript they are ordinary links and a form, handled
+// by the server (render.js builds the same page numbers).
 (function () {
   var bar = document.querySelector(".post-filter");
   if (!bar) return;
+  var tools = document.querySelector(".post-tools");
+  var grid = document.querySelector(".post-grid");
   var cards = document.querySelectorAll(".post-card");
   var empty = document.querySelector(".post-empty");
   var none = document.querySelector(".post-none");
   var about = document.getElementById("rating-system-link");
+  var pagerNav = document.querySelector(".pager");
   var form = document.querySelector(".post-search");
   var box = form ? form.querySelector("input[type=search]") : null;
   var hiddenShow = form ? form.querySelector("input[name=show]") : null;
-  var m = location.search.match(/[?&]show=(posts|reviews)\b/);
-  var show = m ? m[1] : "all";
+  var per = grid ? parseInt(grid.getAttribute("data-per-page"), 10) : 0;
+  if (!(per > 0)) per = 0;
+  var show = "all";
+  var page = 1;
 
-  function apply(remember) {
+  // Reads show, q and page from the address (also when Back or Forward is pressed).
+  function fromAddress() {
+    var params = {};
+    location.search.replace(/^\?/, "").split("&").forEach(function (pair) {
+      var i = pair.indexOf("=");
+      if (i < 1) return;
+      try { params[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, " ")); } catch (e) { /* ignore */ }
+    });
+    show = params.show === "posts" || params.show === "reviews" ? params.show : "all";
+    page = Math.max(1, parseInt(params.page, 10) || 1);
+    if (box) box.value = params.q || "";
+  }
+
+  function address(q, n) {
+    var parts = [];
+    if (show !== "all") parts.push("show=" + show);
+    if (q) parts.push("q=" + encodeURIComponent(q));
+    if (n > 1) parts.push("page=" + n);
+    return location.pathname + (parts.length ? "?" + parts.join("&") : "");
+  }
+
+  // The same rule as pageList() in render.js: always 7 places, with "…" (null) for gaps.
+  function pageList(cur, total) {
+    var list = [];
+    if (total <= 7) { for (var i = 1; i <= total; i++) list.push(i); return list; }
+    if (cur <= 4) return [1, 2, 3, 4, 5, null, total];
+    if (cur >= total - 3) return [1, null, total - 4, total - 3, total - 2, total - 1, total];
+    return [1, null, cur - 1, cur, cur + 1, null, total];
+  }
+
+  function buildPager(q, pages) {
+    if (!pagerNav) return;
+    pagerNav.hidden = pages < 2;
+    if (pages < 2) { pagerNav.innerHTML = ""; return; }
+    function words(arrow, word, after) {
+      return after ? '<span class="pager-word">' + word + '</span><span class="pager-arrow" aria-hidden="true">' + arrow + "</span>"
+        : '<span class="pager-arrow" aria-hidden="true">' + arrow + '</span><span class="pager-word">' + word + "</span>";
+    }
+    function step(n, cls, word, arrow, after, rel) {
+      if (n >= 1 && n <= pages) {
+        return '<a class="pager-btn ' + cls + '" href="' + address(q, n).replace(/&/g, "&amp;") + '" data-page="' + n +
+          '" rel="' + rel + '" aria-label="' + word + ' page">' + words(arrow, word, after) + "</a>";
+      }
+      return '<span class="pager-btn ' + cls + '" aria-disabled="true">' + words(arrow, word, after) + "</span>";
+    }
+    var html = [step(page - 1, "pager-prev", "Previous", "\u2190", false, "prev")];
+    pageList(page, pages).forEach(function (n) {
+      html.push(n === null ? '<span class="pager-gap" aria-hidden="true">\u2026</span>'
+        : '<a class="pager-btn pager-num" href="' + address(q, n).replace(/&/g, "&amp;") + '" data-page="' + n + '" aria-label="Page ' + n + '"' +
+          (n === page ? ' aria-current="page"' : "") + ">" + n + "</a>");
+    });
+    html.push(step(page + 1, "pager-next", "Next", "\u2192", true, "next"));
+    pagerNav.innerHTML = html.join("\n");
+  }
+
+  // how: "" (only show), "replace" (update the address) or "push" (a new step for the Back button).
+  function apply(how) {
     var q = box ? box.value.trim().toLowerCase() : "";
-    var shown = 0;
+    var matches = [];
     for (var i = 0; i < cards.length; i++) {
       var type = cards[i].getAttribute("data-type");
       var ok = (show === "all" || (show === "reviews" ? type === "review" : type === "post")) &&
         (!q || (cards[i].getAttribute("data-search") || "").indexOf(q) !== -1);
-      cards[i].hidden = !ok;
-      if (ok) shown++;
+      if (ok) matches.push(cards[i]);
+      else cards[i].hidden = true;
     }
-    if (empty) empty.hidden = shown > 0 || q !== "";
-    if (none) none.hidden = shown > 0 || q === "";
+    var pages = per ? Math.max(1, Math.ceil(matches.length / per)) : 1;
+    page = Math.min(Math.max(1, page), pages);
+    for (var k = 0; k < matches.length; k++) {
+      matches[k].hidden = per ? k < (page - 1) * per || k >= page * per : false;
+    }
+    if (empty) empty.hidden = matches.length > 0 || q !== "";
+    if (none) none.hidden = matches.length > 0 || q === "";
     if (about) about.hidden = show === "posts";
     var links = bar.querySelectorAll("a[data-show]");
     for (var j = 0; j < links.length; j++) {
@@ -46,11 +113,12 @@
       else links[j].removeAttribute("aria-current");
     }
     if (hiddenShow) hiddenShow.value = show;
-    if (remember && window.history && history.replaceState) {
-      var parts = [];
-      if (show !== "all") parts.push("show=" + show);
-      if (q) parts.push("q=" + encodeURIComponent(q));
-      try { history.replaceState(null, "", location.pathname + (parts.length ? "?" + parts.join("&") : "") + location.hash); } catch (e) { /* e.g. a saved copy */ }
+    buildPager(q, pages);
+    if (how && window.history && history.replaceState) {
+      try {
+        if (how === "push") history.pushState(null, "", address(q, page));
+        else history.replaceState(null, "", address(q, page) + location.hash);
+      } catch (e) { /* e.g. a saved copy */ }
     }
   }
 
@@ -59,18 +127,33 @@
     if (!a) return;
     e.preventDefault();
     show = a.getAttribute("data-show");
-    apply(true);
+    page = 1;
+    apply("replace");
   });
+  if (pagerNav) {
+    pagerNav.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a[data-page]") : null;
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      page = parseInt(a.getAttribute("data-page"), 10) || 1;
+      apply("push");
+      // Back to the top of the list, so the new page starts at its first card.
+      var top = (tools || grid).getBoundingClientRect().top + (window.pageYOffset || 0) - 16;
+      window.scrollTo(0, Math.max(0, top));
+    });
+  }
+  window.addEventListener("popstate", function () { fromAddress(); apply(""); });
   if (form) {
-    form.addEventListener("submit", function (e) { e.preventDefault(); apply(true); });
-    if (box) box.addEventListener("input", function () { apply(true); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); page = 1; apply("replace"); });
+    if (box) box.addEventListener("input", function () { page = 1; apply("replace"); });
     if (!hiddenShow) {
       hiddenShow = document.createElement("input");
       hiddenShow.type = "hidden"; hiddenShow.name = "show";
       form.insertBefore(hiddenShow, form.firstChild);
     }
   }
-  apply(false);
+  fromAddress();
+  apply("");
 })();
 
 // Comments: dates in the reader's own time zone (the page is made in UTC), and the

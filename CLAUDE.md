@@ -80,6 +80,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
 - `progress`: title, eyebrow and `items` (each with `show_bar` and `percent` 0–100)
 - `blog_page`: settings for the Blog and Reviews page, under "Page settings" at the top of the admin section.
   - `title` (default "Blog and Reviews") is also the menu label, the page heading and the back link.
+  - `per_page` (default 10; empty or invalid means 10; 0 shows everything on one page) is how many cards each page
+    of the grid shows. The admin's `upgradeContent` fills in 10 so the box isn't empty.
   - `reviews_intro` is Markdown: Sarah's rating system, from the Reader's Cove sidebar.
     - It's its own page, `/ratings.html`, titled `rating_page_title` (default "My Rating System"). `ratings` is in
       `SPECIAL_SLUGS`.
@@ -99,6 +101,12 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   - **The Blog page** is a grid (3 / 2 / 1 columns) with All · Blog · Book Reviews filters.
     - `?show=posts|reviews` and `&q=` (search by title or author, using the card's `data-search`) are filtered by
       the server (cards get `hidden`); `site.js` does both instantly and updates the address.
+    - **Page numbers:** `&page=N` shows that page of the matches (out of range is clamped). All cards are still in
+      the HTML (hidden), so `site.js` switches pages instantly, using `data-per-page` on the grid.
+      - The pager (`nav.pager`, below the grid) is built by `pager()` in render.js and again by `buildPager()` in
+        site.js. Keep their markup and `pageList()` rule the same: always 7 places, e.g. 1 … 7 8 9 … 16.
+      - Changing the filter or the search goes back to page 1. Page clicks use `pushState`, so the Back button
+        goes to the previous page; coming back from a review lands on the same page.
     - A review card shows only the cover, "Book Review", the title, the author, both ratings and Read more.
     - A post card shows the date, title, an excerpt and Read more.
   - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how half stars work.
@@ -216,7 +224,7 @@ Addresses:
 - `/` is home; `/blog.html`, `/contact.html` and `/in-progress.html` are built in.
 - `/<slug>.html` is a page.
 - `/books/<id>.html` is a book's page; it exists only if the book has a description or at least one download.
-- `/blog/<slug>.html` is a blog post or book review. `/blog.html?show=posts|reviews&q=…` opens the Blog and Reviews page filtered.
+- `/blog/<slug>.html` is a blog post or book review. `/blog.html?show=posts|reviews&q=…&page=N` opens the Blog and Reviews page filtered, on page N.
 - `/files/<name>` serves an upload.
 
 Menu positions: Home 10, Blog 20, Contact 40, In Progress 50, About 30, My Books 60. Pages "under My Books" hang off the page with slug `books`.

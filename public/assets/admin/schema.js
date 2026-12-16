@@ -109,9 +109,10 @@ export const SECTIONS = [
     intro: "Blog posts and book reviews. The Blog and Reviews page shows them newest date first, three in a row, with buttons for All, Blog and Book Reviews and a search box. Each one also gets its own page.",
     // Shown above the list, folded away until opened.
     settings: {
-      key: "blog_page", label: "Page settings: the page’s name, your rating system page, and the line under each review’s Info",
+      key: "blog_page", label: "Page settings: the page’s name, how many to a page, your rating system page, and the line under each review’s Info",
       fields: [
         { key: "title", label: "Page name (also used in the menu)", type: "string", help: "e.g. Blog and Reviews" },
+        { key: "per_page", label: "How many posts and reviews on each page", type: "number", min: 0, step: 1, help: "The rest go on page 2, 3 and so on, with page numbers under them. On a computer they’re three in a row, so 9, 12 or 15 fill every row. 0 shows them all on one page. Empty means 10." },
         { key: "rating_page_title", label: "Name of the rating system page (also its button)", type: "string", help: "e.g. My Rating System. The button is on the Blog and Reviews page, beside the reviews (not when only Blog is chosen)." },
         { key: "reviews_intro", label: "Rating system page: how my reviews and ratings work", type: "rich", help: "Its own page, so it isn’t in the way of the reviews. Leave it empty to have no rating system page or button." },
         { key: "rating_help", label: "Line under the Info on every review", type: "text", rows: 2, help: "Shown on each review that has ratings or Info, as a link to the rating system page. Leave it empty to leave it out." },

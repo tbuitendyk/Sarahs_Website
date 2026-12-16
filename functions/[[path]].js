@@ -75,7 +75,7 @@ export async function onRequest(context) {
     const subscriber = await auth.isSubscriber(request, env, site.subscriberPassword());
     const error = url.searchParams.get("wrong") === "1" ? "That password isn’t right. Please check your newsletter email and try again."
       : url.searchParams.get("wait") === "1" ? "Too many wrong passwords. Please wait 15 minutes, then try again." : "";
-    const opts = { subscriber, error, show: url.searchParams.get("show") || "", q: url.searchParams.get("q") || "" };
+    const opts = { subscriber, error, show: url.searchParams.get("show") || "", q: url.searchParams.get("q") || "", page: url.searchParams.get("page") || "" };
     const pm = path.match(/^\/blog\/([a-z0-9-]+)(?:\.html)?$/);
     if (pm) opts.comments = await commentsFor(env, site, pm[1], url);
     const { status, html, locked } = site.render(path, opts);

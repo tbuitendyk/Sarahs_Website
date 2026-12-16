@@ -97,6 +97,36 @@ export function formatName(file) {
   return FORMAT_NAMES[ext] || (ext ? ext.toUpperCase() : "File");
 }
 const arr = (v) => (Array.isArray(v) ? v : []);
+
+// "?show=reviews&page=2" from { show: "reviews", q: "", page: 2 } (empty values left out).
+function query(params) {
+  const s = Object.entries(params).filter(([, v]) => v !== "" && v != null).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
+  return s ? "?" + s : "";
+}
+// Which page numbers a pager shows: all of them up to 7; otherwise the first, the last and the ones
+// around the current page, with null for a "…" gap. Always 7 places, so the buttons don't jump about.
+// (site.js has the same rule.)
+function pageList(cur, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  if (cur <= 4) return [1, 2, 3, 4, 5, null, total];
+  if (cur >= total - 3) return [1, null, total - 4, total - 3, total - 2, total - 1, total];
+  return [1, null, cur - 1, cur, cur + 1, null, total];
+}
+// Previous · 1 2 3 … 16 · Next. href(n) gives page n's address. Hidden when there's only one page.
+// (site.js builds the same markup when the page changes without reloading.)
+function pager(page, pages, href) {
+  const words = (arrow, word, after) => (after ? `<span class="pager-word">${word}</span><span class="pager-arrow" aria-hidden="true">${arrow}</span>` : `<span class="pager-arrow" aria-hidden="true">${arrow}</span><span class="pager-word">${word}</span>`);
+  const step = (n, cls, word, arrow, after, rel) => (n >= 1 && n <= pages
+    ? `  <a class="pager-btn ${cls}" href="${esc(href(n))}" data-page="${n}" rel="${rel}" aria-label="${word} page">${words(arrow, word, after)}</a>`
+    : `  <span class="pager-btn ${cls}" aria-disabled="true">${words(arrow, word, after)}</span>`);
+  const items = [step(page - 1, "pager-prev", "Previous", "←", false, "prev")];
+  for (const n of pageList(page, pages)) {
+    items.push(n === null ? '  <span class="pager-gap" aria-hidden="true">…</span>'
+      : `  <a class="pager-btn pager-num" href="${esc(href(n))}" data-page="${n}" aria-label="Page ${n}"${n === page ? ' aria-current="page"' : ""}>${n}</a>`);
+  }
+  items.push(step(page + 1, "pager-next", "Next", "→", true, "next"));
+  return `<nav class="pager" aria-label="Pages"${pages > 1 ? "" : " hidden"}>\n${items.join("\n")}\n</nav>`;
+}
 // A reader's comment (plain text) as paragraphs: an empty line starts a new one, a single line break stays.
 function plainParagraphs(s) {
   return String(s ?? "").split(/\n\s*\n/).map((para) => para.trim()).filter(Boolean)
@@ -130,6 +160,14 @@ export class Site {
   // The rating system explanation has its own page (ratings.html), opened by a button on Blog and Reviews.
   ratingTitle() { return text(this.blogPage.rating_page_title) || "My Rating System"; }
   hasRatingPage() { return Boolean(text(this.blogPage.reviews_intro)); }
+  // How many posts and reviews each page of the Blog and Reviews page shows: 10 unless Sarah picks
+  // another number; 0 shows them all on one page.
+  perPage() {
+    const raw = this.blogPage.per_page;
+    const n = Math.floor(Number(raw));
+    if (raw === "" || raw === null || raw === undefined || !Number.isFinite(n) || n < 0) return 10;
+    return Math.min(n, 1000);
+  }
 
   // Comments (on unless switched off in the admin, or for one post). New ones wait for approval unless that's off.
   post(slug) { return this.posts.find((x) => x.slug === slug) || null; }
@@ -718,6 +756,17 @@ ${indent(listing, 4)}
     const filters = [["all", "All", "blog.html"], ["posts", "Blog", "blog.html?show=posts"], ["reviews", "Book Reviews", "blog.html?show=reviews"]]
       .map(([key, label, href]) => `  <a class="filter-btn" href="{P}${href}" data-show="${key}"${key === show ? ' aria-current="true"' : ""}>${label}</a>`);
     const visible = this.posts.filter(wanted).length;
+    // Page numbers: only the wanted cards on this page are shown. site.js does the same without reloading.
+    const per = this.perPage();
+    const pages = per ? Math.max(1, Math.ceil(visible / per)) : 1;
+    const page = Math.min(pages, Math.max(1, Math.floor(Number(opts.page)) || 1));
+    const first = (page - 1) * per;
+    let n = 0;
+    const onPage = (post) => {
+      if (!wanted(post)) return false;
+      const i = n++;
+      return !per || (i >= first && i < first + per);
+    };
     const parts = [];
     if (this.posts.length) {
       // Without JavaScript the search box is an ordinary form; site.js filters as you type.
@@ -731,7 +780,8 @@ ${indent(listing, 4)}
         parts.push(`<p class="rating-system-link" id="rating-system-link"${show === "posts" ? " hidden" : ""}><a class="btn" href="{P}ratings.html">${esc(this.ratingTitle())}</a></p>`);
       }
       // (Not indented: with 160 reviews that would be most of the work of building this page.)
-      parts.push('<ul class="post-grid">\n' + this.posts.map((post) => this.postCard(post, !wanted(post))).join("\n") + "\n</ul>");
+      parts.push(`<ul class="post-grid" data-per-page="${per}">\n` + this.posts.map((post) => this.postCard(post, !onPage(post))).join("\n") + "\n</ul>");
+      parts.push(pager(page, pages, (n) => "{P}blog.html" + query({ show: show === "all" ? "" : show, q, page: n > 1 ? n : "" })));
     }
     parts.push(`<p class="coming-soon post-empty"${visible || q ? " hidden" : ""}>Coming soon…</p>`);
     parts.push(`<p class="post-none"${q && !visible ? "" : " hidden"}>Nothing matches your search.</p>`);
@@ -970,7 +1020,7 @@ ${indent(content + extra, 8)}
     const p = "../".repeat(depth);
     path = path.replace(/^\/+/, "").replace(/\.html$/, "");
     if (path === "" || path === "index") return { status: 200, html: this.home_(p) };
-    if (path === "blog") return { status: 200, html: this.blog_(p, { show: opts.show, q: opts.q }) };
+    if (path === "blog") return { status: 200, html: this.blog_(p, { show: opts.show, q: opts.q, page: opts.page }) };
     if (path === "ratings" && this.hasRatingPage()) return { status: 200, html: this.ratings_(p) };
     const pm = path.match(/^blog\/([a-z0-9-]+)$/);
     if (pm) {

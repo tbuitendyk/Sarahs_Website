@@ -586,6 +586,44 @@ a:hover > .cover-placeholder { transform: translateY(-3px); }
   padding: 1.5rem 1.4rem 1.4rem;
 }
 .post-card[hidden] { display: none; }
+/* Page numbers under the grid: ‹ Previous  1 2 3 … 16  Next › */
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.45rem; margin: 3rem 0 0; }
+.pager[hidden] { display: none; }
+.pager-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding: 0 0.75rem;
+  font-family: var(--font-caps);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+a.pager-btn:hover { border-color: var(--gold-deep); color: var(--gold-deep); }
+a.pager-btn:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
+.pager-btn[aria-current] { background: var(--ink); color: var(--gold); border-color: var(--ink); }
+a.pager-btn[aria-current]:hover { color: var(--gold); border-color: var(--ink); }
+.pager-btn[aria-disabled] { color: var(--muted); opacity: 0.45; }
+.pager-prev { margin-right: 0.5rem; }
+.pager-next { margin-left: 0.5rem; }
+.pager-gap { min-width: 1.4rem; text-align: center; color: var(--muted); }
+.pager-arrow { font-family: Georgia, serif; font-size: 1.15rem; line-height: 1; letter-spacing: 0; position: relative; top: -0.12em; }
+@media (max-width: 560px) {
+  .pager { gap: 0.3rem; margin-top: 2.25rem; }
+  .pager-btn { min-width: 2.35rem; height: 2.35rem; padding: 0 0.5rem; font-size: 0.75rem; }
+  .pager-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pager-prev { margin-right: 0.25rem; }
+  .pager-next { margin-left: 0.25rem; }
+  .pager-gap { min-width: 1rem; }
+}
 .post-card .cover-link { display: block; width: 62%; max-width: 190px; margin: 0 auto 1.25rem; text-decoration: none; }
 .post-kind {
   font-family: var(--font-caps);

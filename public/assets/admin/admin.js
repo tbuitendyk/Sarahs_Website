@@ -151,7 +151,7 @@ function renderField(obj, f0, onAnyChange) {
       return fieldRow(f, ed, id);
     }
     case "number": {
-      const input = h("input", { id, type: "number", step: "any", value: val ?? "", oninput: (e) => set(e.target.value === "" ? "" : Number(e.target.value)) });
+      const input = h("input", { id, type: "number", step: f.step ? String(f.step) : "any", min: f.min !== undefined ? String(f.min) : null, value: val ?? "", oninput: (e) => set(e.target.value === "" ? "" : Number(e.target.value)) });
       return fieldRow(f, input, id);
     }
     case "percent": {
@@ -1114,6 +1114,9 @@ function upgradeContent(data) {
     if (!data.comments || typeof data.comments !== "object" || Array.isArray(data.comments)) data.comments = {};
     if (data.comments.allow === undefined) data.comments.allow = true;
     if (data.comments.approve_first === undefined) data.comments.approve_first = true;
+    // 10 posts and reviews to a page, shown in the box so Sarah can see what it is.
+    if (!data.blog_page || typeof data.blog_page !== "object" || Array.isArray(data.blog_page)) data.blog_page = {};
+    if (data.blog_page.per_page === undefined) data.blog_page.per_page = 10;
   }
   for (const p of Array.isArray(data?.pages) ? data.pages : []) {
     if (p && typeof p === "object" && p.book_list === "own" && !p.list_id) p.list_id = p.slug || "";
