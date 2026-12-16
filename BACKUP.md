@@ -22,6 +22,7 @@ Windows, or by double-clicking on a Mac.
 | Inside | What it is |
 | --- | --- |
 | `content.json` | All the words and settings: books, pages, blog posts, home page, newsletter settings… |
+| `comments.json` | Readers' comments on posts and reviews, with your replies (waiting ones too), once comments are switched on |
 | `files/` | Every picture and file uploaded in the admin |
 | `assets/` | The built-in pictures and downloads the content uses (covers, photos, Words of Love) |
 | `history/` | The earlier versions listed under **Undo & history** (kept 6 months on the site) |
@@ -136,7 +137,7 @@ Nothing to do. Now and then, glance at **Backups** in the admin.
   ```
 
   It shows the backup's date, asks you to confirm, then asks for the admin password. Then it puts back
-  every uploaded file and all the content. Whatever was on the site just before is kept under
+  every uploaded file, all the content, and the comments (in place of the comments on the site now). Whatever was on the site just before is kept under
   **Undo & history**, so a restore can itself be undone. It works with backups from the admin's
   **Download a backup now** too: copy the file to the NAS first.
 - **If the Cloudflare project itself is gone:** do [SETUP.md](SETUP.md) steps 1–5 again. The design
@@ -172,10 +173,12 @@ The files in `history/` are for reference. Open one in a text editor to read an 
 - **The list:** `list` is tab-separated `kind, size|-, path, url`, after the header line
   `# sarahs-books backup list 1`. `done?items=&bytes=` records a finished run.
 - **The key:** only its SHA-256 is stored, in KV `auth:backup_key`. The last run is kept in `meta:last-auto-backup`.
-- **Admin side:** `GET backup` (status), `POST backup/key`, `DELETE backup/key` and `PUT files/<name>`
-  (used by the restore script).
+- **Admin side:** `GET backup` (status), `POST backup/key`, `DELETE backup/key`, and `PUT files/<name>` and
+  `PUT comments` (used by the restore script; `PUT comments` replaces all comments in one batch).
 - **Code:** `src/backup.js` decides what a backup holds. Anything new that's saved in KV must be added to `collect()`.
 - **Visitor counts:** they live in D1 (`STATS`), not KV. `collect()` lists one `stats/visitors-YYYY-MM.csv` per month
   (`/api/backup/stats/YYYY-MM`). They aren't restored.
+- **Comments:** also in D1. `collect()` lists `comments.json` (`/api/backup/comments`, from `exportAll()` in
+  `src/comments.js`, without the sender codes) when `STATS` is bound. The restore script puts it back.
 - **Scripts:** the NAS scripts are POSIX `sh` and are tested with BusyBox (as on QNAP) and dash. They need
   only curl, tar and gzip.

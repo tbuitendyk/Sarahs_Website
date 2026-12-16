@@ -874,6 +874,148 @@ function backupsSection() {
   return wrap;
 }
 
+// ---------------------------------------------------------------- comments
+
+// The number of comments waiting, beside "Comments" in the sidebar.
+const commentBadge = h("span", { class: "nav-count", hidden: true });
+function showCommentCount(counts) {
+  const n = Number(counts?.waiting) || 0;
+  commentBadge.hidden = !n;
+  commentBadge.textContent = String(n);
+  commentBadge.setAttribute("aria-label", `${n} waiting`);
+}
+async function refreshCommentBadge() {
+  try {
+    const res = await api.commentCounts();
+    if (res.enabled) showCommentCount(res.counts);
+  } catch { /* the badge is only a reminder */ }
+}
+
+function postBySlug(slug) {
+  const posts = Array.isArray(state.data.blog) ? state.data.blog : [];
+  return posts.find((p) => p && typeof p === "object" && (p.slug || slugify(p.title)) === slug) || null;
+}
+
+function commentsSection() {
+  let status = "waiting";
+  let token = 0;
+  let counts = { waiting: 0, shown: 0 };
+  const msg = h("p", { class: "pic-status", role: "status", "aria-live": "polite" });
+  const body = h("div", { class: "comment-cards" }, h("p", {}, "Loading…"));
+  const bar = h("div", { class: "period", role: "group", "aria-label": "Which comments" });
+  const tabs = {};
+  for (const [value, label] of [["waiting", "Waiting for you"], ["shown", "On the website"]]) {
+    tabs[value] = h("button", { type: "button", class: "btn btn-small", "aria-pressed": String(value === status), onclick: () => {
+      status = value;
+      for (const [k, b] of Object.entries(tabs)) b.setAttribute("aria-pressed", String(k === status));
+      msg.textContent = "";
+      load();
+    } }, label);
+    bar.append(tabs[value]);
+  }
+  const tabLabels = () => {
+    tabs.waiting.textContent = `Waiting for you (${counts.waiting})`;
+    tabs.shown.textContent = `On the website (${counts.shown})`;
+  };
+  const wrap = h("div", { class: "comments-admin" }, bar, msg, body);
+
+  async function act(promise, done) {
+    try {
+      await promise;
+      msg.textContent = done;
+      await load();
+    } catch (err) {
+      msg.textContent = err.message;
+    }
+  }
+
+  function replyEditor(c, card) {
+    const id = nextId("reply");
+    const ta = h("textarea", { id, rows: "4", maxlength: "3000" });
+    ta.value = c.reply || "";
+    const box = h("div", { class: "reply-editor" },
+      h("label", { for: id, class: "field-label" }, "Your reply"),
+      ta,
+      h("p", { class: "help" }, c.status === "shown"
+        ? "Shown under the comment, as “Reply from” your author name (Site settings)."
+        : "Shown under the comment once the comment is on the website."),
+      h("div", { class: "pic-actions" },
+        h("button", { type: "button", class: "btn btn-small btn-primary", onclick: () =>
+          act(api.commentAction(c.id, "reply", ta.value), ta.value.trim() ? "Reply saved." : "Reply removed.") }, "Save reply"),
+        h("button", { type: "button", class: "btn btn-small", onclick: () => box.replaceWith(actionsFor(c, card)) }, "Cancel")));
+    return box;
+  }
+
+  function actionsFor(c, card) {
+    const row = h("div", { class: "pic-actions" });
+    if (c.status === "waiting") {
+      row.append(h("button", { type: "button", class: "btn btn-small btn-primary", onclick: () =>
+        act(api.commentAction(c.id, "show"), `${c.name}’s comment is on the website now.`) }, "Show on the website"));
+    }
+    row.append(h("button", { type: "button", class: "btn btn-small", onclick: () => {
+      const ed = replyEditor(c, card);
+      row.replaceWith(ed);
+      ed.querySelector("textarea").focus();
+    } }, c.reply ? "Change reply" : "Reply"));
+    if (c.status === "shown") {
+      row.append(h("button", { type: "button", class: "btn btn-small", onclick: () =>
+        act(api.commentAction(c.id, "hide"), `${c.name}’s comment is off the website (under Waiting for you).`) }, "Take off the website"));
+    }
+    row.append(confirmButton("Delete", "Click again to delete", () => act(api.deleteComment(c.id), "Comment deleted.")));
+    return row;
+  }
+
+  function card(c) {
+    const post = postBySlug(c.slug);
+    const where = post
+      ? h("a", { href: api.siteUrl(`/blog/${c.slug}.html#comments`), target: "_blank", rel: "noopener" }, `${post.type === "review" ? "Review" : "Post"}: ${post.title || c.slug} ↗`)
+      : h("span", {}, `${c.slug} (this post isn’t on the website any more)`);
+    const el = h("article", { class: `comment-card${c.status === "waiting" ? " is-waiting" : ""}` },
+      h("p", { class: "comment-head" }, h("strong", {}, c.name), h("span", { class: "comment-when" }, when(c.created))),
+      h("p", { class: "comment-where" }, "On ", where),
+      h("div", { class: "comment-body" }, c.body),
+      c.reply ? h("div", { class: "comment-reply-admin" }, h("p", { class: "comment-reply-label" }, `Your reply (${when(c.replied)})`), h("div", { class: "comment-body" }, c.reply)) : null);
+    el.append(actionsFor(c, el));
+    return el;
+  }
+
+  async function load() {
+    const mine = ++token;
+    let res;
+    try { res = await api.comments(status); } catch (err) {
+      if (mine === token) body.replaceChildren(h("p", { class: "error" }, err.message));
+      return;
+    }
+    if (mine !== token) return;
+    if (!res.enabled) {
+      bar.hidden = true;
+      body.replaceChildren(
+        h("p", { class: "backup-state warn" }, "Comments aren’t switched on yet."),
+        h("p", {}, "They need the same free database in Cloudflare as the visitor counts, set up once (step 9 in SETUP.md). Until then, posts and reviews show no comment form."));
+      return;
+    }
+    counts = res.counts || counts;
+    showCommentCount(counts);
+    tabLabels();
+    const list = res.comments || [];
+    const parts = [];
+    if (res.practice) parts.push(h("p", { class: "backup-state warn" }, "Practice comments, made up for the preview. The real admin shows what readers send."));
+    if (!list.length) {
+      parts.push(h("p", { class: "empty" }, status === "waiting" ? "No comments are waiting. New ones appear here." : "No comments are on the website yet."));
+    } else {
+      parts.push(...list.map(card));
+      if (status === "waiting" && list.length > 1) {
+        parts.push(h("div", { class: "pic-actions comment-bulk" },
+          confirmButton("Delete all waiting comments", `Click again to delete all ${list.length}`, () => act(api.deleteWaitingComments(), "All waiting comments deleted."))));
+      }
+    }
+    body.replaceChildren(...parts);
+  }
+
+  load();
+  return wrap;
+}
+
 function accountSection() {
   const ids = { cur: nextId("pw"), next: nextId("pw"), again: nextId("pw") };
   const msg = h("p", { class: "pic-status", "aria-live": "polite" });
@@ -904,15 +1046,15 @@ function renderMain(main) {
     sec.kind === "object" && sec.pageUrl ? h("a", { class: "btn btn-small", href: api.siteUrl(sec.pageUrl()), target: "_blank", rel: "noopener" }, "View on the website ↗") : null);
   const parts = [head];
   if (sec.intro) parts.push(h("p", { class: "intro" }, sec.intro));
+  if (sec.settings) {
+    // Settings for the whole section (e.g. the Blog and Reviews page's name), folded away at the top.
+    const st = sec.settings;
+    const fold = h("details", { class: "list-settings" }, h("summary", {}, st.label));
+    fold.append(renderField(state.data, { key: st.key, label: "", type: "group", fields: st.fields }));
+    parts.push(fold);
+  }
   if (sec.kind === "list") {
     if (!Array.isArray(state.data[sec.key])) state.data[sec.key] = [];
-    if (sec.settings) {
-      // Settings for the whole page (e.g. the Blog and Reviews page's name), folded away above the list.
-      const st = sec.settings;
-      const fold = h("details", { class: "list-settings" }, h("summary", {}, st.label));
-      fold.append(renderField(state.data, { key: st.key, label: "", type: "group", fields: st.fields }));
-      parts.push(fold);
-    }
     parts.push(listEditor(state.data[sec.key], sec, sec));
   } else if (sec.kind === "object") {
     let obj = state.data[sec.key];
@@ -925,6 +1067,7 @@ function renderMain(main) {
   else if (sec.kind === "history") parts.push(historySection());
   else if (sec.kind === "backups") parts.push(backupsSection());
   else if (sec.kind === "visitors") parts.push(visitorsSection());
+  else if (sec.kind === "comments") parts.push(commentsSection());
   else if (sec.kind === "account") parts.push(accountSection());
   main.replaceChildren(...parts);
   main.scrollTop = 0;
@@ -944,7 +1087,7 @@ function renderApp() {
       nav.querySelectorAll("a").forEach((a) => a.removeAttribute("aria-current"));
       e.currentTarget.setAttribute("aria-current", "page");
       renderMain(main);
-    } }, s.label)))));
+    } }, s.label, s.id === "comments" ? commentBadge : null)))));
 
   const top = h("header", { class: "topbar" },
     h("a", { class: "top-brand", href: api.siteUrl("/"), target: "_blank", rel: "noopener", title: "Open the website" },
@@ -962,9 +1105,16 @@ function renderApp() {
   app.replaceChildren(...[demo, top, h("div", { class: "layout" }, nav, main)].filter(Boolean));
   renderMain(main);
   refreshStatus();
+  refreshCommentBadge();
 }
 
 function upgradeContent(data) {
+  // Comments are on, and checked first, unless Sarah has switched that off.
+  if (data && typeof data === "object") {
+    if (!data.comments || typeof data.comments !== "object" || Array.isArray(data.comments)) data.comments = {};
+    if (data.comments.allow === undefined) data.comments.allow = true;
+    if (data.comments.approve_first === undefined) data.comments.approve_first = true;
+  }
   for (const p of Array.isArray(data?.pages) ? data.pages : []) {
     if (p && typeof p === "object" && p.book_list === "own" && !p.list_id) p.list_id = p.slug || "";
   }

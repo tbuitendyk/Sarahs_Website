@@ -19,7 +19,7 @@ Cloudflare Pages, free plan. There's no build step.
 
 ```
 functions/[[path]].js   Runs every request except /assets/* (see public/_routes.json): website pages,
-                        /files/*, /admin, /admin/login|logout, /api/admin/* and /api/backup/*
+                        /files/*, /comments/new, /admin, /admin/login|logout, /api/admin/* and /api/backup/*
 src/render.js           Builds each page from the content (the design's HTML). Pages are rendered per visit
 src/store.js            Cloudflare KV (bound as SITE): content, 180-day backups, uploads
 src/auth.js             Password check, signed session cookie, wrong-password limit, password change
@@ -27,6 +27,7 @@ src/admin-pages.js      Login page and admin shell HTML, plus the admin's securi
 src/defaults.js         Starting content, used only until the first save. Live content is in KV, NOT in this repo
 src/backup.js           What a backup holds (collect()), the read-only backup key, last-run status
 src/stats.js            Visitor counts in Cloudflare D1 (bound as STATS, optional): counting, the admin report, backup CSVs
+src/comments.js         Readers' comments, in the same D1 (STATS): spam checks, the admin's actions, backup and restore
 public/                 Static files (Pages output directory)
   assets/css, js, images, downloads   the website's design and built-in files
   assets/admin/         The admin editor (no libraries):
@@ -39,7 +40,8 @@ public/                 Static files (Pages output directory)
   _routes.json          /assets/css|js|images|admin are served directly; everything else (incl. downloads) goes to the function
 tools/dev-server.mjs    Local copy of Cloudflare (Node 18+), with KV kept in .dev/kv.json
 tools/export-static.mjs Saves a static copy of the site plus a practice admin, for previews
-                        (Kit replaced by tools/preview/kit-practice.js; locked pages get *.unlocked.html copies)
+                        (Kit replaced by tools/preview/kit-practice.js; locked pages get *.unlocked.html copies;
+                        the comment form only shows its thank-you message, via tools/preview/comments-practice.js)
 tools/nas/               NAS scripts (POSIX sh; tested with BusyBox and dash): backup, restore, qnap-install
                         (schedule via /etc/config/crontab), nas-check (prints the NAS's system and tools)
 SETUP.md                Launch checklist: Cloudflare, sarah.buitendyk.ca DNS, going back. For non-developers
@@ -53,9 +55,9 @@ ADMIN_PASSWORD=pick-a-test-password node tools/dev-server.mjs
 ```
 
 Then open http://localhost:8788 and http://localhost:8788/admin. Use `KV_FILE=memory` for a throwaway store.
-- **Local visitor counts:** they use `node:sqlite` (Node 22.13+) as a stand-in for D1, in `.dev/stats.sqlite`.
+- **Local visitor counts and comments:** they use `node:sqlite` (Node 22.13+) as a stand-in for D1, in `.dev/stats.sqlite`.
   - `STATS_FILE=<file>` picks another file.
-  - `STATS=off` runs without counting, like a site with no D1 binding.
+  - `STATS=off` runs without counting or comments, like a site with no D1 binding.
 - **Playwright and counting:** headless Playwright says "HeadlessChrome", so it isn't counted. Set a normal
   `userAgent` to test counting. Device emulation (e.g. `devices['iPhone 13']`) sends a real phone's user agent,
   so it is counted.
@@ -88,7 +90,7 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
 - `blog`: blog posts and book reviews (admin section "Blog and Reviews"). Every entry has its own page at
   `/blog/<slug>.html`.
   - **Common fields:** `type` (`post`, the default, or `review`), `title`, `date` (yyyy-mm-dd), `body` (Markdown),
-    and `slug`.
+    `slug` and `comments_off` (no comments section on that one).
     - The admin fills `slug` from the title on the first save (`fillPostSlugs`), so the address stays put.
     - `render.js` falls back to `slugify(title)` and de-duplicates.
   - **Review fields:** `author`, `cover`, `content_rating` and `personal_rating` (0–5 in halves, or "" for none),
@@ -115,6 +117,9 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
         Dickerson, profanity, gory;
       - in the rating system: profanity, Steamy, Gory, NC-17.
       - So those words no longer match the old blog word for word, on purpose.
+- `comments`: `allow` and `approve_first` (both on unless set to false; the admin's `upgradeContent` fills them in),
+  `heading` (default "Comments"), `intro` (optional line above the form, through `inline()`), `waiting_message` and
+  `posted_message` (the thank-you after sending, while it waits / when it shows straight away). See "Comments" below.
 - `pages`: title, slug, menu (`main`, `under-my-books`, `no`), menu_position, body, book_list, list_id, hide_card_downloads, signup, unlock_box, subscribers_only, hidden…
   - `book_list` is `none`, one of the fixed lists (`my-books`, `anthologies`, `igs-files`, `subscribers`), or `own`.
     - `own` means the page has its own list, keyed `page:<list_id>`. `list_id` is set once, when `own` is first
@@ -148,13 +153,14 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
 
 - The NAS pulls a backup nightly, over HTTPS. Cloudflare has no rsync/SSH, and the site never connects to the NAS.
 - `GET /api/backup/list` gives tab-separated `kind, size|-, path, url` after the header `# sarahs-books backup list 1`.
-  - Items: `README.txt`, `manifest.json`, `content.json`, `files/<name>` (uploads),
-    `assets/...` (the built-in files the content references, via `env.ASSETS`) and `history/*.json` (`backup:*` keys).
+  - Items: `README.txt`, `manifest.json`, `content.json`, `comments.json` (when D1 is bound), `files/<name>` (uploads),
+    `assets/...` (the built-in files the content references, via `env.ASSETS`), `history/*.json` (`backup:*` keys)
+    and `stats/visitors-YYYY-MM.csv`.
   - The script saves them as one `sarahs-books-YYYY-MM-DD_HHMMSS.tar.gz`. The admin's "Download a backup now" builds the same file in the browser.
 - Access is the backup key (`Authorization: Bearer sbk_…`, read-only) or an admin login.
   - Only the key's SHA-256 is stored, in `auth:backup_key`.
   - `list` records the start of a run and `done?items=&bytes=` records the finish, in `meta:last-auto-backup`. The admin warns after 3 days without one.
-- Restore (`tools/nas/sarahs-books-restore.sh`) logs in with the admin password. It does `PUT /api/admin/files/<name>` for each upload, then `PUT /api/admin/content`.
+- Restore (`tools/nas/sarahs-books-restore.sh`) logs in with the admin password. It does `PUT /api/admin/files/<name>` for each upload, then `PUT /api/admin/content`, then `PUT /api/admin/comments` (replaces all comments; a failure there is only a note).
 - **Anything new that's stored in KV must be added to `collect()` in `src/backup.js`**, and restored by the restore script if it's needed to rebuild the site.
 
 ## Visitor counts
@@ -174,6 +180,35 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   UTC hours and groups the series into the viewer's own days or months.
 - **Free D1:** 100,000 rows written a day; a page view writes about 2 rows.
 - **No cookies,** so no cookie banner is needed.
+
+## Comments
+
+- **Where:** `src/comments.js`, in the same D1 as the visitor counts (`STATS`). Without the binding, posts and reviews
+  show no comment form and the admin's Comments section says it isn't switched on (SETUP.md step 9).
+- **Table** `comments(id, slug, name, body, created, status 'waiting'|'shown', reply, replied, who)`, created on first use.
+  Comments are keyed by the post's `slug`, so changing a slug hides its comments (the slug's admin help says so).
+  `who` is an HMAC of the IP with a daily key, only for the rate limit; it's never sent to the admin or put in backups.
+- **On the website:** `functions` reads the approved comments for `/blog/<slug>.html` and passes
+  `opts.comments = { list, token, notice, error, draft }` to `post_()`, which adds `commentsSection()` after the post.
+  - Comments and replies are plain text: escaped, blank lines make paragraphs, single line breaks stay.
+  - Replies are labelled "Reply from" + `site.author`. `site.js` shows comment dates in the reader's time zone.
+- **Sending:** the form posts to `POST /comments/new` (slug, name, body, `t`, and `website`, a hidden box only robots fill).
+  - Checks: same-origin `Origin`; the post exists and allows comments; `t` is an HMAC-signed time from when the
+    page was made (3 seconds to 2 days old); name 1–60 and comment 1–3,000 characters after `cleanText()`;
+    3 comments per 10 minutes and 20 a day per sender; no new ones while 500 wait.
+  - A filled-in `website` box gets a normal-looking "sent" answer and nothing is stored.
+  - Success is a 303 to `/blog/<slug>.html?comment=waiting|shown#comments` (the thank-you message).
+  - Mistakes show the post again (`private, no-store`) with the message and what was typed; the textarea uses
+    `&#10;` for line breaks so page indenting can't change it.
+  - New comments wait unless `approve_first` is off. Sarah's own comments (admin cookie) show straight away.
+- **Admin:** the Comments section (after Blog and Reviews) has the settings fold, "Waiting for you" / "On the website",
+  and per comment Show on the website, Reply / Change reply, Take off the website and Delete, plus Delete all waiting.
+  These happen straight away, not through Save. The sidebar shows the waiting count.
+  - API (login; writes need `X-SB-Admin`): `GET comments?status=waiting|shown`, `GET comments?count=1`,
+    `POST comments/<id>` with `{action: "show"|"hide"|"reply", reply}`, `DELETE comments/<id>`,
+    `DELETE comments/waiting`, `PUT comments` (restore a `comments.json`).
+  - The practice admin (`api.js` demo) has three made-up comments.
+- **On the live site,** delete any test comments straight after testing.
 
 Rich-text fields are Markdown: `##` heading, `###` big line, `>` quote (verse style when its last line is a Bible reference such as "John 1:5"), lists, `**bold**`, `*italic*`, links.
 
@@ -254,5 +289,5 @@ This writes the site plus `admin-login.html` and `admin.html` (a practice admin 
     stars are empty.
   - The old blog's age categories (Middle Grade, Young Adult, General (Adult), New Adult) weren't carried over. A
     category field and filter were offered.
-- **Visitor counting is built, but not switched on.** It needs the D1 database and `STATS` binding from SETUP.md step 9.
+- **Visitor counting and comments are built, but not switched on.** They need the D1 database and `STATS` binding from SETUP.md step 9.
   The user can do that at launch or any time later.

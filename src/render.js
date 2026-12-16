@@ -97,6 +97,11 @@ export function formatName(file) {
   return FORMAT_NAMES[ext] || (ext ? ext.toUpperCase() : "File");
 }
 const arr = (v) => (Array.isArray(v) ? v : []);
+// A reader's comment (plain text) as paragraphs: an empty line starts a new one, a single line break stays.
+function plainParagraphs(s) {
+  return String(s ?? "").split(/\n\s*\n/).map((para) => para.trim()).filter(Boolean)
+    .map((para) => `<p>${esc(para).replace(/\n/g, "<br>\n")}</p>`).join("\n");
+}
 
 // ---------------------------------------------------------------- the site
 
@@ -110,6 +115,7 @@ export class Site {
     this.newsletter = obj(c.newsletter);
     this.progress = c.progress;
     this.blogPage = obj(c.blog_page);
+    this.commentSettings = obj(c.comments);
     this.posts = this.preparePosts(arr(c.blog));
     this.starCount = 0;
     this.pages = [];
@@ -124,6 +130,11 @@ export class Site {
   // The rating system explanation has its own page (ratings.html), opened by a button on Blog and Reviews.
   ratingTitle() { return text(this.blogPage.rating_page_title) || "My Rating System"; }
   hasRatingPage() { return Boolean(text(this.blogPage.reviews_intro)); }
+
+  // Comments (on unless switched off in the admin, or for one post). New ones wait for approval unless that's off.
+  post(slug) { return this.posts.find((x) => x.slug === slug) || null; }
+  commentsAllowed(post) { return truthy(this.commentSettings.allow ?? true) && !truthy(post?.comments_off); }
+  approveFirst() { return truthy(this.commentSettings.approve_first ?? true); }
 
   // Blog posts and book reviews (type "review"), newest date first, each with its own page at blog/<slug>.html.
   preparePosts(list) {
@@ -753,7 +764,7 @@ ${indent(back, 4)}
   }
 
   // One blog post or book review on its own page.
-  post_(post, p) {
+  post_(post, p, opts = {}) {
     const when = niceDate(post.date);
     const date = when ? `<p class="post-date"><time datetime="${esc(dateKey(post.date))}">${esc(when)}</time></p>` : "";
     const content = markdown(post.body, "{P}");
@@ -778,6 +789,7 @@ ${indent(back, 4)}
       inner = `<div class="prose post-body">\n${indent([date, content].filter(Boolean).join("\n"), 2)}\n</div>\n` + back;
     }
     const lede = post.review && text(post.author) ? `by ${esc(post.author)}` : "";
+    const comments = this.commentsSection(post, opts.comments);
     const body = this.pageHero(post.title, post.review ? "Book Review" : "Blog", lede) + `
 
 <section class="section">
@@ -785,8 +797,59 @@ ${indent(back, 4)}
 ${indent(inner, 4)}
   </div>
 </section>
-`;
+${comments}`;
     return this.shell({ p, title: post.title, body, current: "blog", description: plainText(post.body, 155) });
+  }
+
+  // Readers' comments under a post or review, then the form to leave one.
+  // c (from functions/[[path]].js, only when the site has the comments database):
+  //   { list: approved comments, token: the form's signed time, notice: "waiting" | "shown", error, draft: { name, body } }
+  commentsSection(post, c) {
+    if (!c || !this.commentsAllowed(post)) return "";
+    const s = this.commentSettings;
+    const list = arr(c.list).filter((cm) => cm && text(cm.name) && text(cm.body));
+    const author = text(this.settings.author) || "Sarah Buitendyk";
+    const items = list.map((cm) => {
+      const date = niceDate(text(cm.created).slice(0, 10));
+      const meta = `<p class="comment-meta"><span class="comment-name">${esc(cm.name)}</span>` +
+        (date ? ` <time class="comment-time" datetime="${esc(cm.created)}">${esc(date)}</time>` : "") + "</p>";
+      const reply = text(cm.reply) ? `\n  <div class="comment-reply">\n    <p class="comment-meta"><span class="comment-name">Reply from ${esc(author)}</span></p>\n` +
+        `    <div class="comment-text">\n${indent(plainParagraphs(cm.reply), 6)}\n    </div>\n  </div>` : "";
+      return `<li class="comment" id="comment-${Number(cm.id) || 0}">\n  ${meta}\n  <div class="comment-text">\n${indent(plainParagraphs(cm.body), 4)}\n  </div>${reply}\n</li>`;
+    });
+    const heading = text(s.heading) || "Comments";
+    const parts = [`<h2 class="section-title" id="comments-title">${esc(heading)}${list.length ? ` <span class="comment-count">(${list.length})</span>` : ""}</h2>`];
+    const notice = c.notice === "waiting" ? text(s.waiting_message) || "Thank you! Your comment will show here once it has been approved."
+      : c.notice === "shown" ? text(s.posted_message) || "Thank you for your comment!" : "";
+    if (notice && !c.error) parts.push(`<p class="comment-notice" role="status">${esc(notice)}</p>`);
+    if (items.length) parts.push(`<ol class="comment-list">\n${indent(items.join("\n"), 2)}\n</ol>`);
+    // What was typed comes back after a mistake. (Line breaks as &#10;, so indenting the page can't change it.)
+    const draft = obj(c.draft);
+    const intro = text(s.intro) ? `\n  <p class="comment-intro">${inline(text(s.intro), "{P}")}</p>` : "";
+    parts.push(`<form class="comment-form" method="post" action="{P}comments/new">
+  <h3 class="comment-form-title">Leave a comment</h3>${intro}
+  <input type="hidden" name="slug" value="${esc(post.slug)}">
+  <input type="hidden" name="t" value="${esc(text(c.token))}">
+  <p class="comment-hp" aria-hidden="true"><label>Leave this box empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+  <div class="comment-field">
+    <label for="comment-name">Your name</label>
+    <input id="comment-name" name="name" type="text" maxlength="60" required autocomplete="name" value="${esc(text(draft.name))}">
+  </div>
+  <div class="comment-field">
+    <label for="comment-body">Your comment</label>
+    <textarea id="comment-body" name="body" rows="6" maxlength="3000" required>${esc(text(draft.body)).replace(/\r?\n/g, "&#10;")}</textarea>
+  </div>${c.error ? `\n  <p class="comment-error" role="alert">${esc(c.error)}</p>` : ""}
+  <div class="btn-row"><button type="submit" class="btn">Post comment</button></div>${this.approveFirst() ? '\n  <p class="comment-small">Comments show here once they’ve been approved.</p>' : ""}
+</form>`);
+    return `
+<section class="section section-alt comments" id="comments" aria-labelledby="comments-title">
+  <div class="wrap">
+    <div class="comments-inner">
+${indent(parts.join("\n"), 6)}
+    </div>
+  </div>
+</section>
+`;
   }
 
   page_(pg, p, opts = {}) {
@@ -911,8 +974,8 @@ ${indent(content + extra, 8)}
     if (path === "ratings" && this.hasRatingPage()) return { status: 200, html: this.ratings_(p) };
     const pm = path.match(/^blog\/([a-z0-9-]+)$/);
     if (pm) {
-      const post = this.posts.find((x) => x.slug === pm[1]);
-      if (post) return { status: 200, html: this.post_(post, p) };
+      const post = this.post(pm[1]);
+      if (post) return { status: 200, html: this.post_(post, p, { comments: opts.comments }) };
     }
     if (path === "contact") return { status: 200, html: this.contact_(p) };
     if (path === "in-progress") return { status: 200, html: this.progress_(p) };

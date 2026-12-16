@@ -136,9 +136,25 @@ export const SECTIONS = [
       { key: "find_link", label: "Where to find the book (link)", type: "url", showIf: isReview, help: "Optional. Leave it empty and nothing shows on the website." },
       { key: "date", label: "Date", type: "date" },
       { key: "body", label: (p) => (p.type === "review" ? "Your review" : "Post"), type: "rich", help: RICH_HELP },
-      { key: "slug", label: "Web address name", type: "slug", help: "Used in this page’s address, e.g. my-first-post gives blog/my-first-post.html. Filled in from the title when you save. Don’t change it once people have the link." },
+      { key: "comments_off", label: (p) => (p.type === "review" ? "No comments on this review" : "No comments on this post"), type: "boolean", help: "Hides the comments and the comment form here. The comments are kept, and come back if you untick this." },
+      { key: "slug", label: "Web address name", type: "slug", help: "Used in this page’s address, e.g. my-first-post gives blog/my-first-post.html. Filled in from the title when you save. Don’t change it once people have the link (its comments are kept under this name too)." },
     ],
     pageUrl: (item, slugify) => `/blog/${slugify(item.slug || item.title)}.html`,
+  },
+  {
+    id: "comments", label: "Comments", kind: "comments",
+    intro: "What readers write under your blog posts and reviews. New comments wait here until you choose to show them on the website. What you do in this list happens straight away: there’s no need to press Save.",
+    settings: {
+      key: "comments", label: "Comment settings (press Save after changing them)",
+      fields: [
+        { key: "allow", label: "Let readers comment on blog posts and reviews", type: "boolean", help: "Untick to hide all comments and the comment form. The comments are kept, and come back if you tick it again." },
+        { key: "approve_first", label: "Check each comment before it shows on the website (recommended)", type: "boolean", help: "Untick and new comments show straight away. You can still take one off the website or delete it here." },
+        { key: "heading", label: "Heading above the comments", type: "string", help: "e.g. Comments" },
+        { key: "intro", label: "Words above the comment form (optional)", type: "text", rows: 2 },
+        { key: "waiting_message", label: "Thank-you message while a comment waits for you", type: "text", rows: 2, help: "Shown to the reader after they send a comment." },
+        { key: "posted_message", label: "Thank-you message when comments show straight away", type: "text", rows: 2, help: "Used when “Check each comment” is off." },
+      ],
+    },
   },
   {
     id: "pages", label: "Pages", kind: "list", key: "pages", fields: PAGE_FIELDS,

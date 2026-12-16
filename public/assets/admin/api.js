@@ -47,6 +47,11 @@ const realApi = {
   changePassword: (current, next) => call("POST", "password", { current, next }),
   backupStatus: () => call("GET", "backup"),
   stats: (from, to, by) => call("GET", `stats?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&by=${by}`),
+  comments: (status) => call("GET", `comments?status=${encodeURIComponent(status)}`),
+  commentCounts: () => call("GET", "comments?count=1"),
+  commentAction: (id, action, reply) => call("POST", `comments/${id}`, { action, reply }),
+  deleteComment: (id) => call("DELETE", `comments/${id}`),
+  deleteWaitingComments: () => call("DELETE", "comments/waiting"),
   createBackupKey: () => call("POST", "backup/key", {}),
   deleteBackupKey: () => call("DELETE", "backup/key"),
   async backupList() { return (await raw("/api/backup/list")).text(); },
@@ -61,6 +66,22 @@ function demoApi() {
   const files = [];
   const backups = [];
   let demoKey = null;
+  let comments = null;
+  const commentCounts = (list) => ({ waiting: list.filter((c) => c.status === "waiting").length, shown: list.filter((c) => c.status === "shown").length });
+  function practiceComments() {
+    if (comments) return comments;
+    const posts = Array.isArray(state?.data?.blog) ? state.data.blog : [];
+    const slug = (p) => p.slug || String(p.title || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const review = posts.find((p) => p && p.type === "review") || posts[0];
+    const post = posts.find((p) => p && p.type !== "review") || review;
+    const ago = (h) => new Date(Date.now() - h * 3600000).toISOString();
+    comments = !review ? [] : [
+      { id: 4, slug: slug(review), name: "Practice Reader", body: "This is a made-up comment, to show how new comments wait for you.\nTry “Show on the website”, “Reply” or “Delete”.", created: ago(2), status: "waiting", reply: "", replied: null },
+      { id: 3, slug: slug(post), name: "Another Reader", body: "A second made-up comment that's waiting.", created: ago(20), status: "waiting", reply: "", replied: null },
+      { id: 2, slug: slug(review), name: "Book Lover", body: "A made-up comment that's already on the website.", created: ago(72), status: "shown", reply: "And a made-up reply to it.", replied: ago(70) },
+    ];
+    return comments;
+  }
   const ready = fetch(window.SB_DEMO_CONTENT || "demo-content.json").then((r) => r.json()).then((d) => {
     state = { data: d, version: 1, savedAt: new Date().toISOString() };
   });
@@ -118,6 +139,24 @@ function demoApi() {
       ].map(([kind, item, n]) => ({ kind, item, n: Math.round(n * k) }));
       return { enabled: true, practice: true, by, series, top, since: from };
     },
+    // Made-up comments for the practice admin, on the first review and the first blog post.
+    async comments(status) {
+      await ready; await wait(150);
+      const list = practiceComments();
+      return { enabled: true, practice: true, counts: commentCounts(list), comments: list.filter((c) => c.status === status).sort((a, b) => (a.created < b.created ? 1 : -1)) };
+    },
+    async commentCounts() { await ready; return { enabled: true, counts: commentCounts(practiceComments()) }; },
+    async commentAction(id, action, reply) {
+      await wait();
+      const c = practiceComments().find((x) => x.id === id);
+      if (!c) throw new Error("That comment isn’t there any more.");
+      if (action === "show") c.status = "shown";
+      if (action === "hide") c.status = "waiting";
+      if (action === "reply") { c.reply = String(reply || "").trim(); c.replied = c.reply ? new Date().toISOString() : null; }
+      return { ok: true, comment: c };
+    },
+    async deleteComment(id) { await wait(); comments = practiceComments().filter((x) => x.id !== id); return { ok: true }; },
+    async deleteWaitingComments() { await wait(); comments = practiceComments().filter((x) => x.status !== "waiting"); return { ok: true }; },
     async backupStatus() { await wait(100); return { key: demoKey ? { created: demoKey } : null, lastFinished: null, lastStarted: null }; },
     async createBackupKey() { await wait(); demoKey = new Date().toISOString(); return { key: "sbk_PRACTICE-ONLY-this-is-not-a-real-key" }; },
     async deleteBackupKey() { await wait(); demoKey = null; return { ok: true }; },

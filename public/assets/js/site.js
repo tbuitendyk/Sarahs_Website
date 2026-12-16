@@ -72,3 +72,19 @@
   }
   apply(false);
 })();
+
+// Comments: dates in the reader's own time zone (the page is made in UTC), and the
+// Post comment button can only be pressed once.
+(function () {
+  var times = document.querySelectorAll("time.comment-time[datetime]");
+  for (var i = 0; i < times.length; i++) {
+    var d = new Date(times[i].getAttribute("datetime"));
+    if (!isNaN(d)) times[i].textContent = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  }
+  var form = document.querySelector(".comment-form");
+  if (!form) return;
+  form.addEventListener("submit", function () {
+    var button = form.querySelector("button[type=submit]");
+    if (button) setTimeout(function () { button.disabled = true; }, 0);
+  });
+})();

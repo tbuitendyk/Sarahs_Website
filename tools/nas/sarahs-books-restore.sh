@@ -4,7 +4,7 @@
 #   sh sarahs-books-restore.sh <backup .tar.gz file> <site address>
 #   e.g. sh sarahs-books-restore.sh /volume1/backups/sarahs-books/sarahs-books-2026-12-01_0215.tar.gz https://sarah.buitendyk.ca
 #
-# Asks for the admin password, then puts back every uploaded file and the content.
+# Asks for the admin password, then puts back every uploaded file, the content and the comments.
 # The content that was live just before is kept under "Undo & history" in the admin.
 # Works on a brand-new site too (set it up with SETUP.md first).
 
@@ -29,6 +29,7 @@ saved=$(sed -n 's/^  "savedAt": "\([^"]*\)".*/\1/p' "$WORK/content.json" | tail 
 nfiles=0
 [ -d "$WORK/files" ] && nfiles=$(find "$WORK/files" -type f | wc -l | tr -d ' ')
 echo "Backup: content saved ${saved:-(unknown date)}, with $nfiles uploaded file(s)."
+[ -s "$WORK/comments.json" ] && echo "It also has the comments (they replace the comments on the site now)."
 printf 'This replaces the content of %s with this backup. Continue? [y/N] ' "$SITE"
 read -r answer
 case "$answer" in y|Y|yes|YES) ;; *) echo "Nothing changed."; exit 0 ;; esac
@@ -59,5 +60,13 @@ if [ "$nfiles" -gt 0 ]; then
   done
 fi
 put content "$WORK/content.json" application/json || fail "couldn't put back the content"
+if [ -s "$WORK/comments.json" ]; then
+  if put comments "$WORK/comments.json" application/json; then
+    echo "  put back the comments"
+  else
+    echo "  NOTE: the comments weren't put back. Comments need the database from SETUP.md step 9;"
+    echo "        once it's on, run this restore again."
+  fi
+fi
 echo "Done: the content and $nfiles uploaded file(s) are back on $SITE."
 echo "The content that was there before is under Undo & history in the admin."

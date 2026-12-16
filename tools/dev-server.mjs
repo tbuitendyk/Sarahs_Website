@@ -3,7 +3,7 @@
 //   ADMIN_PASSWORD=choose-a-test-password node tools/dev-server.mjs   (or: npm run dev)
 //   then open http://localhost:8788 and http://localhost:8788/admin
 //
-// Saved content and uploads are kept in .dev/kv.json, and visitor counts in .dev/stats.sqlite (not part of the site).
+// Saved content and uploads are kept in .dev/kv.json, and visitor counts and comments in .dev/stats.sqlite (not part of the site).
 // KV_FILE=memory keeps both in memory only (STATS_FILE=<file> picks the counts file). STATS=off runs without visitor counting, like a site whose
 // Cloudflare setup has no STATS database yet. Visitor counting needs Node 22.13 or newer (node:sqlite).
 
@@ -102,7 +102,7 @@ class LocalStatement {
     const st = this.db.prepare(this.sql);
     if (/^\s*(SELECT|WITH)\b/i.test(this.sql)) return { success: true, results: st.all(...this.args).map((r) => ({ ...r })), meta: {} };
     const r = st.run(...this.args);
-    return { success: true, results: [], meta: { changes: Number(r.changes) } };
+    return { success: true, results: [], meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } };
   }
   async run() { return this.execute(); }
   async all() { return this.execute(); }

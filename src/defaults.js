@@ -93,6 +93,14 @@ export default {
       }
     ]
   },
+  "comments": {
+    "allow": true,
+    "approve_first": true,
+    "heading": "Comments",
+    "intro": "",
+    "waiting_message": "Thank you! Your comment will show here once it has been approved.",
+    "posted_message": "Thank you for your comment!"
+  },
   "blog_page": {
     "title": "Blog and Reviews",
     "rating_page_title": "My Rating System",

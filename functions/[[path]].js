@@ -3,13 +3,14 @@
 //   /, /about.html, /books/igs-1.html ...   website pages, built from the saved content
 //   /files/<name>                           pictures and files uploaded in the admin
 //   /subscribers/unlock                     checks the subscriber password, then goes back to the page
+//   /comments/new                           a reader's comment on a blog post or review (src/comments.js)
 //   /admin                                  login page, or the editor once logged in
 //   /admin/login, /admin/logout             log in / out
 //   /api/admin/...                          what the editor uses to load and save (login required)
 //   /api/backup/...                         full backups for the NAS (backup key or admin login; read only)
 //
 // Needs: a KV namespace bound as SITE, and an ADMIN_PASSWORD secret (see SETUP.md).
-// Optional: a D1 database bound as STATS for the admin's visitor counts (src/stats.js).
+// Optional: a D1 database bound as STATS for the admin's visitor counts (src/stats.js) and comments (src/comments.js).
 
 import { Site } from "../src/render.js";
 import * as store from "../src/store.js";
@@ -17,6 +18,7 @@ import * as auth from "../src/auth.js";
 import { loginPage, adminPage, ADMIN_HEADERS } from "../src/admin-pages.js";
 import * as backup from "../src/backup.js";
 import * as stats from "../src/stats.js";
+import * as comments from "../src/comments.js";
 
 const json = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data), {
@@ -48,6 +50,7 @@ export async function onRequest(context) {
     if (path.startsWith("/api/admin/")) return await api(request, env, path.slice("/api/admin/".length));
     if (path.startsWith("/api/backup/")) return await backupApi(request, env, path.slice("/api/backup/".length));
     if (path === "/subscribers/unlock") return await unlock(request, env, later);
+    if (path === "/comments/new") return await postComment(request, env, url);
     if (path.startsWith("/files/")) {
       const name = path.slice("/files/".length);
       const res = await serveFile(request, env, name);
@@ -72,7 +75,10 @@ export async function onRequest(context) {
     const subscriber = await auth.isSubscriber(request, env, site.subscriberPassword());
     const error = url.searchParams.get("wrong") === "1" ? "That password isn’t right. Please check your newsletter email and try again."
       : url.searchParams.get("wait") === "1" ? "Too many wrong passwords. Please wait 15 minutes, then try again." : "";
-    const { status, html, locked } = site.render(path, { subscriber, error, show: url.searchParams.get("show") || "", q: url.searchParams.get("q") || "" });
+    const opts = { subscriber, error, show: url.searchParams.get("show") || "", q: url.searchParams.get("q") || "" };
+    const pm = path.match(/^\/blog\/([a-z0-9-]+)(?:\.html)?$/);
+    if (pm) opts.comments = await commentsFor(env, site, pm[1], url);
+    const { status, html, locked } = site.render(path, opts);
     if (status === 200) later(stats.trackView(request, env, path));
     return new Response(request.method === "HEAD" ? null : html, {
       status,
@@ -165,6 +171,7 @@ async function api(request, env, route) {
       return json({ error: "Couldn’t read the visitor counts. Please try again." }, 500);
     }
   }
+  if (route === "comments" || route.startsWith("comments/")) return await commentsApi(request, env, route, method);
   if (route === "backup/key" && method === "POST") return json({ key: await backup.createKey(env) });
   if (route === "backup/key" && method === "DELETE") { await backup.deleteKey(env); return json({ ok: true }); }
   if (route.startsWith("files/") && method === "PUT") {
@@ -216,6 +223,11 @@ async function backupApi(request, env, route) {
   if (route === "manifest") return text(JSON.stringify(backup.manifest(await backup.collect(env), origin), null, 2), "application/json; charset=utf-8");
   if (route === "readme") return text(backup.readme(origin), "text/plain; charset=utf-8");
   if (route === "content") return text(JSON.stringify(await store.getContent(env), null, 2), "application/json; charset=utf-8");
+  if (route === "comments") {
+    const all = await comments.exportAll(env);
+    if (!all) return json({ error: "Comments aren’t switched on." }, 404);
+    return text(JSON.stringify(all, null, 2), "application/json; charset=utf-8");
+  }
   if (route.startsWith("stats/")) {
     const csv = await stats.monthCsv(env, route.slice(6));
     if (csv === null) return json({ error: "No such month." }, 404);
@@ -237,6 +249,108 @@ async function backupApi(request, env, route) {
     return new Response(res.body, { headers: { "content-type": res.headers.get("content-type") || "application/octet-stream", ...private_ } });
   }
   return json({ error: "Unknown request." }, 404);
+}
+
+// ---------------------------------------------------------------- comments
+
+const COMMENT_ERRORS = {
+  name: "Please write your name.",
+  body: "Please write a comment.",
+  long: `Please keep your name under ${comments.LIMITS.name} characters and your comment under ${comments.LIMITS.body.toLocaleString("en")}.`,
+  busy: "You’ve sent several comments in a short time. Please wait a few minutes, then try again.",
+  full: "Comments can’t be sent right now. Please try again later.",
+};
+
+// What a post page needs for its comments, or null when it has none (no database, or switched off).
+async function commentsFor(env, site, slug, url, extra = {}) {
+  const post = site.post(slug);
+  if (!post || !comments.enabled(env) || !site.commentsAllowed(post)) return null;
+  let list = [];
+  try {
+    list = await comments.forPost(env, slug);
+  } catch (err) {
+    console.error("Couldn't read comments:", err?.message || err);
+  }
+  const flag = url.searchParams.get("comment");
+  return { list, token: await comments.formToken(env, slug), notice: flag === "waiting" || flag === "shown" ? flag : "", ...extra };
+}
+
+// A reader sends a comment. It's saved, then the post opens again with a thank-you message.
+// After a mistake the post is shown again with the message and what they typed, so nothing is lost.
+async function postComment(request, env, url) {
+  if (request.method !== "POST") return Response.redirect(new URL("/blog.html", url), 303);
+  const origin = request.headers.get("origin");
+  if (origin && origin !== url.origin) return new Response("Not allowed", { status: 403 });
+  if (Number(request.headers.get("content-length") || 0) > 30000) return new Response("Too long", { status: 413 });
+  let form;
+  try { form = await request.formData(); } catch { form = new FormData(); }
+  const slug = String(form.get("slug") || "");
+  const { data } = await store.getContent(env);
+  const site = new Site(data);
+  const post = /^[a-z0-9-]+$/.test(slug) ? site.post(slug) : null;
+  if (!post || !comments.enabled(env) || !site.commentsAllowed(post)) {
+    return Response.redirect(new URL(post ? `/blog/${slug}.html` : "/blog.html", url), 303);
+  }
+  const done = (status) => new Response(null, { status: 303, headers: { location: `/blog/${slug}.html?comment=${status}#comments` } });
+  // Sarah's own comments (while logged in to the admin) show straight away.
+  const approveFirst = site.approveFirst() && !(await auth.isLoggedIn(request, env));
+  // Robots fill in the hidden "website" box: pretend it worked, and keep nothing.
+  if (String(form.get("website") || "")) return done(approveFirst ? "waiting" : "shown");
+  const draft = { name: String(form.get("name") || "").slice(0, 300), body: String(form.get("body") || "").slice(0, 10000) };
+  const again = async (message, status = 400) => {
+    const c = await commentsFor(env, site, slug, url, { error: message, draft });
+    return new Response(site.render(`/blog/${slug}.html`, { comments: c }).html, {
+      status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store", "x-content-type-options": "nosniff" },
+    });
+  };
+  const token = await comments.checkToken(env, slug, form.get("t"));
+  if (token === "fast") return again("That was very quick! Please press Post comment again.");
+  if (token !== "ok") return again("This page was open for a long time. Please press Post comment again.");
+  let res;
+  try {
+    res = await comments.add(env, request, { slug, ...draft }, { approveFirst });
+  } catch (err) {
+    console.error("Couldn't save a comment:", err?.message || err);
+    return again("Sorry, your comment couldn’t be saved. Please try again in a minute.", 500);
+  }
+  if (res.error) return again(COMMENT_ERRORS[res.error], res.error === "busy" ? 429 : res.error === "full" ? 503 : 400);
+  return done(res.status);
+}
+
+// The admin's Comments section. Changes happen straight away (they aren't part of Save).
+async function commentsApi(request, env, route, method) {
+  if (!comments.enabled(env)) return method === "GET" && route === "comments" ? json({ enabled: false }) : json({ error: "Comments aren’t switched on yet (see SETUP.md, step 9)." }, 400);
+  try {
+    if (route === "comments" && method === "GET") {
+      const q = new URL(request.url).searchParams;
+      const counts = await comments.counts(env);
+      if (q.get("count")) return json({ enabled: true, counts });
+      return json({ enabled: true, counts, comments: await comments.list(env, q.get("status")) });
+    }
+    if (route === "comments" && method === "PUT") {
+      const res = await comments.replaceAll(env, await readJson(request));
+      return json(res, res.error ? 400 : 200);
+    }
+    if (route === "comments/waiting" && method === "DELETE") return json({ ok: true, deleted: await comments.removeWaiting(env) });
+    const m = route.match(/^comments\/(\d+)$/);
+    if (m && method === "DELETE") { await comments.remove(env, Number(m[1])); return json({ ok: true }); }
+    if (m && method === "POST") {
+      const body = await readJson(request);
+      const id = Number(m[1]);
+      let res;
+      if (body?.action === "show") res = await comments.setStatus(env, id, "shown");
+      else if (body?.action === "hide") res = await comments.setStatus(env, id, "waiting");
+      else if (body?.action === "reply") res = await comments.setReply(env, id, body.reply);
+      else return json({ error: "Unknown request." }, 400);
+      if (!res) return json({ error: "That comment isn’t there any more." }, 404);
+      if (res.error) return json(res, 400);
+      return json({ ok: true, comment: res });
+    }
+    return json({ error: "Unknown request." }, 404);
+  } catch (err) {
+    console.error("Comments:", err?.message || err);
+    return json({ error: "Couldn’t reach the comments. Please try again in a minute." }, 500);
+  }
 }
 
 // ---------------------------------------------------------------- subscriber password

@@ -9,6 +9,7 @@
 //   README.txt        what's inside and how to restore
 //   manifest.json     list of everything, with dates and sizes
 //   content.json      all the site's words and settings ({ data, version, savedAt })
+//   comments.json     readers' comments on blog posts and reviews (only when the comments database is on)
 //   files/<name>      pictures and files uploaded in the admin
 //   assets/...        built-in pictures/files the content uses (from the site's design folder)
 //   history/<...>     earlier saved versions (Undo & history)
@@ -16,6 +17,7 @@
 
 import * as store from "./store.js";
 import * as stats from "./stats.js";
+import * as comments from "./comments.js";
 
 const enc = new TextEncoder();
 const KEY_RECORD = "auth:backup_key";
@@ -104,12 +106,13 @@ export async function collect(env) {
     { kind: "readme", path: "README.txt", url: "/api/backup/readme" },
     { kind: "manifest", path: "manifest.json", url: "/api/backup/manifest" },
     { kind: "content", path: "content.json", url: "/api/backup/content" },
+    ...(comments.enabled(env) ? [{ kind: "comments", path: "comments.json", url: "/api/backup/comments" }] : []),
     ...files.map((f) => ({ kind: "file", path: `files/${f.name}`, size: f.size, url: `/api/backup/files/${f.name}` })),
     ...assets.map((a) => ({ kind: "asset", path: a.slice(1), url: `/api/backup/${a.slice(1)}` })),
     ...history.map((h) => ({ kind: "history", path: `history/${historyName(h)}`, url: `/api/backup/history/${h.key.slice("backup:".length)}` })),
     ...months.map((m) => ({ kind: "stats", path: `stats/visitors-${m}.csv`, url: `/api/backup/stats/${m}` })),
   ];
-  return { content, files, history, assets, months, items };
+  return { content, files, history, assets, months, items, comments: comments.enabled(env) };
 }
 
 // One line per item: kind, size (or -), path inside the package, address to download it from.
@@ -126,6 +129,7 @@ export function manifest(c, origin) {
     site: origin,
     content: { version: c.content.version, savedAt: c.content.savedAt },
     counts: { files: c.files.length, assets: c.assets.length, history: c.history.length, stats_months: c.months.length },
+    comments: c.comments ? "comments.json" : null,
     files: c.files.map((f) => ({ name: f.name, size: f.size, type: f.type, uploaded: f.uploaded, original: f.original })),
     assets: c.assets,
     history: c.history.map((h) => ({ file: `history/${historyName(h)}`, savedAt: h.savedAt, version: h.version })),
@@ -143,6 +147,8 @@ What's inside
 content.json    All the words and settings of the website: books, blog posts, pages,
                 home page, contact page, newsletter settings (including the subscriber
                 password), progress bars and site settings.
+comments.json   Readers' comments on blog posts and reviews, with your replies (waiting
+                ones too), if comments are switched on.
 files/          Every picture and file uploaded in the admin (covers, photos, PDF, Word
                 and EPUB downloads).
 assets/         The built-in pictures and files the content uses (they also live in the
@@ -163,7 +169,7 @@ Use sarahs-books-restore.sh (next to the backup script on the NAS):
     sh sarahs-books-restore.sh /path/to/this-backup.tar.gz https://sarah.buitendyk.ca
 
 It asks for the admin password, puts every uploaded file back, then puts content.json
-back. The version that was live just before is kept under "Undo & history", so a
+back, then the comments (replacing the comments the site has now). The version that was live just before is kept under "Undo & history", so a
 restore can itself be undone.
 
 To look at a single earlier version, open the matching file in history/: the words

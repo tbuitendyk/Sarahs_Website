@@ -1,7 +1,8 @@
 // Saves a plain copy of the website (and a practice version of the admin) into a folder,
 // for previews. The real site doesn't use this; Cloudflare runs functions/[[path]].js.
-// In the copy, nothing is sent to Kit (a practice script shows Kit's messages), and any
-// subscriber password opens "Subscribers only" pages (they are saved as *.unlocked.html too).
+// In the copy, nothing is sent to Kit (a practice script shows Kit's messages), any
+// subscriber password opens "Subscribers only" pages (they are saved as *.unlocked.html too),
+// and the comment form under posts and reviews only shows its thank-you message.
 //
 //   node tools/export-static.mjs [output-folder] [content.json]
 //
@@ -11,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Site } from "../src/render.js";
+import { esc } from "../public/assets/admin/markdown.js";
 import defaults from "../src/defaults.js";
 import { loginPage, adminPage } from "../src/admin-pages.js";
 
@@ -23,13 +25,21 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, "public", "assets"), path.join(OUT, "assets"), { recursive: true });
 
 const site = new Site(content);
+// Comments: an empty list, and a form that goes nowhere (comments-practice.js shows the thank-you message).
+const cs = content.comments || {};
+const thanks = site.approveFirst() ? cs.waiting_message || "Thank you! Your comment will show here once it has been approved."
+  : cs.posted_message || "Thank you for your comment!";
+const renderOpts = (p) => (p.startsWith("blog/") ? { comments: { list: [], token: "practice" } } : {});
 const unlockedName = (p) => p.replace(/\.html$/, ".unlocked.html");
 const practice = (html, p) => {
   const up = "../".repeat(p.split("/").length - 1);
   return html
     // Kit: never send anything from a preview
     .replace('<script src="https://f.convertkit.com/ckjs/ck.5.js" defer></script>', `<script src="${up}assets/preview/kit-practice.js" defer></script>`)
-    .replace(/action="https:\/\/app\.kit\.com\/forms\/\d+\/subscriptions"/g, 'action="#"');
+    .replace(/action="https:\/\/app\.kit\.com\/forms\/\d+\/subscriptions"/g, 'action="#"')
+    // Comments: never sent anywhere from a preview
+    .replace(/<form class="comment-form" method="post" action="[^"]*">/, `<form class="comment-form" method="get" action="#" data-practice-message="${esc(thanks)}">`)
+    .replace(/(<script src="[^"]*assets\/js\/site\.js" defer><\/script>)(?=[\s\S]*class="comment-form")/, `$1\n  <script src="${up}assets/preview/comments-practice.js" defer></script>`);
 };
 const write = (p, html) => {
   const file = path.join(OUT, p);
@@ -38,7 +48,7 @@ const write = (p, html) => {
 };
 const locked = [];
 for (const p of site.allPaths()) {
-  const r = site.render("/" + p);
+  const r = site.render("/" + p, renderOpts(p));
   if (r.locked) locked.push(p);
   write(p, practice(r.html, p));
 }
@@ -71,7 +81,7 @@ for (const p of locked) {
   write(p, html);
 }
 fs.mkdirSync(path.join(OUT, "assets", "preview"), { recursive: true });
-fs.copyFileSync(path.join(ROOT, "tools", "preview", "kit-practice.js"), path.join(OUT, "assets", "preview", "kit-practice.js"));
+for (const f of ["kit-practice.js", "comments-practice.js"]) fs.copyFileSync(path.join(ROOT, "tools", "preview", f), path.join(OUT, "assets", "preview", f));
 
 // Practice admin: any password works, and changes stay in the browser.
 const rel = (html) => html.replace(/(href|src)="\/(?!\/)/g, '$1="');
