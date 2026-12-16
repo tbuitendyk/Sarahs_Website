@@ -73,9 +73,24 @@ function refreshStatus() {
 }
 const changed = () => { refreshStatus(); if (isDirty()) setMessage(""); };
 
+// Blog posts and reviews keep their web address once saved, even if the title changes later.
+function fillPostSlugs(data) {
+  const posts = Array.isArray(data?.blog) ? data.blog : [];
+  const taken = new Set(posts.map((p) => p && p.slug).filter(Boolean));
+  for (const p of posts) {
+    if (!p || typeof p !== "object" || p.slug || !String(p.title || "").trim()) continue;
+    const base = slugify(p.title);
+    let s = base;
+    for (let n = 2; taken.has(s); n++) s = `${base}-${n}`;
+    p.slug = s;
+    taken.add(s);
+  }
+}
+
 async function save() {
   if (state.saving || !isDirty()) return;
   state.editors.forEach((ed) => ed.isConnected && ed.flush());
+  fillPostSlugs(state.data);
   state.saving = true;
   refreshStatus();
   try {
@@ -108,7 +123,9 @@ function fieldRow(f, control, id, inline = false) {
   return h("div", { class: "field" }, h("label", { for: id, class: "field-label" }, f.label, f.required ? h("span", { class: "req" }, " (needed)") : null), control, help);
 }
 
-function renderField(obj, f, onAnyChange) {
+function renderField(obj, f0, onAnyChange) {
+  // A box's label or help can depend on the item (e.g. "Book title" for a review, "Title" for a post).
+  const f = { ...f0, label: typeof f0.label === "function" ? f0.label(obj) : f0.label, help: typeof f0.help === "function" ? f0.help(obj) : f0.help };
   const id = nextId(f.key);
   const set = (v) => { obj[f.key] = v; f.onSet?.(obj, v, state.data); onAnyChange?.(f.key); changed(); };
   const choices = typeof f.choices === "function" ? f.choices(state.data) : f.choices;
@@ -124,7 +141,7 @@ function renderField(obj, f, onAnyChange) {
       return fieldRow(f, input, id);
     }
     case "text": {
-      const ta = h("textarea", { id, rows: "3", oninput: (e) => set(e.target.value) });
+      const ta = h("textarea", { id, rows: String(f.rows || 3), oninput: (e) => set(e.target.value) });
       ta.value = val ?? "";
       return fieldRow(f, ta, id);
     }
@@ -183,6 +200,19 @@ function renderField(obj, f, onAnyChange) {
         box.append(h("label", { for: cid, class: "check" }, cb, " ", c.label));
       }
       return h("div", { class: "field" }, h("span", { class: "field-label" }, f.label), box, f.help ? h("p", { class: "help" }, f.help) : null);
+    }
+    case "stars": {
+      // 0 to 5 in half stars, or no rating at all.
+      const values = ["", 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
+      const words = (v) => (v === "" ? "No rating" : `${v % 1 ? `${Math.floor(v) || ""}½` : v} out of 5`);
+      const current = val === "" || val === null || val === undefined || !Number.isFinite(Number(val)) ? "" : Math.round(Number(val) * 2) / 2;
+      const preview = h("span", { class: "star-preview", "aria-hidden": "true" });
+      const draw = (v) => preview.replaceChildren(...[1, 2, 3, 4, 5].map((i) =>
+        h("span", { class: `star ${v === "" ? "" : v >= i ? "full" : v >= i - 0.5 ? "half" : ""}` }, "★")));
+      const sel = h("select", { id, onchange: (e) => { const v = e.target.value === "" ? "" : Number(e.target.value); draw(v); set(v); } });
+      for (const v of values) sel.append(h("option", { value: String(v), selected: v === current }, words(v)));
+      draw(current);
+      return fieldRow(f, h("div", { class: "stars-field" }, sel, preview), id);
     }
     case "image": return fieldRow(f, pictureField(obj, f, set), id);
     case "file": return fieldRow(f, fileField(obj, f, set), id);
@@ -345,7 +375,10 @@ function listEditor(arr, cfg, sectionCfg) {
       else if (item.menu === "no") out.push(h("span", { class: "badge badge-muted" }, "Not in menu"));
       else out.push(h("span", { class: "badge" }, item.menu === "under-my-books" ? "Under My Books" : "Main menu"));
     }
-    if (sectionCfg?.id === "blog" && item.date) out.push(h("span", { class: "badge" }, item.date));
+    if (sectionCfg?.id === "blog") {
+      out.push(h("span", { class: item.type === "review" ? "badge badge-review" : "badge" }, item.type === "review" ? "Book review" : "Blog post"));
+      if (item.date) out.push(h("span", { class: "badge badge-muted" }, item.date));
+    }
     return out;
   }
 
@@ -369,20 +402,40 @@ function listEditor(arr, cfg, sectionCfg) {
     const el = h("div", { class: "item" + (open ? " open" : "") }, h("div", { class: "item-head" }, toggle, badgeEl, controls));
     if (open) {
       const body = h("div", { class: "item-body", id: bodyId });
+      const conditional = [];
       for (const f of cfg.fields) {
-        body.append(renderField(item, f, (key) => {
+        const fieldEl = renderField(item, f, (key) => {
           if (key === "title" || cfg.summary) titleEl.textContent = summaryOf(item);
-          if (["show_on", "menu", "hidden", "date", "subscribers_only"].includes(key)) badgeEl.replaceChildren(...badges(item));
-        }));
+          if (["show_on", "menu", "hidden", "date", "subscribers_only", "type"].includes(key)) badgeEl.replaceChildren(...badges(item));
+          for (const [g, gEl] of conditional) gEl.hidden = !g.showIf(item);
+        });
+        if (f.showIf) { fieldEl.hidden = !f.showIf(item); conditional.push([f, fieldEl]); }
+        body.append(fieldEl);
       }
       el.append(body);
     }
     return el;
   }
 
-  function addButton() {
+  function addButtons() {
+    const kinds = cfg.adds || [{ label: cfg.addLabel, newItem: cfg.newItem }];
+    return h("div", { class: "add-row" }, kinds.map((k) => addButton(k)));
+  }
+
+  // Long lists (like 160 book reviews) get a box to find an item by its title.
+  const search = cfg.search ? h("input", { type: "search", class: "list-search", placeholder: cfg.search, "aria-label": cfg.search,
+    oninput: () => filter() }) : null;
+  function filter() {
+    if (!search) return;
+    const q = search.value.trim().toLowerCase();
+    const els = box.querySelectorAll(":scope > .item");
+    arr.forEach((item, i) => { if (els[i]) els[i].hidden = Boolean(q) && !summaryOf(item).toLowerCase().includes(q); });
+  }
+
+  function addButton(kind) {
     return h("button", { type: "button", class: "btn btn-primary add-btn", onclick: () => {
-      const item = cfg.newItem();
+      if (search) search.value = "";
+      const item = kind.newItem();
       if (cfg.addAt === "start") arr.unshift(item); else arr.push(item);
       state.open.add(item);
       changed();
@@ -391,16 +444,18 @@ function listEditor(arr, cfg, sectionCfg) {
       const el = box.querySelectorAll(".item")[idx];
       el?.scrollIntoView({ behavior: "smooth", block: "start" });
       el?.querySelector(".item-body input, .item-body textarea")?.focus({ preventScroll: true });
-    } }, `+ ${cfg.addLabel || "Add"}`);
+    } }, `+ ${kind.label || "Add"}`);
   }
 
   function render() {
     const items = arr.map(card);
     box.replaceChildren(...[
-      cfg.addAt === "start" ? addButton() : null,
+      cfg.addAt === "start" ? addButtons() : null,
+      search,
       ...(items.length ? items : [h("p", { class: "empty" }, "Nothing here yet.")]),
-      cfg.addAt !== "start" ? addButton() : null,
+      cfg.addAt !== "start" ? addButtons() : null,
     ].filter(Boolean));
+    filter();
   }
   render();
   return box;
@@ -511,6 +566,11 @@ function statsPageName(path) {
   if (path === "/blog.html") return "Blog";
   if (path === "/contact.html") return d.contact?.title || "Contact";
   if (path === "/in-progress.html") return d.progress?.title || "In Progress";
+  const bm = path.match(/^\/blog\/([^/]+)\.html$/);
+  if (bm) {
+    const post = (Array.isArray(d.blog) ? d.blog : []).find((x) => x && x.title && slugify(x.slug || x.title) === bm[1]);
+    return post ? (post.type === "review" ? `${post.title} (book review)` : post.title) : path;
+  }
   let m = path.match(/^\/books\/([^/]+)\.html$/);
   if (m) {
     const b = (Array.isArray(d.books) ? d.books : []).find((x) => x && x.title && slugify(x.id || x.title) === m[1]);

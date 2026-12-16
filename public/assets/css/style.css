@@ -536,6 +536,82 @@ a:hover > .cover-placeholder { transform: translateY(-3px); }
 
 .back-link { font-family: var(--font-caps); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
 
+/* Blog grid: posts and book reviews, three in a row (two on tablets, one on phones). */
+.post-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0 0 2.75rem; }
+.filter-btn {
+  font-family: var(--font-caps);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.6rem 1.3rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+.filter-btn:hover { border-color: var(--gold-deep); color: var(--gold-deep); }
+.filter-btn[aria-current] { background: var(--ink); color: var(--gold); border-color: var(--ink); }
+.post-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 2rem; }
+@media (max-width: 900px) { .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; } }
+@media (max-width: 560px) { .post-grid { grid-template-columns: minmax(0, 1fr); } }
+.post-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.4rem 1.4rem;
+}
+.post-card[hidden] { display: none; }
+.post-card .cover-link { display: block; width: 62%; max-width: 190px; margin: 0 auto 1.25rem; text-decoration: none; }
+.post-kind {
+  font-family: var(--font-caps);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 0 0 0.35rem;
+}
+.post-card-title { font-size: 1.5rem; line-height: 1.2; margin: 0 0 0.3rem; overflow-wrap: anywhere; }
+.post-card-title a { color: var(--ink); text-decoration: none; }
+.post-card-title a:hover { color: var(--gold-deep); }
+.post-card-author { font-style: italic; color: var(--muted); margin: 0 0 0.75rem; }
+.post-excerpt { font-size: 0.97rem; margin: 0.4rem 0 0; }
+.post-card .btn-row { margin-top: auto; padding-top: 1.1rem; }
+.post-card .btn { flex: 1 1 auto; text-align: center; padding: 0.6rem 0.75rem; font-size: 0.7rem; }
+.post-card .cover-placeholder .ph-title { font-size: 1.3rem; }
+
+/* Star ratings (half stars come from the gradient in the SVG) */
+.ratings { margin: 0.25rem 0 0; display: grid; gap: 0.45rem; }
+.rating dt {
+  font-family: var(--font-caps);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.1rem;
+}
+.rating dd { margin: 0; }
+.stars { display: block; width: 112px; height: auto; }
+.stars .star-on { stop-color: var(--gold-bar); }
+.stars .star-off { stop-color: #dfd3bf; }
+.rating-notes { margin: 0.45rem 0 0; font-size: 0.97rem; }
+
+/* A book review's own page */
+.review-main { min-width: 0; }
+@media (max-width: 700px) { .review-head .feature-media { max-width: 190px; } }
+.review-main .review-body { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.review-main .post-back { margin: 2.5rem 0 0; }
+.review-details .post-date { margin: 0.25rem 0 1.25rem; }
+.review-details .ratings { gap: 1.1rem; }
+.review-details .rating dt { font-size: 0.75rem; }
+.review-details .stars { width: 140px; }
+.review-details .btn-row { margin-top: 1.75rem; }
+.post-body { margin: 0 auto; }
+.post-body .post-date { margin: 0 0 1.5rem; }
+.post-back { max-width: var(--measure); margin: 3rem auto 0; }
+
 /* ---------- Series pages ---------- */
 
 .tagline-big {

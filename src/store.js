@@ -55,7 +55,20 @@ export async function saveContent(env, data, baseVersion) {
   });
   const next = { data, version: (Number(current.version) || 0) + 1, savedAt: new Date().toISOString() };
   await env.SITE.put("content", JSON.stringify(next));
+  await trimHistory(env);
   return { ok: true, version: next.version, savedAt: next.savedAt };
+}
+
+// Keep at most KEEP_VERSIONS earlier versions (each holds all the content, including every book review),
+// so the free plan's 1 GB of storage can't fill up. Older ones also disappear by themselves after 180 days.
+const KEEP_VERSIONS = 250;
+async function trimHistory(env) {
+  try {
+    const res = await env.SITE.list({ prefix: "backup:", limit: KEEP_VERSIONS + 20 }); // newest first
+    for (const k of res.keys.slice(KEEP_VERSIONS)) await env.SITE.delete(k.name);
+  } catch (err) {
+    console.error("Couldn't tidy old versions:", err?.message || err);
+  }
 }
 
 export async function listBackups(env, limit = 60) {

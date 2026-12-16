@@ -20,6 +20,8 @@ export function listChoices(data) {
   return [...LIST_CHOICES, ...own];
 }
 
+const isReview = (p) => p.type === "review";
+
 // For Recent Release: every book (by its web address name), plus "no book".
 export function bookChoices(data) {
   const books = (Array.isArray(data?.books) ? data.books : []).filter((b) => b && typeof b === "object" && b.title);
@@ -103,16 +105,28 @@ export const SECTIONS = [
     pageUrl: (b, slugify) => ((b.description || b.download || (b.downloads || []).some((d) => d && d.file)) ? `/books/${slugify(b.id || b.title)}.html` : null),
   },
   {
-    id: "blog", label: "Blog posts", kind: "list", key: "blog",
-    intro: "Posts show on the Blog page, newest date first.",
-    addLabel: "Write a new post", addAt: "start",
-    newItem: () => ({ title: "New post", date: today(), body: "" }),
-    fields: [
-      { key: "title", label: "Title", type: "string", required: true },
-      { key: "date", label: "Date", type: "date" },
-      { key: "body", label: "Post", type: "rich", help: RICH_HELP },
+    id: "blog", label: "Blog & reviews", kind: "list", key: "blog",
+    intro: "Blog posts and book reviews. The Blog page shows them newest date first, three in a row, with buttons for All, Blog and Book Reviews. Each one also gets its own page.",
+    addAt: "start",
+    adds: [
+      { label: "Write a new post", newItem: () => ({ type: "post", title: "New post", date: today(), body: "", slug: "" }) },
+      { label: "Write a book review", newItem: () => ({ type: "review", title: "", author: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", find_link: "", date: today(), body: "", slug: "" }) },
     ],
-    pageUrl: () => "/blog.html",
+    search: "Find a post or review by its title or author",
+    summary: (p) => (p.type === "review" ? [p.title || "New book review", p.author ? `by ${p.author}` : ""].filter(Boolean).join(" ") : p.title),
+    fields: [
+      { key: "title", label: (p) => (p.type === "review" ? "Book title" : "Title"), type: "string", required: true },
+      { key: "author", label: "Author", type: "string", showIf: isReview },
+      { key: "cover", label: "Cover picture", type: "image", showIf: isReview, help: "Leave empty for a dark cover with the title and author." },
+      { key: "content_rating", label: "Content Rating", type: "stars", showIf: isReview },
+      { key: "content_notes", label: "Content Rating notes", type: "text", rows: 6, showIf: isReview, help: "Short notes shown under the Content Rating, one per line, e.g. “Romance: 5 (…)”." },
+      { key: "personal_rating", label: "Personal Rating", type: "stars", showIf: isReview },
+      { key: "find_link", label: "Where to find the book (link)", type: "url", showIf: isReview, help: "Optional. Leave it empty and nothing shows on the website." },
+      { key: "date", label: "Date", type: "date" },
+      { key: "body", label: (p) => (p.type === "review" ? "Your review" : "Post"), type: "rich", help: RICH_HELP },
+      { key: "slug", label: "Web address name", type: "slug", help: "Used in this page’s address, e.g. my-first-post gives blog/my-first-post.html. Filled in from the title when you save. Don’t change it once people have the link." },
+    ],
+    pageUrl: (item, slugify) => `/blog/${slugify(item.slug || item.title)}.html`,
   },
   {
     id: "pages", label: "Pages", kind: "list", key: "pages", fields: PAGE_FIELDS,

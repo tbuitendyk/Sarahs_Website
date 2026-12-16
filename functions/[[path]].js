@@ -72,7 +72,7 @@ export async function onRequest(context) {
     const subscriber = await auth.isSubscriber(request, env, site.subscriberPassword());
     const error = url.searchParams.get("wrong") === "1" ? "That password isn’t right. Please check your newsletter email and try again."
       : url.searchParams.get("wait") === "1" ? "Too many wrong passwords. Please wait 15 minutes, then try again." : "";
-    const { status, html, locked } = site.render(path, { subscriber, error });
+    const { status, html, locked } = site.render(path, { subscriber, error, show: url.searchParams.get("show") || "" });
     if (status === 200) later(stats.trackView(request, env, path));
     return new Response(request.method === "HEAD" ? null : html, {
       status,

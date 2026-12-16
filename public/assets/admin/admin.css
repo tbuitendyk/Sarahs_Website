@@ -266,3 +266,13 @@ a { color: var(--gold-deep); }
 .chart-table { font-size: 0.85rem; }
 @media (max-width: 640px) { .chart-table th:nth-child(5), .chart-table td:nth-child(5) { display: none; } }
 .stats-card .top-table + .help, .stats-card .help + .help { margin-top: 0.6rem; }
+
+/* Blog & reviews: two add buttons, a search box, star ratings */
+.add-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.list-search { width: 100%; max-width: 32rem; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--white); }
+.badge-review { background: #f6ead2; color: #6e4a0e; }
+.stars-field { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.star-preview { display: inline-flex; gap: 2px; font-size: 1.35rem; line-height: 1; }
+.star-preview .star { color: #dfd3bf; }
+.star-preview .star.full { color: #a86c10; }
+.star-preview .star.half { background: linear-gradient(90deg, #a86c10 50%, #dfd3bf 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }

@@ -48,6 +48,29 @@ function listKey(v) {
   }
   return null;
 }
+// A star rating from 0 to 5 in half stars, or null when there is none.
+function rating(v) {
+  if (v === null || v === undefined || String(v).trim() === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(5, Math.max(0, Math.round(n * 2) / 2)) : null;
+}
+const ratingWords = (r) => (r % 1 ? `${Math.floor(r) || ""}½` : String(r));
+// Five stars side by side in a 128 x 24 box (one path), filled up to the rating by a gradient.
+const STARS_PATH = [0, 1, 2, 3, 4].map((i) => "M" + Array.from({ length: 10 }, (_, k) => {
+  const r = k % 2 ? 4.7 : 11.6, a = -Math.PI / 2 + (k * Math.PI) / 5;
+  return `${(12 + i * 26 + r * Math.cos(a)).toFixed(2)},${(12.7 + r * Math.sin(a)).toFixed(2)}`;
+}).join("L") + "Z").join("");
+// Plain text of some Markdown, cut to about n characters, for previews and page descriptions.
+function plainText(md, n) {
+  // Only the start is needed, so only the start is formatted (keeps the Blog page quick to build).
+  const t = markdown(String(md ?? "").slice(0, n * 4), "")
+    .replace(/<\/?(?:p|br|li|ul|ol|h\d|blockquote|cite|hr|div)\b[^>]*>/g, " ").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n);
+  return cut.slice(0, Math.max(cut.lastIndexOf(" "), n - 20)).replace(/[\s,.;:!?—–-]+$/, "") + "…";
+}
+
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 function niceDate(value) {
   const v = text(value);
@@ -86,13 +109,30 @@ export class Site {
     this.contact = obj(c.contact);
     this.newsletter = obj(c.newsletter);
     this.progress = c.progress;
-    this.blog = arr(c.blog);
+    this.posts = this.preparePosts(arr(c.blog));
+    this.starCount = 0;
     this.pages = [];
     this.books = [];
     this.prepare(arr(c.pages), arr(c.books));
   }
 
   warn(msg) { this.warnings.push(msg); }
+
+  // Blog posts and book reviews (type "review"), newest date first, each with its own page at blog/<slug>.html.
+  preparePosts(list) {
+    const posts = [];
+    const seen = new Set();
+    list.forEach((raw, order) => {
+      if (!raw || typeof raw !== "object" || !text(raw.title)) return;
+      const post = { ...raw, title: text(raw.title), review: squash(raw.type) === "review", order };
+      let slug = slugify(text(raw.slug) || post.title);
+      while (seen.has(slug)) slug += "-2";
+      seen.add(slug);
+      post.slug = slug;
+      posts.push(post);
+    });
+    return posts.sort((a, b) => dateKey(b.date).localeCompare(dateKey(a.date)) || a.order - b.order);
+  }
 
   prepare(pagesIn, booksIn) {
     const seenPages = new Set();
@@ -588,32 +628,120 @@ ${indent(listing, 4)}
     return this.shell({ p, title, body, current: "in-progress", description: text(pr.description) });
   }
 
-  blog_(p) {
-    const posts = this.blog.filter((x) => x && typeof x === "object" && (text(x.title) || text(x.body)));
-    posts.sort((a, b) => (dateKey(a.date) < dateKey(b.date) ? 1 : dateKey(a.date) > dateKey(b.date) ? -1 : 0));
-    const used = new Set();
-    const arts = posts.map((post) => {
-      let pid = slugify(`${text(post.date)} ${text(post.title)}`);
-      while (used.has(pid)) pid += "-2";
-      used.add(pid);
-      const when = niceDate(post.date);
-      const dateHtml = when ? `  <p class="post-date"><time datetime="${esc(dateKey(post.date))}">${esc(when)}</time></p>\n` : "";
-      return `<article class="post" id="${pid}">\n${dateHtml}` +
-        `  <h2><a href="#${pid}">${esc(text(post.title))}</a></h2>\n` +
-        `  <div class="prose">\n${indent(markdown(post.body, "{P}"), 4)}\n  </div>\n</article>`;
-    });
-    const feed = arts.length
-      ? '<div class="post-feed">\n' + indent(arts.join("\n\n"), 2) + "\n</div>"
-      : '<p class="coming-soon">Coming soon…</p>';
+  // -- blog posts and book reviews ----------------------------------------------
+
+  // Five stars filled up to the rating (half stars too); "" when there's no rating.
+  stars(value, label) {
+    const r = rating(value);
+    if (r === null) return "";
+    const id = `stars-${++this.starCount}`;
+    const at = ((Math.floor(r) * 26 + (r % 1) * 24) / 128).toFixed(4);
+    const words = `${label}: ${ratingWords(r)} out of 5`;
+    return `<svg class="stars" viewBox="0 0 128 24" width="112" height="21" role="img" aria-label="${esc(words)}">` +
+      `<title>${esc(words)}</title><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="128" y2="0">` +
+      `<stop offset="${at}" class="star-on"/><stop offset="${at}" class="star-off"/></linearGradient></defs>` +
+      `<path d="${STARS_PATH}" fill="url(#${id})"/></svg>`;
+  }
+
+  ratings(post, { notes = false } = {}) {
+    const rows = [];
+    const content = this.stars(post.content_rating, "Content Rating");
+    const contentNotes = notes ? text(post.content_notes).split(/\r?\n/).map((l) => inline(l.trim(), "{P}")).filter(Boolean) : [];
+    if (content || contentNotes.length) {
+      rows.push('<div class="rating">\n  <dt>Content Rating</dt>\n' +
+        `  <dd>${content}${contentNotes.length ? `\n    <p class="rating-notes">${contentNotes.join("<br>\n")}</p>` : ""}</dd>\n</div>`);
+    }
+    const personal = this.stars(post.personal_rating, "Personal Rating");
+    if (personal) rows.push(`<div class="rating">\n  <dt>Personal Rating</dt>\n  <dd>${personal}</dd>\n</div>`);
+    return rows.length ? `<dl class="ratings">\n${indent(rows.join("\n"), 2)}\n</dl>` : "";
+  }
+
+  reviewCover(post, lazy) {
+    if (text(post.cover)) {
+      return `<img class="cover" src="${esc(assetUrl(post.cover, "{P}"))}" alt="Cover of ${esc(post.title)}" width="663" height="1024"${lazy ? ' loading="lazy" decoding="async"' : ""}>`;
+    }
+    return '<div class="cover-placeholder">\n' + `  <span class="ph-title">${esc(post.title)}</span>\n` +
+      (text(post.author) ? `  <span class="ph-author">${esc(post.author)}</span>\n` : "") + "</div>";
+  }
+
+  postCard(post, hidden) {
+    const href = `{P}blog/${post.slug}.html`;
+    const attrs = `class="post-card ${post.review ? "is-review" : "is-post"}" data-type="${post.review ? "review" : "post"}"${hidden ? " hidden" : ""}`;
+    if (post.review) {
+      return `<li ${attrs}>\n` +
+        `  <a class="cover-link" href="${href}" tabindex="-1" aria-hidden="true">\n${indent(this.reviewCover(post, true), 4)}\n  </a>\n` +
+        '  <p class="post-kind">Book Review</p>\n' +
+        `  <h2 class="post-card-title"><a href="${href}">${esc(post.title)}</a></h2>\n` +
+        (text(post.author) ? `  <p class="post-card-author">by ${esc(post.author)}</p>\n` : "") +
+        ((r) => (r ? r + "\n" : ""))(this.ratings(post)) +
+        `  <div class="btn-row"><a class="btn btn-outline" href="${href}" aria-label="Read more: ${esc(post.title)}">Read more</a></div>\n</li>`;
+    }
+    const when = niceDate(post.date);
+    const excerpt = plainText(post.body, 200);
+    return `<li ${attrs}>\n` +
+      `  <p class="post-kind">Blog${when ? ` · <time datetime="${esc(dateKey(post.date))}">${esc(when)}</time>` : ""}</p>\n` +
+      `  <h2 class="post-card-title"><a href="${href}">${esc(post.title)}</a></h2>\n` +
+      (excerpt ? `  <p class="post-excerpt">${esc(excerpt)}</p>\n` : "") +
+      `  <div class="btn-row"><a class="btn btn-outline" href="${href}" aria-label="Read more: ${esc(post.title)}">Read more</a></div>\n</li>`;
+  }
+
+  // The Blog page: every post and review as a grid, with All / Blog / Book Reviews buttons.
+  // opts.show ("posts" or "reviews") picks the starting filter; site.js switches it without reloading.
+  blog_(p, opts = {}) {
+    const show = opts.show === "posts" || opts.show === "reviews" ? opts.show : "all";
+    const wanted = (post) => show === "all" || post.review === (show === "reviews");
+    const filters = [["all", "All", "blog.html"], ["posts", "Blog", "blog.html?show=posts"], ["reviews", "Book Reviews", "blog.html?show=reviews"]]
+      .map(([key, label, href]) => `  <a class="filter-btn" href="{P}${href}" data-show="${key}"${key === show ? ' aria-current="true"' : ""}>${label}</a>`);
+    const visible = this.posts.filter(wanted).length;
+    const parts = [];
+    if (this.posts.length) {
+      parts.push('<nav class="post-filter" aria-label="Show">\n' + filters.join("\n") + "\n</nav>");
+      // (Not indented: with 160 reviews that would be most of the work of building this page.)
+      parts.push('<ul class="post-grid">\n' + this.posts.map((post) => this.postCard(post, !wanted(post))).join("\n") + "\n</ul>");
+    }
+    parts.push(`<p class="coming-soon post-empty"${visible ? " hidden" : ""}>Coming soon…</p>`);
     const body = this.pageHero("Blog") + `
 
 <section class="section">
   <div class="wrap">
-${indent(feed, 4)}
+${parts.join("\n")}
   </div>
 </section>
 `;
-    return this.shell({ p, title: "Blog", body, current: "blog", description: "News and writing updates from author Sarah Buitendyk." });
+    return this.shell({ p, title: "Blog", body, current: "blog", description: "News, writing updates and book reviews from author Sarah Buitendyk." });
+  }
+
+  // One blog post or book review on its own page.
+  post_(post, p) {
+    const when = niceDate(post.date);
+    const date = when ? `<p class="post-date"><time datetime="${esc(dateKey(post.date))}">${esc(when)}</time></p>` : "";
+    const content = markdown(post.body, "{P}");
+    const back = `<p class="post-back"><a class="back-link" href="{P}blog.html${post.review ? "?show=reviews" : ""}">← Back to the blog</a></p>`;
+    let inner;
+    if (post.review) {
+      const find = linkUrl(post.find_link, "{P}");
+      const details = [date, this.ratings(post, { notes: true }),
+        find ? `<div class="btn-row"><a class="btn" href="${esc(find)}">Where to find the book</a></div>` : ""].filter(Boolean).join("\n");
+      // Cover on the left; date, ratings, the link and then the review on the right (like a book's page).
+      inner = '<div class="feature review-head">\n' +
+        `  <div class="feature-media">\n${indent(this.reviewCover(post, false), 4)}\n  </div>\n` +
+        '  <div class="review-main">\n' +
+        `    <div class="review-details">\n${indent(details, 6)}\n    </div>\n` +
+        (content ? `    <div class="prose review-body">\n${indent(content, 6)}\n    </div>\n` : "") +
+        `${indent(back, 4)}\n  </div>\n</div>`;
+    } else {
+      inner = `<div class="prose post-body">\n${indent([date, content].filter(Boolean).join("\n"), 2)}\n</div>\n` + back;
+    }
+    const lede = post.review && text(post.author) ? `by ${esc(post.author)}` : "";
+    const body = this.pageHero(post.title, post.review ? "Book Review" : "Blog", lede) + `
+
+<section class="section">
+  <div class="wrap">
+${indent(inner, 4)}
+  </div>
+</section>
+`;
+    return this.shell({ p, title: post.title, body, current: "blog", description: plainText(post.body, 155) });
   }
 
   page_(pg, p, opts = {}) {
@@ -734,7 +862,12 @@ ${indent(content + extra, 8)}
     const p = "../".repeat(depth);
     path = path.replace(/^\/+/, "").replace(/\.html$/, "");
     if (path === "" || path === "index") return { status: 200, html: this.home_(p) };
-    if (path === "blog") return { status: 200, html: this.blog_(p) };
+    if (path === "blog") return { status: 200, html: this.blog_(p, { show: opts.show }) };
+    const pm = path.match(/^blog\/([a-z0-9-]+)$/);
+    if (pm) {
+      const post = this.posts.find((x) => x.slug === pm[1]);
+      if (post) return { status: 200, html: this.post_(post, p) };
+    }
     if (path === "contact") return { status: 200, html: this.contact_(p) };
     if (path === "in-progress") return { status: 200, html: this.progress_(p) };
     const bm = path.match(/^books\/([a-z0-9-]+)$/);
@@ -752,6 +885,7 @@ ${indent(content + extra, 8)}
   allPaths() {
     return ["index.html", "blog.html", "contact.html", "in-progress.html",
       ...this.pages.map((pg) => `${pg.slug}.html`),
-      ...this.books.filter((b) => b.has_page).map((b) => `books/${b.id}.html`)];
+      ...this.books.filter((b) => b.has_page).map((b) => `books/${b.id}.html`),
+      ...this.posts.map((post) => `blog/${post.slug}.html`)];
   }
 }

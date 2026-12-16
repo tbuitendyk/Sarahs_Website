@@ -46,19 +46,20 @@ export function smartQuotes(s) {
 
 const ALLOWED_TAGS = /&lt;(\/?)(u|s|em|strong|sup|sub|mark)&gt;|&lt;br\s*\/?&gt;/gi;
 
-export function inline(src, p = "") {
+// "shared" is for link labels: the pieces they keep are put back by the outermost call.
+export function inline(src, p = "", shared) {
   src = String(src ?? "");
-  const tokens = [];
+  const tokens = shared || [];
   const keep = (html) => {
     tokens.push(html);
     return `\u0000${tokens.length - 1}\u0000`;
   };
-  src = src.replace(/\\([\\`*_{}\[\]()#+\-.!>~|])/g, (_, c) => keep(esc(c)));
+  src = src.replace(/\\([\\`*_{}\[\]()#+\-.!>~|0-9])/g, (_, c) => keep(esc(c)));
   src = src.replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`));
   src = src.replace(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g,
     (_, alt, url) => keep(`<img src="${esc(assetUrl(url, p))}" alt="${esc(alt)}" loading="lazy">`));
   src = src.replace(/\[([^\]]+)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g,
-    (_, label, url) => keep(`<a href="${esc(linkUrl(url, p))}">${inline(label, p)}</a>`));
+    (_, label, url) => keep(`<a href="${esc(linkUrl(url, p))}">${inline(label, p, tokens)}</a>`));
   src = src.replace(/<(https?:\/\/[^>\s]+)>/g, (_, u) => keep(`<a href="${esc(u)}">${esc(u)}</a>`));
 
   let out = esc(smartQuotes(src));
@@ -68,7 +69,10 @@ export function inline(src, p = "") {
   out = out.replace(/~~(.+?)~~/g, "<s>$1</s>");
   out = out.replace(/(?<![*\p{L}\p{N}_])\*(?![\s*])(.+?)(?<!\s)\*(?!\*)/gu, "<em>$1</em>");
   out = out.replace(/(?<![_\p{L}\p{N}])_(?![\s_])(.+?)(?<!\s)_(?![_\p{L}\p{N}])/gu, "<em>$1</em>");
-  return out.replace(/\u0000(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
+  if (shared) return out;
+  // Kept pieces can hold other kept pieces (a link label with brackets in it), so repeat until all are back.
+  for (let n = 0; n < 5 && /\u0000\d+\u0000/.test(out); n++) out = out.replace(/\u0000(\d+)\u0000/g, (_, i) => tokens[Number(i)] ?? "");
+  return out;
 }
 
 const SCRIPTURE_REF = /^[—–-]?\s*(?:[1-3]\s?)?[A-Z][A-Za-z]+\.?\s+\d+:\d+/;

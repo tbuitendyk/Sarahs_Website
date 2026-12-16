@@ -76,7 +76,28 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   - The admin shows those boxes only when no book is chosen (`showIf` on group fields).
 - `contact`
 - `progress`: title, eyebrow and `items` (each with `show_bar` and `percent` 0–100)
-- `blog`: posts with title, date (yyyy-mm-dd) and body
+- `blog`: blog posts and book reviews (admin section "Blog & reviews"). Every entry has its own page at
+  `/blog/<slug>.html`.
+  - **Common fields:** `type` (`post`, the default, or `review`), `title`, `date` (yyyy-mm-dd), `body` (Markdown),
+    and `slug`.
+    - The admin fills `slug` from the title on the first save (`fillPostSlugs`), so the address stays put.
+    - `render.js` falls back to `slugify(title)` and de-duplicates.
+  - **Review fields:** `author`, `cover`, `content_rating` and `personal_rating` (0–5 in halves, or "" for none),
+    `content_notes` (plain lines shown under the Content Rating, each through `inline()`), and `find_link` (no
+    button when empty).
+  - **The Blog page** is a grid (3 / 2 / 1 columns) with All · Blog · Book Reviews filters.
+    - `?show=posts|reviews` is filtered by the server (cards get `hidden`); `site.js` switches instantly and updates
+      the address.
+    - A review card shows only the cover, "Book Review", the title, the author, both ratings and Read more.
+    - A post card shows the date, title, an excerpt and Read more.
+  - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how half stars work.
+  - **Admin:** list sections support `adds` (several add buttons), `search` (find by title), `showIf` on list-item
+    fields, labels that depend on the item, a `stars` field type and `rows` on text fields.
+  - **The imported reviews** came from the old review blog "Reader's Cove" (scbbooks0.wordpress.com) in
+    December 2026. That's 158 reviews and 2 cover-reveal posts, checked word for word against the original.
+    - Covers are in `public/assets/images/reviews/`.
+    - Ratings that weren't 0–5 in halves (4.64, 6, "3.5 – 4", emoji) kept Sarah's exact line. For Content it's in the
+      notes; for Personal it's in the review text.
 - `pages`: title, slug, menu (`main`, `under-my-books`, `no`), menu_position, body, book_list, list_id, hide_card_downloads, signup, unlock_box, subscribers_only, hidden…
   - `book_list` is `none`, one of the fixed lists (`my-books`, `anthologies`, `igs-files`, `subscribers`), or `own`.
     - `own` means the page has its own list, keyed `page:<list_id>`. `list_id` is set once, when `own` is first
@@ -143,6 +164,7 @@ Addresses:
 - `/` is home; `/blog.html`, `/contact.html` and `/in-progress.html` are built in.
 - `/<slug>.html` is a page.
 - `/books/<id>.html` is a book's page; it exists only if the book has a description or at least one download.
+- `/blog/<slug>.html` is a blog post or book review. `/blog.html?show=posts|reviews` opens the Blog page filtered.
 - `/files/<name>` serves an upload.
 
 Menu positions: Home 10, Blog 20, Contact 40, In Progress 50, About 30, My Books 60. Pages "under My Books" hang off the page with slug `books`.
@@ -160,6 +182,11 @@ Menu positions: Home 10, Blog 20, Contact 40, In Progress 50, About 30, My Books
   - Uploads are limited to the extensions in `store.js` (no html or svg).
   - Never link to hidden pages (`hidden: true`); they and hidden books get `noindex`.
 - **Free-plan limits:** about 10 ms of CPU per request (so PBKDF2 uses 20,000 rounds), KV allows 1,000 writes a day, and uploads are limited to 10 MB.
+  - **Content size:** about 440 KB with the 160 reviews.
+    - Reading it takes about 1 ms. The whole Blog page takes about 4 ms, so keep the grid cheap: no `indent()` over
+      it, and excerpts format only the start of a post.
+    - Undo & history keeps at most 250 versions (`trimHistory` in store.js), so 1 GB of KV can't fill up.
+    - `MAX_CONTENT_BYTES` is 2 MB.
 - **Test before committing:**
   - Run the dev server.
   - Check pages with curl or Playwright.
@@ -203,5 +230,12 @@ This writes the site plus `admin-login.html` and `admin.html` (a practice admin 
 - The **newsletter signup** and **reader reviews** sections still say "Coming soon…".
 - **IGS #3 and #4** are placeholders based on "Four stories". In the starting content, IGS #2–#4 have
   `hide_buy` on; IGS #1 keeps its greyed-out Buy the book button.
+- **Imported reviews, things Sarah may want to finish in the admin:**
+  - 9 reviews from August 2024 have no cover; their pictures were on scbstories.wordpress.com, which refuses
+    downloads. They show the dark cover with the title and author instead.
+  - 8 reviews have a rating that doesn't fit the stars (above 5, a range, emoji, or the pie/dragon ratings), so those
+    stars are empty.
+  - The old blog's age categories (Middle Grade, Young Adult, General (Adult), New Adult) weren't carried over. A
+    category field and filter were offered.
 - **Visitor counting is built, but not switched on.** It needs the D1 database and `STATS` binding from SETUP.md step 9.
   The user can do that at launch or any time later.
