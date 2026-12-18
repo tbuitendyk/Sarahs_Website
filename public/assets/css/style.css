@@ -275,6 +275,14 @@ p { margin: 0 0 1.1em; }
 .page-hero h1 { color: #fff; margin: 0; }
 .page-hero .eyebrow { color: var(--gold); }
 .page-hero .lede { color: var(--on-ink); max-width: 46rem; margin: 0.9rem auto 0; font-style: italic; }
+/* Something beside the title (a TRI-SARAH-TOPS pick's dinosaur) */
+.hero-side { display: flex; align-items: center; justify-content: center; gap: 1rem 1.75rem; }
+.hero-words { min-width: 0; }
+.page-hero .dino { width: 5.75rem; color: var(--gold); --dino-bg: var(--ink); --dino-line: 2px; }
+@media (max-width: 560px) {
+  .hero-side { gap: 0.9rem; }
+  .page-hero .dino { width: 4rem; --dino-line: 1.6px; }
+}
 
 /* ---------- Sections ---------- */
 
@@ -570,7 +578,27 @@ a:hover > .cover-placeholder { transform: translateY(-3px); }
 }
 .post-pick:focus { outline: 2px solid var(--gold-deep); outline-offset: 1px; }
 .post-pick[hidden] { display: none; }
+/* TRI-SARAH-TOPS picks only: a tick box with the little dinosaur */
+.post-fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+}
+.post-fav[hidden] { display: none; }
+.post-fav input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--gold-deep); cursor: pointer; }
+.post-fav .dino { width: 2.5rem; color: var(--gold-bar); --dino-bg: #fff; --dino-line: 1.3px; }
+.post-fav:has(input:checked) { border-color: var(--gold-deep); background: #fdf5e4; }
+.post-fav:has(input:checked) .dino { --dino-bg: #fdf5e4; }
+.post-fav:focus-within { outline: 2px solid var(--gold-deep); outline-offset: 1px; }
 @media (max-width: 560px) {
+  .post-fav { flex: 1 1 100%; justify-content: center; }
   .post-pick { flex: 1 1 calc(50% - 0.3rem); min-width: 0; }
   .post-search input[type=search] { flex: 1 1 100%; }
 }
@@ -664,6 +692,15 @@ a.pager-btn[aria-current]:hover { color: var(--gold); border-color: var(--ink); 
 .post-card-title a { color: var(--ink); text-decoration: none; }
 .post-card-title a:hover { color: var(--gold-deep); }
 .post-card-author { font-style: italic; color: var(--muted); margin: 0 0 0.75rem; }
+/* A TRI-SARAH-TOPS pick: the little dinosaur to the right of the title and author */
+.post-card-head { display: flex; align-items: flex-start; gap: 0.75rem; }
+.post-card-name { flex: 1 1 auto; min-width: 0; }
+.post-card-head .dino { width: 3.6rem; margin-top: 0.1rem; color: var(--gold-bar); --dino-bg: #fff; --dino-line: 1.5px; }
+/* The dinosaur itself (assets/admin/dino.js): gold lines, its shapes filled with the colour behind it (--dino-bg) */
+.dino { display: block; flex: none; height: auto; overflow: visible; }
+.dino path, .dino circle { vector-effect: non-scaling-stroke; stroke-width: var(--dino-line, 1.6px); }
+.dino .dino-fill { fill: var(--dino-bg, #fff); }
+.dino .dino-dot { fill: currentColor; stroke: none; }
 .post-excerpt { font-size: 0.97rem; margin: 0.4rem 0 0; }
 .post-card .btn-row { margin-top: auto; padding-top: 1.1rem; }
 .post-card .btn { flex: 1 1 auto; text-align: center; padding: 0.6rem 0.75rem; font-size: 0.7rem; }

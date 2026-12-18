@@ -37,6 +37,7 @@ public/                 Static files (Pages output directory)
     markdown.js         Markdown -> HTML; shared by render.js and the editor
     goodreads.js        "Copy for Goodreads": a book review as Goodreads text (and HTML), laid out like her Reader's Cove posts
     tags.js             age groups and genres: the name lists, their short forms, renaming (shared with render.js)
+    dino.js             the TRI-SARAH-TOPS picks dinosaur (line-art SVG; shared with render.js)
     api.js              calls /api/admin/*; demo mode for previews (window.SB_DEMO)
     tar.js              builds the .tar.gz for "Download a backup now"
   _routes.json          /assets/css|js|images|admin are served directly; everything else (incl. downloads) goes to the function
@@ -99,6 +100,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   - `follow_text` (Markdown, empty means none): Sarah's line under the rating system button, now "I also put reviews
     on Goodreads at:" and her Goodreads link (before that, a Reader's Cove email line). It's `div#review-follow`,
     shown only when All or Book Reviews is chosen (`site.js` toggles it). The About page has the same line in its body.
+  - `show_favorites` (on unless false) and `favorite_label` (default "TRI-SARAH-TOPS picks"): the picks tick box on
+    the Blog page. See "TRI-SARAH-TOPS picks" under `blog`.
 - `blog`: blog posts, book reviews and movie/TV show reviews (admin section "Blog and Reviews"). Every entry has its
   own page at `/blog/<slug>.html`.
   - **Common fields:** `type` (`post`, the default; `review`, a book review; or `screen`, a movie or TV show review),
@@ -108,8 +111,12 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - `render.js` falls back to `slugify(title)` and de-duplicates.
   - **Review fields:** `author`, `cover`, `content_rating` and `personal_rating` (0–5 in halves, or "" for none;
     no rating goes above five stars: a six-star Personal Rating was tried in December 2026 and taken back out),
-    `content_notes` (plain lines shown under the Content Rating, each through `inline()`), `ages`, `genres` and
-    `faith` (shown as "Info" under the ratings), and `find_link` (no button when empty).
+    `content_notes` (plain lines shown under the Content Rating, each through `inline()`), `personal_number`,
+    `favorite`, `ages`, `genres` and `faith` (shown as "Info" under the ratings), and `find_link` (no button when empty).
+    - On the review's page the Personal Rating's number is under its stars (`p.rating-notes`, like the Content
+      Rating's notes): `personal_number` (Sarah's own, e.g. "4.8", "3.5 – 4", "🐉🐉🐉🐉"; through `inline()`) or else
+      the stars as a number ("4.5"). With only a number, it shows without stars. Cards show stars only. The Goodreads
+      copy uses the same number.
     - `youth_appropriate` is no longer shown or edited: the user had it cut (December 2026) because it repeated the
       age group. The 9 old values are still in the content, so they could be brought back.
   - **Age groups and genres** (`ages` / `genres` on book and movie/TV reviews: lists of names, ticked in the admin):
@@ -152,6 +159,16 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - A review card shows only the cover, "Book Review" with its age groups and genres, the title, the author,
       both ratings and Read more.
     - A post card shows the date, title, an excerpt and Read more.
+  - **TRI-SARAH-TOPS picks** (`favorite: true` on a book or movie/TV review; the user's request, December 2026, in place
+    of a sixth star): the little dinosaur (`dinoSvg()` in `dino.js`, labelled `favorite_label`) is to the right of the
+    title and author on its card (`.post-card-head`) and in the top panel of its page (`pageHero(…, side)`,
+    `.hero-side`).
+    - Cards get `data-fav="1"`. The Blog page's `label.post-fav` tick box (`?fav=1`, filtered on the server and in
+      site.js, kept in the page links) shows only picks. It's there only when `show_favorites` is on and some review
+      is a pick; like the age and genre lists it's hidden and ignored when Blog is chosen. Blog posts are never picks.
+    - The dinosaur is drawn in lines (`currentColor`); its shapes are filled with `--dino-bg`, which must be the
+      colour behind it, and `--dino-line` sets the line thickness. style.css and admin.css both have the `.dino` rules.
+      The admin's list shows a "Pick" badge with it.
   - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how half stars work. Always five.
   - **Admin:** list sections support `adds` (several add buttons), `search` (find by title), `showIf` on list-item
     fields, labels that depend on the item, a `stars` field type, `rows` on text fields, and `onCommit` on text
@@ -164,7 +181,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - Goodreads' review box is plain text that keeps line breaks and takes "some html": `<b>`, `<i>`, `<a href>`,
       `<blockquote>`. So the plain-text copy is that (`goodreadsText()`); the HTML copy is for editors that take
       formatting. Goodreads shows the book's cover and star rating itself, so neither is in the copy.
-    - Layout, like her Reader's Cove posts: Content Rating and notes, Personal Rating, Info (age group, genre, Faith),
+    - Layout, like her Reader's Cove posts: Content Rating and notes, Personal Rating (`personal_number` or the
+      stars' number), Info (age group, genre, Faith),
       the `rating_help` link (absolute, to this site's `/ratings.html`), then the body. No find link.
     - Her Goodreads reviews can only be seen when signed in, so the layout couldn't be compared with them, and pasting
       into Goodreads couldn't be tested (it needs her login).
@@ -177,7 +195,14 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
       notes; for Personal it's in the review text.
     - When Personal Rating became six stars, three reviews got their stars, following the import's rule (a plain
       rating line comes out of the review; one with a comment stays): Dying to Read (5.5) and The Trees of New
-      Cheltenham (6) lost their plain line (the row of 🎄 stays), Northanger Abbey (6) keeps its line.
+      Cheltenham (6) lost their plain line (the row of 🎄 stays), Northanger Abbey (6) kept its line.
+    - Then (December 2026), at the user's request: those three became five stars and TRI-SARAH-TOPS picks; every
+      "Personal Rating" line at the top of a review came out. The 8 with a comment have the comment, word for word
+      with its brackets, as the first line under "Thoughts" (Mortal Sight, Sense and Sensibility, Exiles, Alice’s
+      Adventures in Wonderland, Mail-Order Lady, Northanger Abbey, The Miserable Mill, Animal Farm). The 8 with only
+      a number have it in `personal_number` (Courageous Love 4.8, A Mountain Christmas Romance 3.9, The Beat I Drum
+      3.7, Sons of Day and Night "5 – 6", Warsafe "3.5 – 4", Listening to the Rain "3.5-4", A Hearthful of Hatchlings
+      🐉🐉🐉🐉, A Taste of Tea and Tenderness 🥧🥧🥧).
     - "Info" sections moved into `faith`/`youth_appropriate`.
     - The repeated "(If there is ever any confusion with my rating system check in my bio)" paragraph was removed
       from 25 reviews, because `rating_help` now shows it.
@@ -355,7 +380,9 @@ This writes the site plus `admin-login.html` and `admin.html` (a practice admin 
   - 9 reviews from August 2024 have no cover; their pictures were on scbstories.wordpress.com, which refuses
     downloads. They show the dark cover with the title and author instead.
   - 5 reviews have a rating that doesn't fit the stars (a personal rating range such as "3.5 – 4", or the pie/dragon
-    ratings), so those stars are empty.
+    ratings), so those stars are empty; their number shows on its own, from `personal_number`.
+  - The rating system text (`reviews_intro`) still has Sarah's line "⭐⭐⭐⭐⭐⭐: Absolute favorite", from when six
+    stars meant a favourite. Picks are now the dinosaur; she may want to change that line herself.
   - Only 12 reviews had genres on the old blog, so most reviews have none yet. Sarah can tick them in the admin.
 - **Visitor counting and comments are built, but not switched on.** They need the D1 database and `STATS` binding from SETUP.md step 9.
   The user can do that at launch or any time later.

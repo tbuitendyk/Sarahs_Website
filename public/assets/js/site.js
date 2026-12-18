@@ -33,6 +33,9 @@
   var picks = [];
   var sels = form ? form.querySelectorAll("select.post-pick") : [];
   for (var si = 0; si < sels.length; si++) picks.push({ el: sels[si], param: sels[si].name, value: "" });
+  // TRI-SARAH-TOPS picks only (a tick box, when some review is a pick). Picks have data-fav="1".
+  var fav = form ? form.querySelector("input[name=fav]") : null;
+  var favBox = fav && fav.closest ? fav.closest(".post-fav") : null;
   var per = grid ? parseInt(grid.getAttribute("data-per-page"), 10) : 0;
   if (!(per > 0)) per = 0;
   var show = "all";
@@ -58,12 +61,14 @@
       if (pk.el.value !== v) pk.el.value = "";
       pk.value = pk.el.value;
     });
+    if (fav) fav.checked = params.fav === "1";
   }
 
   function address(q, n) {
     var parts = [];
     if (show !== "all") parts.push("show=" + show);
     if (show !== "posts") picks.forEach(function (pk) { if (pk.value) parts.push(pk.param + "=" + encodeURIComponent(pk.value)); });
+    if (show !== "posts" && fav && fav.checked) parts.push("fav=1");
     if (q) parts.push("q=" + encodeURIComponent(q));
     if (n > 1) parts.push("page=" + n);
     return location.pathname + (parts.length ? "?" + parts.join("&") : "");
@@ -103,20 +108,21 @@
     pagerNav.innerHTML = html.join("\n");
   }
 
-  // how: "" (only show), "replace" (update the address) or "push" (a new step for the Back button).
-  // Whether a card has the age group or genre chosen in every list (the lists don't apply to blog posts).
+  // Whether a card has the age group or genre chosen in every list, and is a pick when only picks are wanted
+  // (none of these apply to blog posts).
   function fits(card) {
     if (show === "posts") return true;
     for (var k = 0; k < picks.length; k++) {
       var have = " " + (card.getAttribute("data-" + picks[k].param + "s") || "") + " ";
       if (picks[k].value && have.indexOf(" " + picks[k].value + " ") === -1) return false;
     }
-    return true;
+    return !(fav && fav.checked) || card.getAttribute("data-fav") === "1";
   }
 
+  // how: "" (only show), "replace" (update the address) or "push" (a new step for the Back button).
   function apply(how) {
     var q = box ? box.value.trim().toLowerCase() : "";
-    var picked = show !== "posts" && picks.some(function (pk) { return pk.value; });
+    var picked = show !== "posts" && (picks.some(function (pk) { return pk.value; }) || Boolean(fav && fav.checked));
     var matches = [];
     for (var i = 0; i < cards.length; i++) {
       var type = cards[i].getAttribute("data-type");
@@ -135,6 +141,7 @@
     if (about) about.hidden = show === "posts";
     if (follow) follow.hidden = show !== "all" && show !== "reviews";
     picks.forEach(function (pk) { pk.el.hidden = show === "posts"; });
+    if (favBox) favBox.hidden = show === "posts";
     var links = bar.querySelectorAll("a[data-show]");
     for (var j = 0; j < links.length; j++) {
       if (links[j].getAttribute("data-show") === show) links[j].setAttribute("aria-current", "true");
@@ -177,6 +184,7 @@
     picks.forEach(function (pk) {
       pk.el.addEventListener("change", function () { pk.value = pk.el.value; page = 1; apply("replace"); });
     });
+    if (fav) fav.addEventListener("change", function () { page = 1; apply("replace"); });
     if (!hiddenShow) {
       hiddenShow = document.createElement("input");
       hiddenShow.type = "hidden"; hiddenShow.name = "show";

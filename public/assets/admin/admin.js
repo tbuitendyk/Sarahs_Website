@@ -5,6 +5,7 @@ import { api } from "./api.js";
 import { assetUrl } from "./markdown.js";
 import { tarGz } from "./tar.js";
 import { goodreadsCopy } from "./goodreads.js";
+import { dinoSvg } from "./dino.js";
 
 const app = document.getElementById("app");
 const state = {
@@ -439,6 +440,14 @@ function listEditor(arr, cfg, sectionCfg) {
     if (sectionCfg?.id === "blog") {
       const kind = item.type === "review" ? "Book review" : item.type === "screen" ? (item.screen_kind === "tv" ? "TV show review" : "Movie review") : "Blog post";
       out.push(h("span", { class: item.type === "review" ? "badge badge-review" : item.type === "screen" ? "badge badge-screen" : "badge" }, kind));
+      if (item.favorite === true && item.type !== "post" && item.type) {
+        // A TRI-SARAH-TOPS pick: the same little dinosaur as on the website.
+        const name = String(state.data?.blog_page?.favorite_label ?? "").trim() || "TRI-SARAH-TOPS picks";
+        const pick = h("span", { class: "badge badge-fav", title: name });
+        pick.innerHTML = dinoSvg();
+        pick.append(" Pick");
+        out.push(pick);
+      }
       if (item.date) out.push(h("span", { class: "badge badge-muted" }, item.date));
     }
     return out;
@@ -468,7 +477,7 @@ function listEditor(arr, cfg, sectionCfg) {
       for (const f of cfg.fields) {
         const fieldEl = renderField(item, f, (key) => {
           if (key === "title" || cfg.summary) titleEl.textContent = summaryOf(item);
-          if (["show_on", "menu", "hidden", "date", "subscribers_only", "type", "screen_kind"].includes(key)) badgeEl.replaceChildren(...badges(item));
+          if (["show_on", "menu", "hidden", "date", "subscribers_only", "type", "screen_kind", "favorite"].includes(key)) badgeEl.replaceChildren(...badges(item));
           for (const [g, gEl] of conditional) gEl.hidden = !g.showIf(item);
         });
         if (f.showIf) { fieldEl.hidden = !f.showIf(item); conditional.push([f, fieldEl]); }
@@ -1186,6 +1195,9 @@ function upgradeContent(data) {
     if (data.blog_page.ages === undefined) data.blog_page.ages = "";
     if (data.blog_page.show_genres === undefined) data.blog_page.show_genres = true;
     if (data.blog_page.genres === undefined) data.blog_page.genres = "";
+    // The TRI-SARAH-TOPS picks choice is on, with its name filled in.
+    if (data.blog_page.show_favorites === undefined) data.blog_page.show_favorites = true;
+    if (data.blog_page.favorite_label === undefined) data.blog_page.favorite_label = "TRI-SARAH-TOPS picks";
   }
   for (const p of Array.isArray(data?.pages) ? data.pages : []) {
     if (p && typeof p === "object" && p.book_list === "own" && !p.list_id) p.list_id = p.slug || "";

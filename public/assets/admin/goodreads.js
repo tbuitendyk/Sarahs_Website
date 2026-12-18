@@ -29,8 +29,10 @@ export function goodreadsCopy(item, data, origin) {
   if (content !== null || notes.length) {
     parts.push(`<p><strong>Content Rating</strong>${content !== null ? `: ${number(content)}` : ""}${notes.length ? "<br>" + notes.join("<br>") : ""}</p>`);
   }
+  // Her own number when she wrote one (e.g. "4.8"), otherwise the stars' number.
   const personal = rating(item.personal_rating);
-  if (personal !== null) parts.push(`<p><strong>Personal Rating</strong>: ${number(personal)}</p>`);
+  const own = inline(text(item.personal_number), base);
+  if (own || personal !== null) parts.push(`<p><strong>Personal Rating</strong>: ${own || number(personal)}</p>`);
   // Info, as on the website: the age group, the genre and Faith.
   const page = data && typeof data === "object" && data.blog_page && typeof data.blog_page === "object" ? data.blog_page : {};
   const ages = tagsOf(item, "ages", tagNames(page.ages));
@@ -41,7 +43,7 @@ export function goodreadsCopy(item, data, origin) {
   if (info.length) parts.push(`<p><strong>Info</strong>:<br>${info.join("<br>")}</p>`);
 
   // The same line as under the Info on the website, linking to the rating system page there.
-  const rated = ["content_rating", "personal_rating", "content_notes", "faith"].some((k) => text(item[k])) || ages.length > 0 || genres.length > 0;
+  const rated = ["content_rating", "personal_rating", "personal_number", "content_notes", "faith"].some((k) => text(item[k])) || ages.length > 0 || genres.length > 0;
   if (rated && text(page.rating_help) && text(page.reviews_intro)) {
     parts.push(`<p><a href="${esc(base + "ratings.html")}">${esc(smartQuotes(text(page.rating_help)))}</a></p>`);
   }

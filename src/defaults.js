@@ -110,6 +110,8 @@ export default {
     "ages": "Middle Grade\nYoung Adult\nNew Adult\nGeneral",
     "show_genres": true,
     "genres": "1900s Time\nAdventure and Suspense\nClassic\nContemporary\nHistorical\nMystery\nRomance\nSlice of Life\nSpeculative Fiction",
+    "show_favorites": true,
+    "favorite_label": "TRI-SARAH-TOPS picks",
     "rating_page_title": "My Rating System",
     "reviews_intro": "I always have two ratings: Personal and Content. (I will have my Goodreads rating as the content as sometimes a book just doesn’t interest me even if it’s perfectly wholesome. A book like that doesn’t deserve a low rating just because I wasn’t in the mood while reading the book.)\n\nMy personal ratings are simple, really:\\\n⭐⭐⭐⭐⭐⭐: Absolute favorite\\\n⭐⭐⭐⭐⭐: Loved and not putdownable\\\n⭐⭐⭐⭐: Loved but putdownable\\\n⭐⭐⭐: Liked but not loved.\\\n⭐⭐: Didn’t like.\\\n⭐: Really Didn’t like.\\\nNone: DNF\n\nContent rating is an average of each score of each category. E.g. a book with 5 romance, 4 violence, 3 profanity, would be 4 Stars.\n\nRomance\\\n5 None to mild kissing (hand holding\\\n4 longer kissing (touching, snuggling etc.\\\n3 descriptive kissing (descriptive, neck, etc.)\\\n2 Steamy fade to black\\\n1 Spice in the page\n\nViolence\\\n5 G – Mild to None\\\n4 PG – Some Blood\\\n3 PG13 – Blood and Violence. No Gore\\\n2 R – Gory and descriptive\\\n1 NC-17 – Really, Really Gory\n\nProfanity/Language\\\n5 None/Mentioned but not written, fake words\\\n4 darn – crap etc. (more than two) (words that aren’t good, but aren’t making light of the things of God)\\\n3 o-m-g – hell- type words (more than one.)\\\n2 the b words\\\n1 f bombs and taking Jesus name in vain\n\nUnderneath the ratings I will have a section with info where I mention the Age range, genres, as well as faith content.",
     "follow_text": "I also put reviews on Goodreads at: [https://www.goodreads.com/bcs19](https://www.goodreads.com/bcs19)",
@@ -123,7 +125,9 @@ export default {
       "cover": "/assets/images/reviews/dying-to-read-by-chautona-havig.jpg",
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5 (nothing past a kiss or hug)\nViolence: 4 (characters getting hurt, killed, etc. blood, no gore.)\nProfanity/Language: 5 (nothing is ever written out. But a bunch of characters are said to curse and swear.)",
-      "personal_rating": 5.5,
+      "personal_rating": 5,
+      "personal_number": "",
+      "favorite": true,
       "ages": [
         "General",
         "New Adult"
@@ -149,6 +153,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "Romance: 4 (Forced kiss, sold to be a ‘wife’, mention of being sold to be prostitutes, women checking to see if a woman has been with a man…, kiss between husband and wife, some kissing between an unmarried couple.)\nViolence: 4.5 (some blood, killing, no gore.)\nProfanity/Language: 5",
       "personal_rating": 3,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -172,6 +178,8 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 5 (two side characters are in love but in such a sweet amazing way! One of the MCs was born out of wedlock.)\nViolence: 5 (some injuries etc. nothing described at all.)\nProfanity/Language: 5 (mention once I think, but only mentioned.)",
       "personal_rating": 4,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -193,6 +201,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5 (one kiss, girls crushing on a guy)\nViolence: 4 (Some blood and injuries, nothing graphic – the beginning is, in my opinion, quite creepy, death, scary visions.)\nProfanity/Language: 5",
       "personal_rating": 3,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -205,7 +215,7 @@ export default {
       "youth_appropriate": "Older teen",
       "find_link": "",
       "date": "2026-11-28",
-      "body": "**Personal Rating**: 3 ( It was okay)\n\nI received a copy of this book from Enclave Publishing and was not required to leave a positive review.\n\n**Synopsis**:\\\nWhen Worlds Collide, Shadow Wrestles Light\n\nSeventeen-year-old Cera Marlowe wants a normal life; one where she and her mom can stop skipping town every time a disturbing vision strikes. But when a girl she knows is murdered by a monster she can’t explain, Cera’s world turns upside down.\n\nSuddenly thrown into an ancient supernatural battle, Cera discovers she’s not alone in her gifting and vows to use her visions to save lives. But why does John Milton’s poem Paradise Lost keep interrupting her thoughts?\n\nIn a race against time and a war against unearthly creatures, will decoding messages embedded in the works of classic literature be enough to stop the bloodshed and protect those she loves?\n\n**Thoughts**:\n\nI feel bad giving a book I was given to review a personal three stars. But it’s my honest reaction. It was okay. I’ll start with the pros so you can see that it’s mostly just my personal opinion, not content (it’s a 4.6 star book content wise.)\n\n**Pros** —\\\nIt’s a clean, Christian, YA book. Think of all the secular, unclean YA books out there and you’ll see why this is a pro\n\nThe whole idea of the book is interesting. It has a cool plot, characters, and execution. It’s a story that is actually interesting. (Sure, there are things that are cliché, but it’s still a cool idea.\n\nIt ends on a cliffhanger. And has the second book published.\n\nIt has character growth.\n\nAction.\n\nGood writing (from what I noticed.)\n\nBudding, clean, romance.\n\nThe characters are cool.\n\nSpiritual battles.\n\n**Cons** —\\\nI … did not relate at all to Cara. Sure, she went through a lot of stuff, but I just can’t understand pretty much any of her actions. To be honest, most of the characters were unreliable for me.\n\nIt was creepy. The second the smell of sulphur was mentioned in chapter one I knew it would be creepy. (In a setting like this book, the smell of sulphur pretty much means one thing.)\n\nFor the longest part it felt hopeless, dark, and heavy. Yes, I know that goes with this genre, but still, I didn’t feel like there was much relief from the heaviness.\n\nWhy did what felt like every gir hate Cara just because she was a girl and Maddox rescued her? That’s just … annoying to me.\n\nAnd the fact that Cara is a mix of the good guys and the bady guys. A mix that is forbidden. If we were just dealing with humans and people not liking that someone married someone else from a different culture. I don’t care. But when you mix in once humans who are now immortal and possibly inhuman and very clearly on the side of darkness and a human who is on the side of light…it gets extra, extra creepy for me.\n\n---\n\n**Questions**:\n\nHave you ever read this book? What was your experience with it?\n\nAre you interested in reading it now, and would you buy it?",
+      "body": "I received a copy of this book from Enclave Publishing and was not required to leave a positive review.\n\n**Synopsis**:\\\nWhen Worlds Collide, Shadow Wrestles Light\n\nSeventeen-year-old Cera Marlowe wants a normal life; one where she and her mom can stop skipping town every time a disturbing vision strikes. But when a girl she knows is murdered by a monster she can’t explain, Cera’s world turns upside down.\n\nSuddenly thrown into an ancient supernatural battle, Cera discovers she’s not alone in her gifting and vows to use her visions to save lives. But why does John Milton’s poem Paradise Lost keep interrupting her thoughts?\n\nIn a race against time and a war against unearthly creatures, will decoding messages embedded in the works of classic literature be enough to stop the bloodshed and protect those she loves?\n\n**Thoughts**:\n\n( It was okay)\n\nI feel bad giving a book I was given to review a personal three stars. But it’s my honest reaction. It was okay. I’ll start with the pros so you can see that it’s mostly just my personal opinion, not content (it’s a 4.6 star book content wise.)\n\n**Pros** —\\\nIt’s a clean, Christian, YA book. Think of all the secular, unclean YA books out there and you’ll see why this is a pro\n\nThe whole idea of the book is interesting. It has a cool plot, characters, and execution. It’s a story that is actually interesting. (Sure, there are things that are cliché, but it’s still a cool idea.\n\nIt ends on a cliffhanger. And has the second book published.\n\nIt has character growth.\n\nAction.\n\nGood writing (from what I noticed.)\n\nBudding, clean, romance.\n\nThe characters are cool.\n\nSpiritual battles.\n\n**Cons** —\\\nI … did not relate at all to Cara. Sure, she went through a lot of stuff, but I just can’t understand pretty much any of her actions. To be honest, most of the characters were unreliable for me.\n\nIt was creepy. The second the smell of sulphur was mentioned in chapter one I knew it would be creepy. (In a setting like this book, the smell of sulphur pretty much means one thing.)\n\nFor the longest part it felt hopeless, dark, and heavy. Yes, I know that goes with this genre, but still, I didn’t feel like there was much relief from the heaviness.\n\nWhy did what felt like every gir hate Cara just because she was a girl and Maddox rescued her? That’s just … annoying to me.\n\nAnd the fact that Cara is a mix of the good guys and the bady guys. A mix that is forbidden. If we were just dealing with humans and people not liking that someone married someone else from a different culture. I don’t care. But when you mix in once humans who are now immortal and possibly inhuman and very clearly on the side of darkness and a human who is on the side of light…it gets extra, extra creepy for me.\n\n---\n\n**Questions**:\n\nHave you ever read this book? What was your experience with it?\n\nAre you interested in reading it now, and would you buy it?",
       "slug": "mortal-sight-by-sandra-fernandez-rhoads"
     },
     {
@@ -216,6 +226,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 4 (Kissing, holding, etc.)\nViolence: 5 (Some violence, nothing described at all.)\nProfanity/Language: 5",
       "personal_rating": 4,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General",
         "New Adult"
@@ -240,6 +252,8 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 5 (bearly not there mentions of a group who provided pleasure…)\nViolence: 5 (There are injuries, death, but not really any blood even.)\nProfanity/Language: 5",
       "personal_rating": 5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -262,6 +276,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5\nViolence: 4 (a little bit of blood.)\nProfanity/Language: 5",
       "personal_rating": 4.5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General",
         "New Adult"
@@ -286,6 +302,8 @@ export default {
       "content_rating": 4,
       "content_notes": "Romance: 5\nViolence: 4 (blood, violence, the first description of the sickness was grim but that was the worst.)\nProfanity/Language: 3 (fake words, demon, devil.)",
       "personal_rating": "",
+      "personal_number": "5 – 6",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -297,7 +315,7 @@ export default {
       "youth_appropriate": "Young Adult",
       "find_link": "",
       "date": "2026-10-31",
-      "body": "**Personal Rating: 5 – 6**\n\nI received a copy of this book from Enclave Publishing and was not required to leave a positive review.\n\n**Synopsis**:\\\nNot even death can tell them apart.\n\nIn the wild and lush kingdom of Twinsbane, everyone has a look-alike, and each twin is cursed to die when their double breathes their last. When an ancient plague arises, the kingdom’s only hope is to sever these deadly ties. Yet King Daccias refuses to relinquish the cure, a legendary potion called the Separator.\n\nWaruu, an orphan determined to break these ties, discovers he’s the king’s doppelgänger. He’s certain that if he can switch places, he can save the kingdom. But if anyone learns his true identity, he’ll lose everything—including the people he’s desperately trying to protect.\n\nKing Daccias wants nothing more than for his subjects to cease threatening to behead him if he doesn’t hand over the Separator. Intent on catching those opposing him, he finds himself ensnared in his own trap. If he doesn’t break loose, the kingdom will rest in the hands of an insolent boy who knows nothing about the truth behind the events unfolding around him.\n\nTo save their kingdom, both Waruu and Daccias must face their greatest enemy—each other.\n\n**Thoughts**:\\\nOkay this was an amazing book.\n\nThe character I thought would be the bad guy wasn’t. The character I thought would be the good guy was, in a way, not a good guy. Though it was due to a mistake, trying to do the best thing.\\\nThe characters were so real and the whole twists worked really well.\n\nThe plot: incredible.\n\nThe writing: Really, really well done.\n\nThe characters: Again, amazing.\n\nThe twists: Literally jaw dropping.\n\nWaruu and Daccias are some of the most unique main characters especially with the twist at the end that I have ever seen I think. They each had their own personalities but they were also both doing everything they could to do what they believed was right. The only problem is only one of them is right and the one that was right … was not expected.\n\nI felt so bad for Daccias, and the way everybody hated him. Especially at the end.\n\nAnd then that is the key word in this whole review — the ending. You need to read this book and read it to the end.\n\n---\n\n**Questions**:\n\nHave you ever read this book? What was your experience with it?\n\nAre you interested in reading it now, and would you buy it?",
+      "body": "I received a copy of this book from Enclave Publishing and was not required to leave a positive review.\n\n**Synopsis**:\\\nNot even death can tell them apart.\n\nIn the wild and lush kingdom of Twinsbane, everyone has a look-alike, and each twin is cursed to die when their double breathes their last. When an ancient plague arises, the kingdom’s only hope is to sever these deadly ties. Yet King Daccias refuses to relinquish the cure, a legendary potion called the Separator.\n\nWaruu, an orphan determined to break these ties, discovers he’s the king’s doppelgänger. He’s certain that if he can switch places, he can save the kingdom. But if anyone learns his true identity, he’ll lose everything—including the people he’s desperately trying to protect.\n\nKing Daccias wants nothing more than for his subjects to cease threatening to behead him if he doesn’t hand over the Separator. Intent on catching those opposing him, he finds himself ensnared in his own trap. If he doesn’t break loose, the kingdom will rest in the hands of an insolent boy who knows nothing about the truth behind the events unfolding around him.\n\nTo save their kingdom, both Waruu and Daccias must face their greatest enemy—each other.\n\n**Thoughts**:\\\nOkay this was an amazing book.\n\nThe character I thought would be the bad guy wasn’t. The character I thought would be the good guy was, in a way, not a good guy. Though it was due to a mistake, trying to do the best thing.\\\nThe characters were so real and the whole twists worked really well.\n\nThe plot: incredible.\n\nThe writing: Really, really well done.\n\nThe characters: Again, amazing.\n\nThe twists: Literally jaw dropping.\n\nWaruu and Daccias are some of the most unique main characters especially with the twist at the end that I have ever seen I think. They each had their own personalities but they were also both doing everything they could to do what they believed was right. The only problem is only one of them is right and the one that was right … was not expected.\n\nI felt so bad for Daccias, and the way everybody hated him. Especially at the end.\n\nAnd then that is the key word in this whole review — the ending. You need to read this book and read it to the end.\n\n---\n\n**Questions**:\n\nHave you ever read this book? What was your experience with it?\n\nAre you interested in reading it now, and would you buy it?",
       "slug": "sons-of-day-and-night-by-mariposa-arsteo"
     },
     {
@@ -308,6 +326,8 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 5 (one kiss, bad guys making comments not written out.)\nViolence: 5 (a tiny bit of blood but not described.)\nProfanity/Language: 5 (mentioned only)",
       "personal_rating": 5,
+      "personal_number": "4.8",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -320,7 +340,7 @@ export default {
       "youth_appropriate": "Young Adult",
       "find_link": "",
       "date": "2026-10-26",
-      "body": "**Personal Rating**: 4.8\n\n**Synopsis**:\n\n*Andrea Carter is finally pulling her own weight on the Circle C Ranch she loves. The only thing she loves more than helping to run the ranch is spending time racing and stunt-riding on her horse Shasta, with the help of wrangler Riley Prescott. Little does she know that when she and Riley stumble onto a mysterious cut in the fence around her brother’s prize calves, life is about to get far more exciting–and dangerous.*\n\n*A cryptic warning tied around a brick crashes through the window at a family party. Then cattle begin to die. When the horse barn catches fire, Andi knows this is more than just coincidence. But who is trying to hurt her family–and why? Evidence begins to point to criminals from her brother Justin’s past who want revenge. But that discovery may be too late to keep Andi and her brother’s family out of danger.*\n\n*Now Riley is her only hope of rescue. Can he find her before she disappears from the Circle C forever? Can she keep everyone else safe until then?*\n\n**Thoughts**:\\\nThis was a quick read, I finished it over the course of two days probably about 3 hours in total, but it was really good and I enjoyed it it was very cool getting back into the world of Andrea Carter I’m getting to know the characters again and seeing Andrea’s courage. I love the family love the way that they all stood up for each other and put themselves on the line for the safety of the others.\n\nI will freely admit that I teared up at the end; it was just so amazing. I could almost feel the stress the characters were under and the exhaustion and pain and fear. I’m short, it is really good writing. Plus it made me want to reread the entire series… As much as it takes are awesome I probably won’t do that because I do have a bunch of other things. But it reminded me of all this was such a good reread.\n\nAndrea is such a courageous character, and I love how Susan K. Marlow wrote her to actually grow from the earlier books where she was just continually getting into scrapes and everything, and you could tell that she was younger she was not as experienced in the world. Her sense of justice and her need to protect her loved ones, be they her horse or her family is so… admirable. She’s grown up and you can tell even though she still gets into scrapes, but she still has the loyalty and bravery that I loved the first time I read the books.\n\n**UPDATE**:\\\n(Please note that I have updated my rating system – the fact is I was getting a little bit tired of having to round a perfectly good book up to five stars from 4.6 just because it was for young adults instead of middle grade… That was not exactly thought out well. But this should work now. I hope.)\n\n---\n\n**Questions**:\n\nHave you ever read this book? What was your experience with it?\n\nAre you interested in reading it now, and would you buy it?",
+      "body": "**Synopsis**:\n\n*Andrea Carter is finally pulling her own weight on the Circle C Ranch she loves. The only thing she loves more than helping to run the ranch is spending time racing and stunt-riding on her horse Shasta, with the help of wrangler Riley Prescott. Little does she know that when she and Riley stumble onto a mysterious cut in the fence around her brother’s prize calves, life is about to get far more exciting–and dangerous.*\n\n*A cryptic warning tied around a brick crashes through the window at a family party. Then cattle begin to die. When the horse barn catches fire, Andi knows this is more than just coincidence. But who is trying to hurt her family–and why? Evidence begins to point to criminals from her brother Justin’s past who want revenge. But that discovery may be too late to keep Andi and her brother’s family out of danger.*\n\n*Now Riley is her only hope of rescue. Can he find her before she disappears from the Circle C forever? Can she keep everyone else safe until then?*\n\n**Thoughts**:\\\nThis was a quick read, I finished it over the course of two days probably about 3 hours in total, but it was really good and I enjoyed it it was very cool getting back into the world of Andrea Carter I’m getting to know the characters again and seeing Andrea’s courage. I love the family love the way that they all stood up for each other and put themselves on the line for the safety of the others.\n\nI will freely admit that I teared up at the end; it was just so amazing. I could almost feel the stress the characters were under and the exhaustion and pain and fear. I’m short, it is really good writing. Plus it made me want to reread the entire series… As much as it takes are awesome I probably won’t do that because I do have a bunch of other things. But it reminded me of all this was such a good reread.\n\nAndrea is such a courageous character, and I love how Susan K. Marlow wrote her to actually grow from the earlier books where she was just continually getting into scrapes and everything, and you could tell that she was younger she was not as experienced in the world. Her sense of justice and her need to protect her loved ones, be they her horse or her family is so… admirable. She’s grown up and you can tell even though she still gets into scrapes, but she still has the loyalty and bravery that I loved the first time I read the books.\n\n**UPDATE**:\\\n(Please note that I have updated my rating system – the fact is I was getting a little bit tired of having to round a perfectly good book up to five stars from 4.6 just because it was for young adults instead of middle grade… That was not exactly thought out well. But this should work now. I hope.)\n\n---\n\n**Questions**:\n\nHave you ever read this book? What was your experience with it?\n\nAre you interested in reading it now, and would you buy it?",
       "slug": "courageous-love-by-susan-k-marlow-a-quick-update"
     },
     {
@@ -331,6 +351,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "Romance: 5\nViolence: 5\nFaith: 3\nProfanity/Language: 4.5 (one or two uses of omg but spelled out; Jeez, Louise)\nYouth Appropriate: 5",
       "personal_rating": 5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -353,6 +375,8 @@ export default {
       "content_rating": 4,
       "content_notes": "Romance: 5\nViolence: 4 (death, blood, war, killing oneself, no gore)\nFaith: 2.5 (false gods, seeing creepy things in the night, etc.)\nProfanity/Language: 5 (…I don’t remember if there’s anything.)\nYouth Appropriate: 3.5 (Not for middle graders… Possibly more of a slightly older teens.)",
       "personal_rating": 4.5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -375,6 +399,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.64\nRomance: 5\nViolence: 5\nFaith: 3.2 (mention of going to church)\nProfanity/Language: 5 (heck, jeepers, and one use of Holy Smokes)\nYouth Appropriate: 5",
       "personal_rating": 4.5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -397,6 +423,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.4\nRomance: 5\nViolence: 4\nFaith: 4.5\nProfanity/Language: 5\nYouth Appropriate: 3.5",
       "personal_rating": "",
+      "personal_number": "3.5 – 4",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -405,7 +433,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-10-04",
-      "body": "Personal Rating: 3.5 – 4\n\nI received a copy of this book from Enclave Publishing and was not required to leave a positive review.\n\n**Synopsis**:\\\nPlay. Win. Survive.\n\nThere’s one building on her island that Halley has never the Mercenary House. Perched atop a mountain, surrounded by unnaturally evergreen foliage, the House is rumored to be a breeding ground for criminals. Mercenaries are liars, cheats, spies . . . and maybe, depending on who you ask, killers.\n\nAt the Warsafe headquarters in Seattle, Roscoe is beta testing the company’s new video game. It’s her job to track down glitches—but something is different about this one. Lurking behind the lines of malfunctioning code is a secret that threatens to drag her deeper into the game, forcing her to put her life on the line if she ever wants to come home.\n\nWorlds collide as Roscoe teams up with Halley to uncover the island’s secret and expose Warsafe’s designs. But some mysteries are better left unsolved. As traitor after so-called traitor is revealed to be on their side, they begin to Could Warsafe’s mission be critical enough to justify its cruelty?\n\n**Thoughts**:\n\nPros –\\\nThe idea of this story, the plot and twists and turns, were all super interesting! Set in a futuristic world, with video games that are actually real life, and characters thrown into a world that is unknown. The dystopian setting was super interesting! Not something I normally read, but it drew me in.\n\nThe characters are also very well done, and they … have their own personalitys (something that is pretty hard to do.) There’s not actually any romance – there is a couple quite falling in love, but that is not a part of the storyline. There is some blood, and death, and violence, but nothing is gone into detail or anything. The faith was less then I expected, and not really gone into at all, but when it was mentioned it was clear enough what was going on. There is a Bible verse that was misused, but never really mentioned again.\n\nI liked Andy. And I really got kind of annoyed at the way the others treated him.\n\nCons –\\\nReally, I wouldn’t say there are cons, for a reader who just reads. But I found, as a writer and future editor I did find some things that annoyed me. Nothing huge, but just wondering why things are phrased the way they were, and strange descriptions etc. and the last few chapters honestly could have been combined into one epilogue.\n\n---\n\n(I’m going to try something new, feel free to answer the questions!\n\n**Questions:**\n\nHave you ever read this book? What was your experience with it?\n\nAre you interested in reading it now, and would you buy it?",
+      "body": "I received a copy of this book from Enclave Publishing and was not required to leave a positive review.\n\n**Synopsis**:\\\nPlay. Win. Survive.\n\nThere’s one building on her island that Halley has never the Mercenary House. Perched atop a mountain, surrounded by unnaturally evergreen foliage, the House is rumored to be a breeding ground for criminals. Mercenaries are liars, cheats, spies . . . and maybe, depending on who you ask, killers.\n\nAt the Warsafe headquarters in Seattle, Roscoe is beta testing the company’s new video game. It’s her job to track down glitches—but something is different about this one. Lurking behind the lines of malfunctioning code is a secret that threatens to drag her deeper into the game, forcing her to put her life on the line if she ever wants to come home.\n\nWorlds collide as Roscoe teams up with Halley to uncover the island’s secret and expose Warsafe’s designs. But some mysteries are better left unsolved. As traitor after so-called traitor is revealed to be on their side, they begin to Could Warsafe’s mission be critical enough to justify its cruelty?\n\n**Thoughts**:\n\nPros –\\\nThe idea of this story, the plot and twists and turns, were all super interesting! Set in a futuristic world, with video games that are actually real life, and characters thrown into a world that is unknown. The dystopian setting was super interesting! Not something I normally read, but it drew me in.\n\nThe characters are also very well done, and they … have their own personalitys (something that is pretty hard to do.) There’s not actually any romance – there is a couple quite falling in love, but that is not a part of the storyline. There is some blood, and death, and violence, but nothing is gone into detail or anything. The faith was less then I expected, and not really gone into at all, but when it was mentioned it was clear enough what was going on. There is a Bible verse that was misused, but never really mentioned again.\n\nI liked Andy. And I really got kind of annoyed at the way the others treated him.\n\nCons –\\\nReally, I wouldn’t say there are cons, for a reader who just reads. But I found, as a writer and future editor I did find some things that annoyed me. Nothing huge, but just wondering why things are phrased the way they were, and strange descriptions etc. and the last few chapters honestly could have been combined into one epilogue.\n\n---\n\n(I’m going to try something new, feel free to answer the questions!\n\n**Questions:**\n\nHave you ever read this book? What was your experience with it?\n\nAre you interested in reading it now, and would you buy it?",
       "slug": "warsafe-by-lauren-smyth"
     },
     {
@@ -416,6 +444,8 @@ export default {
       "content_rating": 4,
       "content_notes": "Romance: 5 (granted, there is a character that takes advantage of a never shown character, but it’s just mentioned twice.)\nViolence: 5\nFaith: 3\nProfanity/Language: 3.5 (a few uses of Lord, and good God only.)\nYouth Appropriate: 4",
       "personal_rating": 4,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General",
         "Young Adult"
@@ -425,7 +455,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-09-27",
-      "body": "Personal Rating: 4 (really liked)\n\n**Synopsis**:\\\n‘The more I know of the world, the more am I convinced that I shall never see a man whom I can really love. I require so much!’\n\nMarianne Dashwood wears her heart on her sleeve, and when she falls in love with the dashing but unsuitable John Willoughby she ignores her sister Elinor’s warning that her impulsive behaviour leaves her open to gossip and innuendo. Meanwhile Elinor, always sensitive to social convention, is struggling to conceal her own romantic disappointment, even from those closest to her. Through their parallel experience of love—and its threatened loss—the sisters learn that sense must mix with sensibility if they are to find personal happiness in a society where status and money govern the rules of love.\n\n**Thoughts**:\\\nMy actual enjoyment from reading this book, has more to do with how I read it, I think, than anything else. Mostly I read physical, with a dash of audio and ebook. For me, I read physical books much, much slower, and it’s harder on the brain … makes me think I perhaps should be doing it more … I enjoyed it but I had to force myself to keep going when I was reading the physical version. (The audio and ebook versions were fine though.)\n\nAbout the book though – I really enjoyed this book! The characters, while most of them were annoying, were interesting and we got to see that they all have deeper layers to them making them relatable and actually almost life-like.\n\nEdward was a character who stood loyal to his values even though he didn’t want to, plus he seems to actually care about the people around him, and Elinor’s family.\n\nElinor was a young woman who had sense (and lived with very dramatic people) who didn’t get angry at Edward. I find in many books, if there is a misunderstanding, or something going wrong the MFC will go into hysterics and hate or at least get angry at their love interest. I see how that can be realistic, but I feel like it’s not … how I would want to act. Rather, she thinks things through and realizes that Edward actually does love her, he just can’t do anything about it.\n\nMarianne I think was too young to be out and about meeting young men. But, besides that, I feel like if she was real, and you got on her good side you would have the best and most loyal friend you could ask for. If you got on her good side. She also seems to be very hard to please. She actually grows throughout the book, and I love that! I like her, after her sickness a whole lot more.\n\nWilloughby. Ah, yes. The villain. He is not someone I would like to meet, I don’t like men who chase after women. Plus he made some very bad choices. I don’t feel too sorry for him, but at the same time, I do… If he had been sincere I think he would have made the perfect man for Marianne, but he wasn’t.\n\nColonel Brandon is a wise man, who seeks justice, and who won’t interfere in the choices of others unless it actually harms them. He seems like a nice kind of guy.\n\nMrs. Jennings is jolly, kind, and I can just imagine her eyes sparkling with joy. She cares deeply for her friends and does everything she can to make them happy and content. Sure, she is a busy body, but she also should be a mother bear for the people she cares for.\n\nTo be completely honest, I wouldn’t say this is a Romance book. It’s more a book of overcoming difficulties and finding love. But it’s not a romance. You get all the information that would go in a romance in paragraphs and the rest is them in love, but unable to do anything. The romance itself isn’t really there. But I like that. Too often the romance feels shallow and cheep. But having the fact that they already love eachother and they are separated; that adds depth and reality.\n\n**Jane Austen Favorite Book Order:**\n\n\\1. Northanger Abbey\\\n\\2. Sense and Sensibility\\\n\\3. Emma\\\n4.\\\n5.\\\n6.",
+      "body": "**Synopsis**:\\\n‘The more I know of the world, the more am I convinced that I shall never see a man whom I can really love. I require so much!’\n\nMarianne Dashwood wears her heart on her sleeve, and when she falls in love with the dashing but unsuitable John Willoughby she ignores her sister Elinor’s warning that her impulsive behaviour leaves her open to gossip and innuendo. Meanwhile Elinor, always sensitive to social convention, is struggling to conceal her own romantic disappointment, even from those closest to her. Through their parallel experience of love—and its threatened loss—the sisters learn that sense must mix with sensibility if they are to find personal happiness in a society where status and money govern the rules of love.\n\n**Thoughts**:\\\n(really liked)\\\nMy actual enjoyment from reading this book, has more to do with how I read it, I think, than anything else. Mostly I read physical, with a dash of audio and ebook. For me, I read physical books much, much slower, and it’s harder on the brain … makes me think I perhaps should be doing it more … I enjoyed it but I had to force myself to keep going when I was reading the physical version. (The audio and ebook versions were fine though.)\n\nAbout the book though – I really enjoyed this book! The characters, while most of them were annoying, were interesting and we got to see that they all have deeper layers to them making them relatable and actually almost life-like.\n\nEdward was a character who stood loyal to his values even though he didn’t want to, plus he seems to actually care about the people around him, and Elinor’s family.\n\nElinor was a young woman who had sense (and lived with very dramatic people) who didn’t get angry at Edward. I find in many books, if there is a misunderstanding, or something going wrong the MFC will go into hysterics and hate or at least get angry at their love interest. I see how that can be realistic, but I feel like it’s not … how I would want to act. Rather, she thinks things through and realizes that Edward actually does love her, he just can’t do anything about it.\n\nMarianne I think was too young to be out and about meeting young men. But, besides that, I feel like if she was real, and you got on her good side you would have the best and most loyal friend you could ask for. If you got on her good side. She also seems to be very hard to please. She actually grows throughout the book, and I love that! I like her, after her sickness a whole lot more.\n\nWilloughby. Ah, yes. The villain. He is not someone I would like to meet, I don’t like men who chase after women. Plus he made some very bad choices. I don’t feel too sorry for him, but at the same time, I do… If he had been sincere I think he would have made the perfect man for Marianne, but he wasn’t.\n\nColonel Brandon is a wise man, who seeks justice, and who won’t interfere in the choices of others unless it actually harms them. He seems like a nice kind of guy.\n\nMrs. Jennings is jolly, kind, and I can just imagine her eyes sparkling with joy. She cares deeply for her friends and does everything she can to make them happy and content. Sure, she is a busy body, but she also should be a mother bear for the people she cares for.\n\nTo be completely honest, I wouldn’t say this is a Romance book. It’s more a book of overcoming difficulties and finding love. But it’s not a romance. You get all the information that would go in a romance in paragraphs and the rest is them in love, but unable to do anything. The romance itself isn’t really there. But I like that. Too often the romance feels shallow and cheep. But having the fact that they already love eachother and they are separated; that adds depth and reality.\n\n**Jane Austen Favorite Book Order:**\n\n\\1. Northanger Abbey\\\n\\2. Sense and Sensibility\\\n\\3. Emma\\\n4.\\\n5.\\\n6.",
       "slug": "sense-and-sensibility-by-jane-austen"
     },
     {
@@ -436,6 +466,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.3\nRomance: 4 (kissing, hugging, all clean.)\nViolence: 4 (some blood, and violence, no gore.)\nFaith: 5\nProfanity/Language: 5\nYouth Appropriate: 3.5 (General, but young adults can enjoy it.)",
       "personal_rating": 4,
+      "personal_number": "3.9",
+      "favorite": false,
       "ages": [
         "General",
         "Young Adult"
@@ -445,7 +477,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-09-22",
-      "body": "**Personal Rating: 3.9**\n\n**Synopsis**:\\\nOnly the fearless believe in Christmas miracles. Stripped of the family so important to his Viking heritage, Matthias Bjork is now on the hunt for his sister. Despite combing the entire Wyoming Territory, he hasn’t found any substantial leads regarding her whereabouts, but he has discovered a most unusual woman. This woodland nymph who’s come to work for his good friend in the quiet town of Mountain Bluff is like no one he’s ever met.Opal Boyd has finally found the haven she’s longed for all her life in a most unlikely place—working for a German couple in this remote Wyoming mountain town. She learned long ago that most men couldn’t be trusted, but when a mountain man stops in the boarding house where she works, he seems to have the respect and affection of the two people she’s learned to trust implicitly.When Matthias shares the magical experience of his family’s traditional Viking Yule celebration, Opal can’t help but fall a little more in love with him each of the twelve days of Christmas. But when his search for his sister lands Opal in danger, what must Matthias sacrifice to rescue her? From a USA Today bestselling author comes another thrilling tale of love and courage on the western frontier.\n\n**Thoughts**:\\\nOverall, I did enjoy this book. The characters were interesting, mostly Opal and the Mr. And Mrs. S (they were probably my favorite characters!). The reason my personal rating is so close to a four but not quite is because, while I really did like most of it there were some parts that … I honestly just didn’t enjoy. But, that is just personal taste.\n\nThe parts I liked the best (besides the epilogue) was when they would be sitting around the fire, talking, having cozy Christmas traditions. Christmas! That is such a cozy time of year for me!\n\nAnd the epilogue! That made me cry. It was absolutely perfect, the best part of the whole book in my opinion.\n\nThe things I didn’t really like, mostly had to do with the romance and violence (I feel like my tastes are changing). Not that there was stuff that was bad, not at all, I just felt like it was … not something I really really enjoyed. The romance I honestly felt was a little fast, or perhaps shallow. I really don’t know the exact word, but I feel like while it’s questioned whether love was more than just a feeling there was a lot of feeling, and wanting and such. Note: there is nothing that is bad. Sure, there are allusions to a past book’s character that was … less than savory, and there is another character that wants a woman, but nothing happens.\n\nDefinitely try this book out! Again, my personal tastes are just that, personal. This book is clean, filled with cool characters, danger, and a romance that will not cross boundaries. And Christmas traditions. Dogs, horses, and found family. Courage and faith (I like how they both already had a relationship with God, and it wasn’t one person bringing the other to Him. Those are good, but this is better I think.)",
+      "body": "**Synopsis**:\\\nOnly the fearless believe in Christmas miracles. Stripped of the family so important to his Viking heritage, Matthias Bjork is now on the hunt for his sister. Despite combing the entire Wyoming Territory, he hasn’t found any substantial leads regarding her whereabouts, but he has discovered a most unusual woman. This woodland nymph who’s come to work for his good friend in the quiet town of Mountain Bluff is like no one he’s ever met.Opal Boyd has finally found the haven she’s longed for all her life in a most unlikely place—working for a German couple in this remote Wyoming mountain town. She learned long ago that most men couldn’t be trusted, but when a mountain man stops in the boarding house where she works, he seems to have the respect and affection of the two people she’s learned to trust implicitly.When Matthias shares the magical experience of his family’s traditional Viking Yule celebration, Opal can’t help but fall a little more in love with him each of the twelve days of Christmas. But when his search for his sister lands Opal in danger, what must Matthias sacrifice to rescue her? From a USA Today bestselling author comes another thrilling tale of love and courage on the western frontier.\n\n**Thoughts**:\\\nOverall, I did enjoy this book. The characters were interesting, mostly Opal and the Mr. And Mrs. S (they were probably my favorite characters!). The reason my personal rating is so close to a four but not quite is because, while I really did like most of it there were some parts that … I honestly just didn’t enjoy. But, that is just personal taste.\n\nThe parts I liked the best (besides the epilogue) was when they would be sitting around the fire, talking, having cozy Christmas traditions. Christmas! That is such a cozy time of year for me!\n\nAnd the epilogue! That made me cry. It was absolutely perfect, the best part of the whole book in my opinion.\n\nThe things I didn’t really like, mostly had to do with the romance and violence (I feel like my tastes are changing). Not that there was stuff that was bad, not at all, I just felt like it was … not something I really really enjoyed. The romance I honestly felt was a little fast, or perhaps shallow. I really don’t know the exact word, but I feel like while it’s questioned whether love was more than just a feeling there was a lot of feeling, and wanting and such. Note: there is nothing that is bad. Sure, there are allusions to a past book’s character that was … less than savory, and there is another character that wants a woman, but nothing happens.\n\nDefinitely try this book out! Again, my personal tastes are just that, personal. This book is clean, filled with cool characters, danger, and a romance that will not cross boundaries. And Christmas traditions. Dogs, horses, and found family. Courage and faith (I like how they both already had a relationship with God, and it wasn’t one person bringing the other to Him. Those are good, but this is better I think.)",
       "slug": "misty-m-beller-a-mountain-christmas-romance"
     },
     {
@@ -456,6 +488,8 @@ export default {
       "content_rating": 5,
       "content_notes": "4.8\nRomance: 5\nViolence: 5\nFaith: 4 (Going to church)\nProfanity/Language: 5\nYouth Appropriate: 5",
       "personal_rating": 5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -475,6 +509,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "Romance: 4.5 (There is not even kissing, but there are skimpy clothing, men who are making the MFC uncomfortable, and the king has many wives.)\nViolence: 4 (there is some blood, death, and violence, but it isn’t described.)\nFaith: 5 (It’s a retelling of Daniel, Shadrach Meshach and Abednego, and I got the feeling there were also some other Bible stories mixed in. — note that there are false gods, just like the people of Babylon in the Bible.)\nProfanity/Language: 5 (nothing except possible mention of cursing.)\nYouth Appropriate: 4",
       "personal_rating": 3,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -483,7 +519,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-09-09",
-      "body": "**Personal Rating**: 3 (It was okay.)\n\n**Synopsis**:\\\nFor daring to trust their Creator, Araine and Nikaros are swept from their homes into a foreign land…slaves to their enemies.\n\nAraine Khalome of ToronSea follows the goddess Atea. But Araine secretly questions Atea’s power as a goddess. Wrestling with her spiritual doubts, Araine finds old scrolls containing verses that come alive, beckoning her soul. Within those words, Araine senses the presence of the Infinite, the despised Most Ancient God, enemy to all Ateans, and she’s captivated—secretly risking her life to read the Books of the Infinite.\n\nYou are forever in My sight…\n\nBetrayed and condemned, Araine is swept away to the kingdom of Belaal, where she is swiftly apprehended and marked as a slave. Caught up in the lethal political and religious struggles within Balaal, Araine joins forces with another slave, Nikaros, a hostage and exiled son of an Eosyth Lord. As they fight to survive the antagonistic royal court, Nik and Araine soon realize that they must also protect the despotic god-king who has enslaved them.\n\nBut the god-king, Bel-Tygeon, has plans of his own.\n\nChild of Dust, are you My servant?\n\n**Thoughts**:\\\nThis was … an okay book. The content, plot, and such were really good. I love the idea of the story, Bible story retellings. I just had a hard time getting into it.\n\nWhat I liked: The characters were interesting, especially Ariana, and I love how they are so strong and faithful to Infinite. Ariana was especially well written, I feel, and I think her personality shines through clearly, but I feel like Nikaros was just okay. Don’t get me wrong, he was a great character, and the first time I read this book he was my favorite, but I just don’t feel like he stuck with me the same as other characters I’ve read.\n\nAgain, the story idea is awesome! I loved getting to see things that happened in the Bible accurately portrayed, and the parts where Ariana was interacting with Infinite and hearing Him and listening and feeling him … amazing!\n\nWhat made it hard for me:\\\nMostly, just the writing. I felt like it told stuff a lot instead of showing, and the pov switches and scene breaks happened too often for me. Also there were a few things that didn’t make much sense to me of why they were happening, how the characters knew stuff, and so on.\n\nI feel like it also was slow in the beginning, but the last half definitely seemed to pick up both in style and in smooth flowing pace.\n\nBut, as a note, the first time I read this I didn’t know anything about writing so it didn’t bother me in the least.",
+      "body": "**Synopsis**:\\\nFor daring to trust their Creator, Araine and Nikaros are swept from their homes into a foreign land…slaves to their enemies.\n\nAraine Khalome of ToronSea follows the goddess Atea. But Araine secretly questions Atea’s power as a goddess. Wrestling with her spiritual doubts, Araine finds old scrolls containing verses that come alive, beckoning her soul. Within those words, Araine senses the presence of the Infinite, the despised Most Ancient God, enemy to all Ateans, and she’s captivated—secretly risking her life to read the Books of the Infinite.\n\nYou are forever in My sight…\n\nBetrayed and condemned, Araine is swept away to the kingdom of Belaal, where she is swiftly apprehended and marked as a slave. Caught up in the lethal political and religious struggles within Balaal, Araine joins forces with another slave, Nikaros, a hostage and exiled son of an Eosyth Lord. As they fight to survive the antagonistic royal court, Nik and Araine soon realize that they must also protect the despotic god-king who has enslaved them.\n\nBut the god-king, Bel-Tygeon, has plans of his own.\n\nChild of Dust, are you My servant?\n\n**Thoughts**:\\\n(It was okay.)\\\nThis was … an okay book. The content, plot, and such were really good. I love the idea of the story, Bible story retellings. I just had a hard time getting into it.\n\nWhat I liked: The characters were interesting, especially Ariana, and I love how they are so strong and faithful to Infinite. Ariana was especially well written, I feel, and I think her personality shines through clearly, but I feel like Nikaros was just okay. Don’t get me wrong, he was a great character, and the first time I read this book he was my favorite, but I just don’t feel like he stuck with me the same as other characters I’ve read.\n\nAgain, the story idea is awesome! I loved getting to see things that happened in the Bible accurately portrayed, and the parts where Ariana was interacting with Infinite and hearing Him and listening and feeling him … amazing!\n\nWhat made it hard for me:\\\nMostly, just the writing. I felt like it told stuff a lot instead of showing, and the pov switches and scene breaks happened too often for me. Also there were a few things that didn’t make much sense to me of why they were happening, how the characters knew stuff, and so on.\n\nI feel like it also was slow in the beginning, but the last half definitely seemed to pick up both in style and in smooth flowing pace.\n\nBut, as a note, the first time I read this I didn’t know anything about writing so it didn’t bother me in the least.",
       "slug": "exiles-by-r-j-larson"
     },
     {
@@ -494,6 +530,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5\nViolence: 5\nFaith: 3 (while there is magic type of stuff, shrinking, growing, talking animals, etc. it’s not dark magic with witches or anything like that.)\nProfanity/Language: 5\nYouth Appropriate: 5",
       "personal_rating": 2,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -502,7 +540,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-08-29",
-      "body": "**Personal Rating**: 2 (didn’t like)\n\n**Synopsis**:\\\nFirst published by Macmillan more than 150 years ago, Lewis Carroll’s iconic story has been loved and enjoyed by generations of children.\n\nWith the curious, quick-witted Alice at its heart, readers will not only rediscover characters such as the charming White Rabbit, the formidable Queen of Hearts, the Mad Hatter and the grinning Cheshire Cat but will find fresh and wonderful creations of these characters by a true master of his art,; images that will live in our hearts and minds for generations to come.\n\n**Thoughts**:\\\nI don’t like this. That’s the reality. There’s nothing wrong with the content or anything but…I felt like I was being dragged to one side, then the other, then backward…there were just so many things that seemed to appear out of nowhere. Stories that were being told didn’t have points to them. Then there’s the fact that I find Alice to be one of the more annoying characters that I have read. She seems to be a know-it-all who can’t seem to understand that interrupting is rude, that, actually, most of what she is doing is either rude in our world or in the other world.\n\nI know that there are definitely people who enjoy this, but… it’s not for me. I don’t mind stories that don’t have a huge plot, in fact I love some of them (Little Women is one, as it’s slice-of-life and doesn’t have plot point one, plot point two, midpoint, climax, etc.) but it needs to make sense to me.",
+      "body": "**Synopsis**:\\\nFirst published by Macmillan more than 150 years ago, Lewis Carroll’s iconic story has been loved and enjoyed by generations of children.\n\nWith the curious, quick-witted Alice at its heart, readers will not only rediscover characters such as the charming White Rabbit, the formidable Queen of Hearts, the Mad Hatter and the grinning Cheshire Cat but will find fresh and wonderful creations of these characters by a true master of his art,; images that will live in our hearts and minds for generations to come.\n\n**Thoughts**:\\\n(didn’t like)\\\nI don’t like this. That’s the reality. There’s nothing wrong with the content or anything but…I felt like I was being dragged to one side, then the other, then backward…there were just so many things that seemed to appear out of nowhere. Stories that were being told didn’t have points to them. Then there’s the fact that I find Alice to be one of the more annoying characters that I have read. She seems to be a know-it-all who can’t seem to understand that interrupting is rude, that, actually, most of what she is doing is either rude in our world or in the other world.\n\nI know that there are definitely people who enjoy this, but… it’s not for me. I don’t mind stories that don’t have a huge plot, in fact I love some of them (Little Women is one, as it’s slice-of-life and doesn’t have plot point one, plot point two, midpoint, climax, etc.) but it needs to make sense to me.",
       "slug": "alices-adventures-in-wonderland-by-lewis-carroll"
     },
     {
@@ -513,6 +551,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5\nViolence: 5 (injuries, death, but no blood.)\nFaith: 3\nProfanity/Language: 5 (One use of Hell.)\nYouth Appropriate: 5",
       "personal_rating": 4,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -532,6 +572,8 @@ export default {
       "content_rating": 4,
       "content_notes": "4.18\nRomance: 3.9 (It’s close to describing but mostly not…I will admit I almost always jump any kisses in any book.) (longer kissing, touching, snuggling etc. [kissing on the jaw.])\nViolence: 4 (some blood, but really, it wasn’t shown.)\nFaith: 5 (clear)\nProfanity/Language: 5 (None)\nYouth Appropriate: 3 (General)",
       "personal_rating": 5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -540,7 +582,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-08-22",
-      "body": "**Personal Rating: 5** (I read the first bit of it in one sitting, and the rest of it (most of it actually) in one other sitting)\n\n**Synopsis**:\n\nFive sons of an English duke, all raised in the Rocky Mountains…\\\nShe agreed to a safe, sensible marriage. He agreed because she already holds his heart.\n\nClara McKinney came west as a mail-order bride—only to watch her sister marry the intended groom instead. Now recovered from an illness that nearly killed her, she’s stranded at the Balfour ranch. Worse, her mother is demanding her return to face an arranged marriage that feels like a nightmare. When the quiet, bookish brother offers a marriage of convenience, Clara accepts with relief. No messy emotions or risk of rejection. Just safety.\n\nRobert Balfour has one goal—win Clara’s heart. She now shares his name, but he must convince her that his devotion runs deeper than courtesy.\n\nThen a stranger appears at the ranch with a shocking claim—he’s the rightful Balfour heir. Suddenly, Robert’s focus on earning his wife’s love faces a test he never saw coming. With enemies lurking and family loyalties tested, this marriage of convenience is about to become the most dangerous arrangement of all.\n\n**Thoughts**:\\\nWow.\\\nThis was an amazing story, one that I have been waiting for since book one came out. I love how it seems to match the characters in the sense that it’s not as packed full of danger as some of the others, but is quiter, more observant, and gentle. I love Robert and Clara, and they both seem to go together so well!\\\nMy jaw literally dropped twice.\\\nI do feel like Nathan’s back story is a little contrived, or rather, too quick to feel real. But, I also feel that in the next book he will be fleshed out really well.\\\nThis following quote, I think, is the perfect culmination to the first four books, and the brothers:\n\n*The eldest brother, who watched the horizon, was terrified of failing those he loved. The second brother’s laughter covered grief he’d finally mourned. The third brother’s steady hands masked a fear of being seen as weak. The youngest’s restlessness came from not knowing where he fit.*\\\n*They were all learning the same lesson. That being known—truly known—was the most terrifying and necessary thing in the world. That love wasn’t something you earned through perfection. It was something you received by letting yourself be seen and understood.*\\\n*That home was not the place you came from. It was the place you built with people you loved.*\n\n**Thank you Misty. Beller for the free ARC copy of this book. All the thoughts in this review are my own.**",
+      "body": "**Synopsis**:\n\nFive sons of an English duke, all raised in the Rocky Mountains…\\\nShe agreed to a safe, sensible marriage. He agreed because she already holds his heart.\n\nClara McKinney came west as a mail-order bride—only to watch her sister marry the intended groom instead. Now recovered from an illness that nearly killed her, she’s stranded at the Balfour ranch. Worse, her mother is demanding her return to face an arranged marriage that feels like a nightmare. When the quiet, bookish brother offers a marriage of convenience, Clara accepts with relief. No messy emotions or risk of rejection. Just safety.\n\nRobert Balfour has one goal—win Clara’s heart. She now shares his name, but he must convince her that his devotion runs deeper than courtesy.\n\nThen a stranger appears at the ranch with a shocking claim—he’s the rightful Balfour heir. Suddenly, Robert’s focus on earning his wife’s love faces a test he never saw coming. With enemies lurking and family loyalties tested, this marriage of convenience is about to become the most dangerous arrangement of all.\n\n**Thoughts**:\\\n(I read the first bit of it in one sitting, and the rest of it (most of it actually) in one other sitting)\\\nWow.\\\nThis was an amazing story, one that I have been waiting for since book one came out. I love how it seems to match the characters in the sense that it’s not as packed full of danger as some of the others, but is quiter, more observant, and gentle. I love Robert and Clara, and they both seem to go together so well!\\\nMy jaw literally dropped twice.\\\nI do feel like Nathan’s back story is a little contrived, or rather, too quick to feel real. But, I also feel that in the next book he will be fleshed out really well.\\\nThis following quote, I think, is the perfect culmination to the first four books, and the brothers:\n\n*The eldest brother, who watched the horizon, was terrified of failing those he loved. The second brother’s laughter covered grief he’d finally mourned. The third brother’s steady hands masked a fear of being seen as weak. The youngest’s restlessness came from not knowing where he fit.*\\\n*They were all learning the same lesson. That being known—truly known—was the most terrifying and necessary thing in the world. That love wasn’t something you earned through perfection. It was something you received by letting yourself be seen and understood.*\\\n*That home was not the place you came from. It was the place you built with people you loved.*\n\n**Thank you Misty. Beller for the free ARC copy of this book. All the thoughts in this review are my own.**",
       "slug": "mail-order-lady-by-misty-m-beller"
     },
     {
@@ -550,7 +592,9 @@ export default {
       "cover": "/assets/images/reviews/northanger-abbey-by-jane-austen.jpg",
       "content_rating": 4,
       "content_notes": "Romance: 5.\nViolence: 5\nFaith: 3.\nProfanity/Language: 3 (damn, 5 uses of lord, God)\nYouth Appropriate: 4",
-      "personal_rating": 6,
+      "personal_rating": 5,
+      "personal_number": "",
+      "favorite": true,
       "ages": [
         "Young Adult"
       ],
@@ -559,7 +603,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-08-11",
-      "body": "**Personal Rating**: 6 (It was a bit of a complicated read, but other than that it was one of my top favorites now I feel. )\n\n**Synopsis**:\\\nA wonderfully entertaining coming-of-age story, Northanger Abbey is often referred to as Jane Austen’s “Gothic parody.” Decrepit castles, locked rooms, mysterious chests, cryptic notes, and tyrannical fathers give the story an uncanny air, but one with a decidedly satirical twist.\n\nThe story’s unlikely heroine is Catherine Morland, a remarkably innocent seventeen-year-old woman from a country parsonage. While spending a few weeks in Bath with a family friend, Catherine meets and falls in love with Henry Tilney, who invites her to visit his family estate, Northanger Abbey. Once there, Catherine, a great reader of Gothic thrillers, lets the shadowy atmosphere of the old mansion fill her mind with terrible suspicions. What is the mystery surrounding the death of Henry’s mother? Is the family concealing a terrible secret within the elegant rooms of the Abbey? Can she trust Henry, or is he part of an evil conspiracy? Catherine finds dreadful portents in the most prosaic events, until Henry persuades her to see the peril in confusing life with art.\n\nExecuted with high-spirited gusto, Northanger Abbey is a lighthearted, yet unsentimental commentary on love and marriage.\n\n**Thoughts**:\n\nI never thought I would read a book set in this time period with a cast of characters who are book worms. But, that’s what we have here; Catherine, Mr. Tilney, even Isabella they all read, they talk about books, and not just books but novels. (Apparently, according to Jane Austen’s note in the middle of the book many authors of that time wouldn’t let their heroines read for some reason, as though reading was such a horrible thing to do…while the authors of said books are, well, writing books.) Mr. Tilney even said that he’s read hundreds and hundreds of novels. My point with this is it’s cool to be reading about book worms from the 1800’s.\\\nI will admit, this is a bit of a hard book to focus on. It seems a little scattered, and unfocused, but, even so, I really did enjoy it. I think that if the characters, events, and dialog are interesting enough it makes it possible to get through somewhat scattered writing. And that is the case with this book. The characters, events, and dialog interested me a whole lot.\\\nGranted, there were characters that I did not like in the least, but there were several that I did like.\n\nMr. Thorpe. I had no inkling of respect for him after we saw how he treated his family, and my dislike for him grew and grew the more he talked, acted, and existed.\\\nIsabella…she’s a bit more complicated. I started off liking her, but after seeing a bit more of her character my like for her diminished. She tried to get Catherine to lie, she gave off the feeling that if Catherine didn’t go with them on the outing (After Catherine had previous arrangements) that she wouldn’t be as much of a friend anymore. And that is just horrible. A friend doesn’t say that you’ll not be my friend anymore if you don’t do this thing with me. Just. No.\\\nJames, Catherine’s brother. I did like him in general, but I didn’t like the way that he turned on Catherine … though I do feel like he was sort of deceived by his infatuation with Isabella.\\\nMr. Tilney and his sister are really cool. They seem to be more down to earth like Catherine, not as worldly and selfish and vain as the others. They have a nice readability with each other, and you can definitely see that he cares for his sister. Mr. Tilney is gentle, kind, and knows what is right.",
+      "body": "**Synopsis**:\\\nA wonderfully entertaining coming-of-age story, Northanger Abbey is often referred to as Jane Austen’s “Gothic parody.” Decrepit castles, locked rooms, mysterious chests, cryptic notes, and tyrannical fathers give the story an uncanny air, but one with a decidedly satirical twist.\n\nThe story’s unlikely heroine is Catherine Morland, a remarkably innocent seventeen-year-old woman from a country parsonage. While spending a few weeks in Bath with a family friend, Catherine meets and falls in love with Henry Tilney, who invites her to visit his family estate, Northanger Abbey. Once there, Catherine, a great reader of Gothic thrillers, lets the shadowy atmosphere of the old mansion fill her mind with terrible suspicions. What is the mystery surrounding the death of Henry’s mother? Is the family concealing a terrible secret within the elegant rooms of the Abbey? Can she trust Henry, or is he part of an evil conspiracy? Catherine finds dreadful portents in the most prosaic events, until Henry persuades her to see the peril in confusing life with art.\n\nExecuted with high-spirited gusto, Northanger Abbey is a lighthearted, yet unsentimental commentary on love and marriage.\n\n**Thoughts**:\n\n(It was a bit of a complicated read, but other than that it was one of my top favorites now I feel. )\n\nI never thought I would read a book set in this time period with a cast of characters who are book worms. But, that’s what we have here; Catherine, Mr. Tilney, even Isabella they all read, they talk about books, and not just books but novels. (Apparently, according to Jane Austen’s note in the middle of the book many authors of that time wouldn’t let their heroines read for some reason, as though reading was such a horrible thing to do…while the authors of said books are, well, writing books.) Mr. Tilney even said that he’s read hundreds and hundreds of novels. My point with this is it’s cool to be reading about book worms from the 1800’s.\\\nI will admit, this is a bit of a hard book to focus on. It seems a little scattered, and unfocused, but, even so, I really did enjoy it. I think that if the characters, events, and dialog are interesting enough it makes it possible to get through somewhat scattered writing. And that is the case with this book. The characters, events, and dialog interested me a whole lot.\\\nGranted, there were characters that I did not like in the least, but there were several that I did like.\n\nMr. Thorpe. I had no inkling of respect for him after we saw how he treated his family, and my dislike for him grew and grew the more he talked, acted, and existed.\\\nIsabella…she’s a bit more complicated. I started off liking her, but after seeing a bit more of her character my like for her diminished. She tried to get Catherine to lie, she gave off the feeling that if Catherine didn’t go with them on the outing (After Catherine had previous arrangements) that she wouldn’t be as much of a friend anymore. And that is just horrible. A friend doesn’t say that you’ll not be my friend anymore if you don’t do this thing with me. Just. No.\\\nJames, Catherine’s brother. I did like him in general, but I didn’t like the way that he turned on Catherine … though I do feel like he was sort of deceived by his infatuation with Isabella.\\\nMr. Tilney and his sister are really cool. They seem to be more down to earth like Catherine, not as worldly and selfish and vain as the others. They have a nice readability with each other, and you can definitely see that he cares for his sister. Mr. Tilney is gentle, kind, and knows what is right.",
       "slug": "northanger-abbey-by-jane-austen"
     },
     {
@@ -570,6 +614,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5\nViolence: 5\nFaith: 3\nProfanity/Language: 5\nYouth Appropriate: 5",
       "personal_rating": 5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -589,6 +635,8 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.4 stars\nRomance: 5 (mild kissing\nViolence: 5\nFaith: 3\nProfanity/Language: 4 (oh my gosh, dang it.)\nYouth Appropriate: 5",
       "personal_rating": 3.5,
+      "personal_number": "3.7",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -597,7 +645,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-08-06",
-      "body": "Personal Rating: 3.7\n\n**Synopsis**\n\n**Connor, best friend of Aven Green, tells his own story in this tale about overcoming the challenges of life with Tourette’s.**\\\nConnor Bradley is dreading the first day of high school. Not just because he is new, or because he misses his best friends, but because he knows the other kids won’t understand his barking and tics. Connor has Tourette Syndrome, and every day has been a challenge—from the mimicking to the laughing, the questions, and the stares. It turns out school isn’t quite as bad as he expected. Connor forms a fast friendship with a girl who also has Tourette’s and is welcomed into her accepting circle of friends. He also meets a special music teacher who encourages him to take up the drums to manage his stress, and maybe get a break from his tics.\n\nBut Connor’s world is turned upside down when his absent father reappears and a bully starts to escalate at school. All these problems—with family, with friends, and even with himself—build and build until Connor feels ready to explode. Will a surprising revelation save him and help him find his beat again?\n\n---\n\n**Thoughts**:\\\nThis is so sweet. And heart breaking. And amazing.\n\nI can’t say I loved it; but I can, and will, say that I really really liked it.\n\nThere were parts that almost made me cry, there were parts that I almost cried at, and there were many sweet and cozy parts that just made reading it a pleasure.\n\nI will say that there also were parts that I didn’t quite enjoy. Which… might have something to do with the fact that I get second hand embarrassment super easy. So when a character gets made fun of I get incredibly uncomfortable. Also…It feels like Aven is liking the guy because she’s jealous of Connor, but that is never really resolved I feel like.\n\nOverall, this was such a good book!\n\n(My reviewing system has been updated, so check out my bio for the new information if you need so you don’t get confused.)",
+      "body": "**Synopsis**\n\n**Connor, best friend of Aven Green, tells his own story in this tale about overcoming the challenges of life with Tourette’s.**\\\nConnor Bradley is dreading the first day of high school. Not just because he is new, or because he misses his best friends, but because he knows the other kids won’t understand his barking and tics. Connor has Tourette Syndrome, and every day has been a challenge—from the mimicking to the laughing, the questions, and the stares. It turns out school isn’t quite as bad as he expected. Connor forms a fast friendship with a girl who also has Tourette’s and is welcomed into her accepting circle of friends. He also meets a special music teacher who encourages him to take up the drums to manage his stress, and maybe get a break from his tics.\n\nBut Connor’s world is turned upside down when his absent father reappears and a bully starts to escalate at school. All these problems—with family, with friends, and even with himself—build and build until Connor feels ready to explode. Will a surprising revelation save him and help him find his beat again?\n\n---\n\n**Thoughts**:\\\nThis is so sweet. And heart breaking. And amazing.\n\nI can’t say I loved it; but I can, and will, say that I really really liked it.\n\nThere were parts that almost made me cry, there were parts that I almost cried at, and there were many sweet and cozy parts that just made reading it a pleasure.\n\nI will say that there also were parts that I didn’t quite enjoy. Which… might have something to do with the fact that I get second hand embarrassment super easy. So when a character gets made fun of I get incredibly uncomfortable. Also…It feels like Aven is liking the guy because she’s jealous of Connor, but that is never really resolved I feel like.\n\nOverall, this was such a good book!\n\n(My reviewing system has been updated, so check out my bio for the new information if you need so you don’t get confused.)",
       "slug": "the-beat-i-drum-by-dusti-bowling"
     },
     {
@@ -608,6 +656,8 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 2 (crushing.)\nViolence: 2\nFaith: 0 (mention of church, Jonah from the Bible,)\nProfanity/Language: 1 (a use of holy shit)\nYouth Appropriate: 2",
       "personal_rating": 3.5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -627,6 +677,8 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 2\nViolence: 2 (mention of two gory injuries, but not shown)\nFaith: 0\nProfanity/Language: 2 (egad)\nYouth Appropriate: 1.5 (it’s a bit creepy with count Olaf and the treatment of the kids.)",
       "personal_rating": 4.5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -635,7 +687,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-08-02",
-      "body": "**Personal Rating**: 4.5 (If it wasn’t so predictable it would be a five.)\n\n**Thoughts:**\n\nWhere to start?\n\nI love the style of the writing; the dry humor, the way it seems to be talking directly to the reader, the way it was simple but not talking down to the reader.\n\nI like the characters as well. They feel so real, and I love the sibling bond between them. I detest Count Olaf, and Sir. I think that Mr. Poe really should start listening to the kids. Charles and Phil were really nice and kind though they should step up and do the right thing.\n\nThis book was really short; I finished it in two hours or so, but it felt completed properly. Though the editors note tells us that things are definitely not done for the kids.\n\nOne thing that I find interesting is how … strong the siblings are; I know this is made up, and fake and all, but the way that they are able to keep going and hoping after everything that’s happened is cool. Though the fact that they have to deal with all that stuff is really sad. And, though I said it above I’ll say it again: the way that they stick together and beat the odds time after time as a family is the best! I have recently found just how strong familiar relationships can make the story.\n\nI also LOVED how Violet and Klaus switched roles, each saving the day with a skill that doesn’t come naturally to them.\n\nSir made me so cranky. You shouldn’t treat any of your workers the way he did. And you most definitely should NOT treat kids like that. I mean, come on! If this was in real life he would be behind bars for decades most likely. So yeah.",
+      "body": "**Thoughts:**\n\n(If it wasn’t so predictable it would be a five.)\n\nWhere to start?\n\nI love the style of the writing; the dry humor, the way it seems to be talking directly to the reader, the way it was simple but not talking down to the reader.\n\nI like the characters as well. They feel so real, and I love the sibling bond between them. I detest Count Olaf, and Sir. I think that Mr. Poe really should start listening to the kids. Charles and Phil were really nice and kind though they should step up and do the right thing.\n\nThis book was really short; I finished it in two hours or so, but it felt completed properly. Though the editors note tells us that things are definitely not done for the kids.\n\nOne thing that I find interesting is how … strong the siblings are; I know this is made up, and fake and all, but the way that they are able to keep going and hoping after everything that’s happened is cool. Though the fact that they have to deal with all that stuff is really sad. And, though I said it above I’ll say it again: the way that they stick together and beat the odds time after time as a family is the best! I have recently found just how strong familiar relationships can make the story.\n\nI also LOVED how Violet and Klaus switched roles, each saving the day with a skill that doesn’t come naturally to them.\n\nSir made me so cranky. You shouldn’t treat any of your workers the way he did. And you most definitely should NOT treat kids like that. I mean, come on! If this was in real life he would be behind bars for decades most likely. So yeah.",
       "slug": "the-miserable-mill-by-lemony-snicket"
     },
     {
@@ -646,13 +698,15 @@ export default {
       "content_rating": "",
       "content_notes": "🐉🐉🐉🐉🐉\nRomance: 2 (hand-holding, and a forehead kiss.)\nViolence: 2\nFaith: (the Almighty.) 0.5 (mention of magic that is banned.)\nProfanity/Language: 2\nYouth Appropriate: 1",
       "personal_rating": "",
+      "personal_number": "🐉🐉🐉🐉",
+      "favorite": false,
       "ages": [],
       "genres": [],
       "faith": "",
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-06-29",
-      "body": "Personal Rating: 🐉🐉🐉🐉\n\nThoughts:\\\nThis started out a little…not slow but not exactly pulling me in. But, boy, did that change! And now I have to wait to see the resolution of the cliff-hanger. But don’t let the fact that it is a cliff-hanger stop you from reading this book. It’s really good! And the cover!! And the art inside the book!! Amazing! Gabrielle Landi’s covers are always amazing, and this one is no exception.\\\nSome of the dialogue did seem a little odd, but at the same time fitting to the characters in a way. The Dragons were sooooo cute.\\\nI did feel like the romance started a little quick and it kind of skimmed some parts that would be amazing to see the relationship grow (but, at the same time, it would slow the book down.) but when it was there it was so sweet and gentle and the way Darin cared for Celia was just so so cute. (Nothing beyond holding hands, going on a picnic, helping with baby dragons, and a forehead kiss) I feel like it was only the speed that was a bit unbalanced as everything else was awesome!\\\n——–\\\n*“You’re allowed to cry,” he said, pulling her closer. She buried her face in his chest and began to cry harder, sobs wracking her whole body. Darian rubbed circles on her back.*\\\n——-\\\n*“Just because you’re capable doesn’t mean you have to,” Darian said, the words so matter-of-fact, as if he didn’t realize what he was saying.*\\\n——–\\\nThank you SO much Gabrielle Landi for the ARC copy of this book.",
+      "body": "Thoughts:\\\nThis started out a little…not slow but not exactly pulling me in. But, boy, did that change! And now I have to wait to see the resolution of the cliff-hanger. But don’t let the fact that it is a cliff-hanger stop you from reading this book. It’s really good! And the cover!! And the art inside the book!! Amazing! Gabrielle Landi’s covers are always amazing, and this one is no exception.\\\nSome of the dialogue did seem a little odd, but at the same time fitting to the characters in a way. The Dragons were sooooo cute.\\\nI did feel like the romance started a little quick and it kind of skimmed some parts that would be amazing to see the relationship grow (but, at the same time, it would slow the book down.) but when it was there it was so sweet and gentle and the way Darin cared for Celia was just so so cute. (Nothing beyond holding hands, going on a picnic, helping with baby dragons, and a forehead kiss) I feel like it was only the speed that was a bit unbalanced as everything else was awesome!\\\n——–\\\n*“You’re allowed to cry,” he said, pulling her closer. She buried her face in his chest and began to cry harder, sobs wracking her whole body. Darian rubbed circles on her back.*\\\n——-\\\n*“Just because you’re capable doesn’t mean you have to,” Darian said, the words so matter-of-fact, as if he didn’t realize what he was saying.*\\\n——–\\\nThank you SO much Gabrielle Landi for the ARC copy of this book.",
       "slug": "a-hearthful-of-hatchlings-by-gabrielle-landi"
     },
     {
@@ -663,6 +717,8 @@ export default {
       "content_rating": "",
       "content_notes": "🥧🥧🥧🥧\nRomance: 2 (light kissing; hand holding; medical touching)\nViolence: 2\nFaith: -0.5 (there’s a character who makes magical potions)\nProfanity/Language: 2\nYouth Appropriate: 0.5 (written for general audience)",
       "personal_rating": "",
+      "personal_number": "🥧🥧🥧",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -671,7 +727,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-05-23",
-      "body": "Personal Rating: 🥧🥧🥧\n\n**Thoughts**:\\\nA sweet, cozy, clean read! Having this interlude between slightly longer books in the series is cool, and any fan of Gabrielle Landi’s series world will enjoy this!\n\nI really really appreciate the ARC copy of this book!\n\nThe reason my personal rating is lowish is really only because I personally didn’t feel a huge connection to the characters, and the story didn’t really pull me in. But the story line, the contents, even the characters are cool, and I’m sure many many people will love it!",
+      "body": "**Thoughts**:\\\nA sweet, cozy, clean read! Having this interlude between slightly longer books in the series is cool, and any fan of Gabrielle Landi’s series world will enjoy this!\n\nI really really appreciate the ARC copy of this book!\n\nThe reason my personal rating is lowish is really only because I personally didn’t feel a huge connection to the characters, and the story didn’t really pull me in. But the story line, the contents, even the characters are cool, and I’m sure many many people will love it!",
       "slug": "a-taste-of-tea-and-tenderness-by-gabrielle-landi"
     },
     {
@@ -682,6 +738,8 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 2 saloon girls\nViolence: 2 fight, some blood, no gore;\nFaith: 2\nProfanity/Language: 2\nYouth Appropriate: 0",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -701,6 +759,8 @@ export default {
       "content_rating": 4,
       "content_notes": "Romance: 1\nViolence: 0.5\nFaith: 2\nProfanity/Language: 1.5\nYouth Appropriate: 0",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -720,6 +780,8 @@ export default {
       "content_rating": 5,
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General",
         "Young Adult"
@@ -740,6 +802,8 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 2 (Though there is mention in the past of being forced … Body parts that shifted in wonder… Mention of gelding and seeing body parts; all in the earlier bits of the.)\nViolence: 1 wounds, injuries, scars nothing gory.\nFaith: 2\nProfanity/Language: 2\nYouth Appropriate: 0 (Adult – young adult)",
       "personal_rating": 5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -759,6 +823,8 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance 2 (A bit longer kissing, but not described.)\nViolence 1 (Some Blood)\nFaith 2\nProfanity/Language 2 (Mention of cursing)\nYouth Appropriate 0",
       "personal_rating": 5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -777,7 +843,9 @@ export default {
       "cover": "/assets/images/reviews/the-trees-of-new-cheltenham-by-chautona-havig.jpg",
       "content_rating": 5,
       "content_notes": "Romance 2 light kissing\nViolence 2 None\nFaith 2 Naturally Integrated\nProfanity/Language 2 None (or just mentioned)\nYouth Appropriate 1 Young Adult",
-      "personal_rating": 6,
+      "personal_rating": 5,
+      "personal_number": "",
+      "favorite": true,
       "ages": [
         "General"
       ],
@@ -797,6 +865,8 @@ export default {
       "content_rating": 4,
       "content_notes": "4 Stars (So far both my rating and the content rating has been pretty much matching.)\nRomance 2 (lots of kissing but nothing described, + snuggling etc.)\nViolence 2 ( no blood or violence, there is a sorcerer though, an he is bad…)\nFaith -1 (sourcere, herbwitch)\nProfanity/Language 2 (None or just mentioned)\nYouth Appropriate 1",
       "personal_rating": 4,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -816,6 +886,8 @@ export default {
       "content_rating": 4,
       "content_notes": "Romance: 2 – Mild kissing.\nViolence: 1 – some blood.\nFaith 2 – I feel like it was well integrated.\nProfanity/Language 1 – blast it, lionfeathers, etc.\nYouth Appropriate 0 – General",
       "personal_rating": 5,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -835,6 +907,8 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance 2 None\nViolence 2 A bit of blood but not much\nFaith 0 None\nProfanity/Language 2 None\nYouth Appropriate 1 Young Adult",
       "personal_rating": 4,
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -843,7 +917,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-01-02",
-      "body": "**Personal Rating:** 4 (I really liked it, but don’t need to reread it)\n\n**Thoughts**:\\\nThis was a first-time read for me, and I was pleasantly surprised. I knew next to nothing going in, and what I did know made me think it would be a dry boring book… It’s not. I also don’t know much about Stalin and the kind of government he ran (and that’s what this book is essentially about) but I still understood what was going on.\n\nI was actually quite invested in *Animal Farm*, and I read it in about a day. I have no idea how George Orwell made those characters (who are animals) so real. I literally almost cried with what happened in the last few chapters.\n\nIt interested me to see how the passage of time happened, and how the animals quickly forgot what they had planned and said in the beginning.\n\nI loved Boxer, Benjamin, and Clover … They are the stars of the story.\n\nBible Verse\\\nActs 10:34 KJV\\\n\\[34\\] Then Peter opened his mouth, and said, Of a truth I perceive that God is no respecter of persons:",
+      "body": "**Thoughts**:\\\n(I really liked it, but don’t need to reread it)\\\nThis was a first-time read for me, and I was pleasantly surprised. I knew next to nothing going in, and what I did know made me think it would be a dry boring book… It’s not. I also don’t know much about Stalin and the kind of government he ran (and that’s what this book is essentially about) but I still understood what was going on.\n\nI was actually quite invested in *Animal Farm*, and I read it in about a day. I have no idea how George Orwell made those characters (who are animals) so real. I literally almost cried with what happened in the last few chapters.\n\nIt interested me to see how the passage of time happened, and how the animals quickly forgot what they had planned and said in the beginning.\n\nI loved Boxer, Benjamin, and Clover … They are the stars of the story.\n\nBible Verse\\\nActs 10:34 KJV\\\n\\[34\\] Then Peter opened his mouth, and said, Of a truth I perceive that God is no respecter of persons:",
       "slug": "animal-farm-by-george-orwell"
     },
     {
@@ -854,6 +928,8 @@ export default {
       "content_rating": 5,
       "content_notes": "Language/Profanity: 2 Mentioned but not written + idiot\nFaith: 2 pretty much naturally implemented.\nRomance: 2 None, but there is crushing on a guy and girlfriends/boyfriends\nViolence: 2 No violence but there are hospitals.\nYouth Appropriate: 1 Young Adult",
       "personal_rating": "",
+      "personal_number": "3.5-4",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -862,7 +938,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2025-12-22",
-      "body": "**Personal Rating: 3.5-4**\n\nI was going to have a lower rating, but the story kept coming to my mind, and it really made me think, so I decided to change the rating.\n\nThe writing is honestly very hard to get through, as is the way the characters acted. That made it much harder to get into. But I liked the storyline a lot, and the main characters (though \\[to me\\] everyone but the main characters seemed to act in the extreme. Especially the doctor, who definitely seemed unprofessional.) The emotions and feelings in this book are strong, though, and written well.\n\nIt really made me think about what it would be like to not be able to hear and really put into perspective the fears, anger, and all the other emotions that would come with something like that happening.\n\nI loved Missy and how she stepped up and became the one who, in a sense, catapulted the others into knowing how to act.\n\nI couldn’t tell if the faith aspects seemed natural or not, so I decided to give it the naturally implemented score.\n\n(If you want to know more about my new Rating System check out just below the *about me* information, in my blog here, to find a picture of the way it works.)",
+      "body": "I was going to have a lower rating, but the story kept coming to my mind, and it really made me think, so I decided to change the rating.\n\nThe writing is honestly very hard to get through, as is the way the characters acted. That made it much harder to get into. But I liked the storyline a lot, and the main characters (though \\[to me\\] everyone but the main characters seemed to act in the extreme. Especially the doctor, who definitely seemed unprofessional.) The emotions and feelings in this book are strong, though, and written well.\n\nIt really made me think about what it would be like to not be able to hear and really put into perspective the fears, anger, and all the other emotions that would come with something like that happening.\n\nI loved Missy and how she stepped up and became the one who, in a sense, catapulted the others into knowing how to act.\n\nI couldn’t tell if the faith aspects seemed natural or not, so I decided to give it the naturally implemented score.\n\n(If you want to know more about my new Rating System check out just below the *about me* information, in my blog here, to find a picture of the way it works.)",
       "slug": "listening-to-the-rain-by-miriam-thor"
     },
     {
@@ -873,6 +949,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -892,6 +970,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -911,6 +991,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -937,6 +1019,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -956,6 +1040,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -975,6 +1061,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -994,6 +1082,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1013,6 +1103,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1032,6 +1124,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1051,6 +1145,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1070,6 +1166,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1096,6 +1194,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1115,6 +1215,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1134,6 +1236,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General",
         "Young Adult"
@@ -1154,6 +1258,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1173,6 +1279,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1192,6 +1300,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1211,6 +1321,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1230,6 +1342,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1249,6 +1363,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1268,6 +1384,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1287,6 +1405,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1306,6 +1426,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1325,6 +1447,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1344,6 +1468,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1363,6 +1489,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1382,6 +1510,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1401,6 +1531,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1420,6 +1552,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1439,6 +1573,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1458,6 +1594,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1477,6 +1615,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1496,6 +1636,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1515,6 +1657,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1534,6 +1678,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1553,6 +1699,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade",
         "Young Adult"
@@ -1573,6 +1721,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1592,6 +1742,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1611,6 +1763,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade",
         "Young Adult"
@@ -1631,6 +1785,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1650,6 +1806,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1669,6 +1827,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1688,6 +1848,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1707,6 +1869,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1726,6 +1890,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1745,6 +1911,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1764,6 +1932,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1783,6 +1953,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1802,6 +1974,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1821,6 +1995,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -1840,6 +2016,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1859,6 +2037,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1878,6 +2058,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1897,6 +2079,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1916,6 +2100,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade",
         "Young Adult"
@@ -1936,6 +2122,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade",
         "Young Adult"
@@ -1956,6 +2144,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -1975,6 +2165,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -1994,6 +2186,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2013,6 +2207,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2032,6 +2228,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2051,6 +2249,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2070,6 +2270,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2089,6 +2291,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2108,6 +2312,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2127,6 +2333,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2146,6 +2354,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2165,6 +2375,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2184,6 +2396,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2203,6 +2417,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2222,6 +2438,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2241,6 +2459,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2260,6 +2480,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2279,6 +2501,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2298,6 +2522,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2317,6 +2543,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2336,6 +2564,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2355,6 +2585,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2374,6 +2606,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2393,6 +2627,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2412,6 +2648,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2431,6 +2669,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2450,6 +2690,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2469,6 +2711,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2488,6 +2732,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2507,6 +2753,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2526,6 +2774,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2545,6 +2795,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2564,6 +2816,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2583,6 +2837,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2602,6 +2858,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General",
         "Young Adult"
@@ -2622,6 +2880,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2641,6 +2901,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2660,6 +2922,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2679,6 +2943,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade",
         "Young Adult"
@@ -2699,6 +2965,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2718,6 +2986,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2737,6 +3007,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2756,6 +3028,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2775,6 +3049,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2794,6 +3070,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -2813,6 +3091,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2832,6 +3112,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2851,6 +3133,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2870,6 +3154,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2889,6 +3175,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2908,6 +3196,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2927,6 +3217,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -2946,6 +3238,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2965,6 +3259,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -2984,6 +3280,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -3003,6 +3301,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -3022,6 +3322,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -3041,6 +3343,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -3060,6 +3364,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
@@ -3079,6 +3385,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -3098,6 +3406,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -3117,6 +3427,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -3136,6 +3448,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Young Adult"
       ],
@@ -3155,6 +3469,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "Middle Grade"
       ],
@@ -3174,6 +3490,8 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
+      "personal_number": "",
+      "favorite": false,
       "ages": [
         "General"
       ],
