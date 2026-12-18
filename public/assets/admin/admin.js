@@ -4,6 +4,7 @@ import { createRichEditor } from "./editor.js";
 import { api } from "./api.js";
 import { assetUrl } from "./markdown.js";
 import { tarGz } from "./tar.js";
+import { wordpressCopy, wordpressTitle } from "./wpcopy.js";
 
 const app = document.getElementById("app");
 const state = {
@@ -123,6 +124,56 @@ function fieldRow(f, control, id, inline = false) {
   return h("div", { class: "field" }, h("label", { for: id, class: "field-label" }, f.label, f.required ? h("span", { class: "req" }, " (needed)") : null), control, help);
 }
 
+// Puts text on the clipboard, with formatting when html is given (so it pastes as a formatted post).
+// Uses the copy event first (works everywhere straight from a click), then the newer clipboard API.
+async function copyToClipboard(html, plain) {
+  let done = false;
+  const onCopy = (e) => {
+    e.clipboardData.setData("text/plain", plain);
+    if (html) e.clipboardData.setData("text/html", html);
+    e.preventDefault();
+    done = true;
+  };
+  // Some browsers only copy when something is selected, so select a hidden box for a moment.
+  const box = h("textarea", { "aria-hidden": "true", tabindex: "-1", readonly: true });
+  box.value = plain || " ";
+  box.style.position = "fixed"; box.style.top = "0"; box.style.left = "-9999px"; box.style.opacity = "0";
+  const focused = document.activeElement;
+  document.body.append(box);
+  box.select();
+  document.addEventListener("copy", onCopy);
+  try { document.execCommand("copy"); } catch { /* try the other way below */ }
+  document.removeEventListener("copy", onCopy);
+  box.remove();
+  if (focused && focused.focus) focused.focus({ preventScroll: true });
+  if (done) return true;
+  try {
+    if (html && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([plain], { type: "text/plain" }) })]);
+    } else await navigator.clipboard.writeText(plain);
+    return true;
+  } catch { return false; }
+}
+
+// "Copy for Reader's Cove" on a review: its title, and the review laid out like her old posts there.
+function wordpressCopyField(obj, f, id) {
+  const status = h("p", { class: "pic-status", role: "status" });
+  const copy = async (what) => {
+    const ok = what === "title"
+      ? await copyToClipboard(null, wordpressTitle(obj))
+      : await copyToClipboard(...((c) => [c.html, c.text])(wordpressCopy(obj, state.data, location.origin)));
+    status.textContent = !ok ? "Your browser didn’t allow copying. Please try again, or try another browser."
+      : what === "title" ? `Copied “${wordpressTitle(obj)}”. Paste it into the title of a new post on Reader’s Cove.`
+      : "Copied the review. Click in the new post’s text on Reader’s Cove and paste it.";
+  };
+  const titleBtn = h("button", { type: "button", class: "btn", onclick: () => copy("title") }, "Copy the title");
+  const reviewBtn = h("button", { type: "button", class: "btn", onclick: () => copy("review") }, "Copy the review");
+  const help = f.help ? h("p", { class: "help", id: `${id}-help` }, f.help) : null;
+  if (help) { titleBtn.setAttribute("aria-describedby", `${id}-help`); reviewBtn.setAttribute("aria-describedby", `${id}-help`); }
+  return h("div", { class: "field wpcopy", role: "group", "aria-labelledby": `${id}-label` },
+    h("p", { class: "field-label", id: `${id}-label` }, f.label), h("div", { class: "btn-row" }, titleBtn, reviewBtn), status, help);
+}
+
 function renderField(obj, f0, onAnyChange) {
   // A box's label or help can depend on the item (e.g. "Book title" for a review, "Title" for a post).
   const f = { ...f0, label: typeof f0.label === "function" ? f0.label(obj) : f0.label, help: typeof f0.help === "function" ? f0.help(obj) : f0.help };
@@ -215,6 +266,7 @@ function renderField(obj, f0, onAnyChange) {
       return fieldRow(f, h("div", { class: "stars-field" }, sel, preview), id);
     }
     case "image": return fieldRow(f, pictureField(obj, f, set), id);
+    case "wpcopy": return wordpressCopyField(obj, f, id);
     case "file": return fieldRow(f, fileField(obj, f, set), id);
     case "group": {
       if (!obj[f.key] || typeof obj[f.key] !== "object") obj[f.key] = {};

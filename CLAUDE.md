@@ -35,6 +35,7 @@ public/                 Static files (Pages output directory)
     schema.js           which boxes each section shows (keys must match what render.js reads)
     editor.js           word-processor text box; converts its HTML to Markdown
     markdown.js         Markdown -> HTML; shared by render.js and the editor
+    wpcopy.js           "Copy for Reader's Cove": a review as HTML + plain text, laid out like her old WordPress posts
     api.js              calls /api/admin/*; demo mode for previews (window.SB_DEMO)
     tar.js              builds the .tar.gz for "Download a backup now"
   _routes.json          /assets/css|js|images|admin are served directly; everything else (incl. downloads) goes to the function
@@ -122,6 +123,14 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how half stars work.
   - **Admin:** list sections support `adds` (several add buttons), `search` (find by title), `showIf` on list-item
     fields, labels that depend on the item, a `stars` field type and `rows` on text fields.
+  - **Copy for Reader's Cove** (`wp_copy`, field type `wpcopy`, on book and movie/TV reviews): "Copy the title" and
+    "Copy the review" buttons put the review on the clipboard (HTML and plain text, built by `wpcopy.js`) for Sarah to
+    paste into a new post on her WordPress.com blog. Nothing is sent to WordPress; the user chose this over a
+    WordPress login connection.
+    - Layout of her latest old posts: the cover (an absolute link to this site, so it only shows once the site is
+      live), Content Rating and notes, Personal Rating, Info, the `rating_help` link, the find/watch link, then the body.
+    - The title is "Title by Author" for book reviews, like her old posts. Tested by pasting into the WordPress block
+      editor (it becomes an Image block plus paragraphs).
   - **The imported reviews** came from the old review blog "Reader's Cove" (scbbooks0.wordpress.com) in
     December 2026. That's 158 reviews and 2 cover-reveal posts, checked word for word against the original.
     - Covers are in `public/assets/images/reviews/`.

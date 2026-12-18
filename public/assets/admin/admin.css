@@ -298,3 +298,7 @@ a { color: var(--gold-deep); }
 .reply-editor { display: grid; gap: 0.4rem; }
 .reply-editor textarea { width: 100%; font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--white); }
 .comment-bulk { margin-top: 0.5rem; }
+
+/* "Copy for Reader's Cove" on a review */
+.wpcopy { border-top: 1px solid var(--line); padding-top: 1rem; }
+.wpcopy .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.4rem 0 0.5rem; }

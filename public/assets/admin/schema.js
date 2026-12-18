@@ -148,6 +148,8 @@ export const SECTIONS = [
       { key: "date", label: "Date", type: "date" },
       { key: "body", label: (p) => (isRated(p) ? "Your review" : "Post"), type: "rich", help: RICH_HELP },
       { key: "comments_off", label: (p) => (isRated(p) ? "No comments on this review" : "No comments on this post"), type: "boolean", help: "Hides the comments and the comment form here. The comments are kept, and come back if you untick this." },
+      { key: "wp_copy", label: "Copy for Reader’s Cove", type: "wpcopy", showIf: isRated,
+        help: "To put this review on your Reader’s Cove blog too: start a new post there, then “Copy the title” and paste it into the title, and “Copy the review” and paste it into the post. It comes out like your old Reader’s Cove posts: the cover, the ratings and Info, then your review. The cover comes from this website; on WordPress you can make it smaller or move it. Choose the categories there as usual. Nothing is sent to WordPress unless you paste it." },
       { key: "slug", label: "Web address name", type: "slug", help: "Used in this page’s address, e.g. my-first-post gives blog/my-first-post.html. Filled in from the title when you save. Don’t change it once people have the link (its comments are kept under this name too)." },
     ],
     pageUrl: (item, slugify) => `/blog/${slugify(item.slug || item.title)}.html`,
