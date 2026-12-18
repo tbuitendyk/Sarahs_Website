@@ -49,20 +49,18 @@ function listKey(v) {
   }
   return null;
 }
-// A star rating from 0 to max (5, or 6 for the Personal Rating) in half stars, or null when there is none.
-function rating(v, max = 5) {
+// A star rating from 0 to 5 in half stars, or null when there is none.
+function rating(v) {
   if (v === null || v === undefined || String(v).trim() === "") return null;
   const n = Number(v);
-  return Number.isFinite(n) ? Math.min(max, Math.max(0, Math.round(n * 2) / 2)) : null;
+  return Number.isFinite(n) ? Math.min(5, Math.max(0, Math.round(n * 2) / 2)) : null;
 }
 const ratingWords = (r) => (r % 1 ? `${Math.floor(r) || ""}½` : String(r));
-// Five (or six) stars side by side, 26 apart in a box 24 high (one path), filled up to the rating by a gradient.
-// Five stars make a 128 x 24 box; six make 154 x 24.
-const starsPath = (count) => Array.from({ length: count }, (_, i) => "M" + Array.from({ length: 10 }, (_, k) => {
+// Five stars side by side in a 128 x 24 box (one path), filled up to the rating by a gradient.
+const STARS_PATH = [0, 1, 2, 3, 4].map((i) => "M" + Array.from({ length: 10 }, (_, k) => {
   const r = k % 2 ? 4.7 : 11.6, a = -Math.PI / 2 + (k * Math.PI) / 5;
   return `${(12 + i * 26 + r * Math.cos(a)).toFixed(2)},${(12.7 + r * Math.sin(a)).toFixed(2)}`;
 }).join("L") + "Z").join("");
-const STARS_PATH = { 5: starsPath(5), 6: starsPath(6) };
 // Plain text of some Markdown, cut to about n characters, for previews and page descriptions.
 function plainText(md, n) {
   // Only the start is needed, so only the start is formatted (keeps the Blog page quick to build).
@@ -713,19 +711,16 @@ ${indent(listing, 4)}
   // -- blog posts and book reviews ----------------------------------------------
 
   // Five stars filled up to the rating (half stars too); "" when there's no rating.
-  // The Personal Rating (max 6) goes up to six: the sixth star only shows for a rating above 5 (5½ or 6).
-  stars(value, label, max = 5) {
-    const r = rating(value, max === 6 ? 6 : 5);
+  stars(value, label) {
+    const r = rating(value);
     if (r === null) return "";
-    const count = r > 5 ? 6 : 5;
     const id = `stars-${++this.starCount}`;
-    const w = count * 26 - 2;
-    const at = ((Math.floor(r) * 26 + (r % 1) * 24) / w).toFixed(4);
-    const words = `${label}: ${ratingWords(r)} ${count === 6 ? "stars" : "out of 5"}`;
-    return `<svg class="stars${count === 6 ? " stars-6" : ""}" viewBox="0 0 ${w} 24" width="${Math.round((112 * w) / 128)}" height="21" role="img" aria-label="${esc(words)}">` +
-      `<title>${esc(words)}</title><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${w}" y2="0">` +
+    const at = ((Math.floor(r) * 26 + (r % 1) * 24) / 128).toFixed(4);
+    const words = `${label}: ${ratingWords(r)} out of 5`;
+    return `<svg class="stars" viewBox="0 0 128 24" width="112" height="21" role="img" aria-label="${esc(words)}">` +
+      `<title>${esc(words)}</title><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="128" y2="0">` +
       `<stop offset="${at}" class="star-on"/><stop offset="${at}" class="star-off"/></linearGradient></defs>` +
-      `<path d="${STARS_PATH[count]}" fill="url(#${id})"/></svg>`;
+      `<path d="${STARS_PATH}" fill="url(#${id})"/></svg>`;
   }
 
   ratings(post, { notes = false } = {}) {
@@ -736,7 +731,7 @@ ${indent(listing, 4)}
       rows.push('<div class="rating">\n  <dt>Content Rating</dt>\n' +
         `  <dd>${content}${contentNotes.length ? `\n    <p class="rating-notes">${contentNotes.join("<br>\n")}</p>` : ""}</dd>\n</div>`);
     }
-    const personal = this.stars(post.personal_rating, "Personal Rating", 6);
+    const personal = this.stars(post.personal_rating, "Personal Rating");
     if (personal) rows.push(`<div class="rating">\n  <dt>Personal Rating</dt>\n  <dd>${personal}</dd>\n</div>`);
     // Info (age group, genre and Faith) is under the ratings on the review's own page.
     // (The old "Youth Appropriate" line is no longer shown: it repeated the age group.)

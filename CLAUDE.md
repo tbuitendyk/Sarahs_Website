@@ -106,8 +106,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     `slug` and `comments_off` (no comments section on that one).
     - The admin fills `slug` from the title on the first save (`fillPostSlugs`), so the address stays put.
     - `render.js` falls back to `slugify(title)` and de-duplicates.
-  - **Review fields:** `author`, `cover`, `content_rating` (0–5 in halves) and `personal_rating` (0–6 in halves:
-    her rating system has six stars for her absolute favorites; added in December 2026), or "" for none,
+  - **Review fields:** `author`, `cover`, `content_rating` and `personal_rating` (0–5 in halves, or "" for none;
+    no rating goes above five stars: a six-star Personal Rating was tried in December 2026 and taken back out),
     `content_notes` (plain lines shown under the Content Rating, each through `inline()`), `ages`, `genres` and
     `faith` (shown as "Info" under the ratings), and `find_link` (no button when empty).
     - `youth_appropriate` is no longer shown or edited: the user had it cut (December 2026) because it repeated the
@@ -152,10 +152,7 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - A review card shows only the cover, "Book Review" with its age groups and genres, the title, the author,
       both ratings and Read more.
     - A post card shows the date, title, an excerpt and Read more.
-  - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how half stars work. Five stars show;
-    the Personal Rating (`max` 6) goes up to 6, and its sixth star shows only for a rating above 5 (the user's
-    wish): class `stars-6`, a wider box with stars the same size. The admin's `stars` field takes `max: 6` the
-    same way (its preview adds the sixth star the same), and the Goodreads copy allows 6.
+  - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how half stars work. Always five.
   - **Admin:** list sections support `adds` (several add buttons), `search` (find by title), `showIf` on list-item
     fields, labels that depend on the item, a `stars` field type, `rows` on text fields, and `onCommit` on text
     fields (runs when the box is left after a change; its message shows under the box).
