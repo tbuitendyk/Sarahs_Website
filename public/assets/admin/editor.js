@@ -57,8 +57,9 @@ function inlineMd(node) {
 }
 
 function inlineOf(node) {
-  return protectLineStarts(Array.from(node.childNodes).map(inlineMd).join("").replace(/[ \t]+/g, " ").replace(/ ?\\\n ?/g, "\\\n").trim())
-    .replace(/(\\\n)+$/, "");
+  // Line breaks at the end are dropped (an empty box is <p><br></p>, which must give "", not a lone backslash).
+  const s = Array.from(node.childNodes).map(inlineMd).join("").replace(/[ \t]+/g, " ").replace(/ ?\\\n ?/g, "\\\n");
+  return protectLineStarts(s.replace(/(\\\n[ \t]*)+$/, "").trim()).replace(/(\\\n)+$/, "");
 }
 
 const hasBlockChild = (node) => Array.from(node.childNodes).some((c) => c.nodeType === 1 && BLOCK.has(c.tagName));

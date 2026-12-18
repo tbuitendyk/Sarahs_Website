@@ -140,8 +140,8 @@ export const SECTIONS = [
     addAt: "start",
     adds: [
       { label: "Write a new post", newItem: () => ({ type: "post", title: "New post", date: today(), body: "", slug: "" }) },
-      { label: "Write a book review", newItem: () => ({ type: "review", title: "", author: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", favorite: false, ages: [], genres: [], faith: "", find_link: "", date: today(), body: "", slug: "" }) },
-      { label: "Write a movie or TV show review", newItem: () => ({ type: "screen", screen_kind: "movie", title: "", year: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", favorite: false, ages: [], genres: [], faith: "", find_link: "", date: today(), body: "", slug: "" }) },
+      { label: "Write a book review", newItem: () => ({ type: "review", title: "", author: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", favorite: false, ages: [], genres: [], faith: "", find_link: "", date: today(), synopsis: "", thoughts: "", slug: "" }) },
+      { label: "Write a movie or TV show review", newItem: () => ({ type: "screen", screen_kind: "movie", title: "", year: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", favorite: false, ages: [], genres: [], faith: "", find_link: "", date: today(), synopsis: "", thoughts: "", slug: "" }) },
     ],
     search: "Find a post or review by its title or author",
     summary: (p) => (p.type === "review" ? [p.title || "New book review", p.author ? `by ${p.author}` : ""].filter(Boolean).join(" ")
@@ -166,7 +166,15 @@ export const SECTIONS = [
       { key: "find_link", label: (p) => (p.type === "screen" ? "Where to watch it (link)" : "Where to find the book (link)"), type: "url", showIf: isRated,
         help: (p) => (p.type === "screen" ? "Optional. Shown as a “Where to watch” button. Leave it empty and nothing shows on the website." : "Optional. Leave it empty and nothing shows on the website.") },
       { key: "date", label: "Date", type: "date" },
-      { key: "body", label: (p) => (isRated(p) ? "Your review" : "Post"), type: "rich", help: RICH_HELP },
+      // Reviews have a Synopsis and Thoughts. Older reviews may still have text in "body" (from before): that box
+      // shows only while it has something in it, and its text is shown first, with no heading.
+      { key: "body", label: (p) => (isRated(p) ? "Other review text (from before Synopsis and Thoughts)" : "Post"), type: "rich",
+        showIf: (p) => !isRated(p) || String(p.body ?? "").trim() !== "",
+        help: (p) => (isRated(p) ? "Shown first on the review’s page, above the Synopsis, with no heading. You can move it into the Synopsis and Thoughts boxes below, or leave it. Once this box is empty, it goes away." : RICH_HELP) },
+      { key: "synopsis", label: "Synopsis", type: "rich", showIf: isRated,
+        help: "Shown on the review’s page under the heading “Synopsis:”. Leave it empty and the heading isn’t shown either. " + RICH_HELP },
+      { key: "thoughts", label: "Thoughts", type: "rich", showIf: isRated,
+        help: "Your thoughts, shown under the heading “Thoughts:” (after the Synopsis). Leave it empty and the heading isn’t shown either. " + RICH_HELP },
       { key: "comments_off", label: (p) => (isRated(p) ? "No comments on this review" : "No comments on this post"), type: "boolean", help: "Hides the comments and the comment form here. The comments are kept, and come back if you untick this." },
       { key: "goodreads_copy", label: "Copy for Goodreads", type: "grcopy", showIf: isReview,
         help: "To put this review on Goodreads too: find the book on Goodreads and choose your stars there, then press “Copy the review” and paste it into the review box. It comes out like your Reader’s Cove posts: the ratings and Info, then your review (Goodreads shows the book’s own cover). Nothing is sent to Goodreads unless you paste it." },

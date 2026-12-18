@@ -6,6 +6,9 @@ import { tagKey, tagNames, tagsOf } from "../public/assets/admin/tags.js";
 import { dinoSvg } from "../public/assets/admin/dino.js";
 import { rating, ratingWords, starFill } from "../public/assets/admin/stars.js";
 
+// A review's two parts (book and movie/TV reviews), each under its own heading on the review's page.
+const REVIEW_PARTS = [["synopsis", "Synopsis"], ["thoughts", "Thoughts"]];
+
 const FONTS_BASE = "family=Cinzel:wght@400;600;700" +
   "&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500" +
   "&family=Lora:ital,wght@0,400;0,600;1,400";
@@ -97,9 +100,11 @@ export function formatName(file) {
 }
 const arr = (v) => (Array.isArray(v) ? v : []);
 
-// "?show=reviews&page=2" from { show: "reviews", q: "", page: 2 } (empty values left out).
+// "?show=reviews&age=teen&age=general&page=2" from { show: "reviews", age: ["teen", "general"], q: "", page: 2 }
+// (empty values left out; a list gives one of each).
 function query(params) {
-  const s = Object.entries(params).filter(([, v]) => v !== "" && v != null).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
+  const s = Object.entries(params).flatMap(([k, v]) => (Array.isArray(v) ? v : [v]).filter((x) => x !== "" && x != null)
+    .map((x) => `${k}=${encodeURIComponent(x)}`)).join("&");
   return s ? "?" + s : "";
 }
 // Which page numbers a pager shows: all of them up to 7; otherwise the first, the last and the ones
@@ -716,13 +721,14 @@ ${indent(listing, 4)}
 
   // -- blog posts and book reviews ----------------------------------------------
 
-  // Five stars filled up to the rating (part stars too, e.g. 3.8); "" when there's no rating.
-  stars(value, label) {
+  // Five stars filled up to the rating (part stars too, e.g. 3.8); "" when there's no rating, unless
+  // always is set: then five empty stars (the Personal Rating always shows its stars).
+  stars(value, label, always = false) {
     const r = rating(value);
-    if (r === null) return "";
+    if (r === null && !always) return "";
     const id = `stars-${++this.starCount}`;
-    const at = ((Math.floor(r) * 26 + starFill(r % 1)) / 128).toFixed(4);
-    const words = `${label}: ${ratingWords(r)} out of 5`;
+    const at = r === null ? "0" : ((Math.floor(r) * 26 + starFill(r % 1)) / 128).toFixed(4);
+    const words = r === null ? `${label}: no rating yet` : `${label}: ${ratingWords(r)} out of 5`;
     return `<svg class="stars" viewBox="0 0 128 24" width="112" height="21" role="img" aria-label="${esc(words)}">` +
       `<title>${esc(words)}</title><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="128" y2="0">` +
       `<stop offset="${at}" class="star-on"/><stop offset="${at}" class="star-off"/></linearGradient></defs>` +
@@ -738,8 +744,8 @@ ${indent(listing, 4)}
         `  <dd>${content}${contentNotes.length ? `\n    <p class="rating-notes">${contentNotes.join("<br>\n")}</p>` : ""}</dd>\n</div>`);
     }
     // On the review's own page the Personal Rating's number is under its stars (e.g. 4.75), like the Content
-    // Rating's notes.
-    const personal = this.stars(post.personal_rating, "Personal Rating");
+    // Rating's notes. With no Personal Rating, its five stars still show, all empty (and no number).
+    const personal = this.stars(post.personal_rating, "Personal Rating", true);
     const pr = rating(post.personal_rating);
     const number = notes && pr !== null ? ratingNumber(pr) : "";
     if (personal) {
@@ -797,7 +803,8 @@ ${indent(listing, 4)}
   }
 
   // The Age group and Genre lists on Blog and Reviews (each can be switched off under Page settings).
-  // Only names that at least one review has ticked are offered. chosen is the picked name's short form, or "".
+  // Only names that at least one review has ticked are offered. Readers can tick several in each list.
+  // chosen: the ticked names' short forms, in the list's order (opts.age / opts.genre: one or a list, or "a,b").
   blogPicks(opts = {}) {
     const lists = [];
     const add = (param, on, names, prop, all, label) => {
@@ -806,8 +813,8 @@ ${indent(listing, 4)}
       for (const post of this.posts) for (const k of post[prop]) used.add(k);
       const options = names.filter((n) => used.has(tagKey(n))).map((n) => [tagKey(n), n]);
       if (!options.length) return;
-      const want = text(opts[param]).toLowerCase();
-      lists.push({ param, prop, all, label, options, chosen: options.some(([k]) => k === want) ? want : "" });
+      const want = new Set([].concat(opts[param] ?? []).flatMap((v) => text(v).toLowerCase().split(",")).map((v) => v.trim()).filter(Boolean));
+      lists.push({ param, prop, all, label, options, chosen: options.map(([k]) => k).filter((k) => want.has(k)) });
     };
     add("age", this.blogPage.show_ages, this.ageNames, "ageKeys", "All ages", "Age group");
     add("genre", this.blogPage.show_genres, this.genreNames, "genreKeys", "All genres", "Genre");
@@ -826,11 +833,12 @@ ${indent(listing, 4)}
     const found = (post) => !q || this.postWords(post).includes(q);
     // The age group and genre lists only apply to reviews, so they're left out (and hidden) when Blog is chosen.
     const picks = this.blogPicks(opts);
-    const picked = show === "posts" ? [] : picks.filter((l) => l.chosen);
+    const picked = show === "posts" ? [] : picks.filter((l) => l.chosen.length);
     // TRI-SARAH-TOPS picks only (?fav=1): for reviews, so also ignored when Blog is chosen.
     const favChoice = this.favChoice();
     const favOnly = favChoice && show !== "posts" && ["1", "on", "true", "yes"].includes(text(opts.fav).toLowerCase());
-    const fits = (post) => picked.every((l) => post[l.prop].includes(l.chosen)) && (!favOnly || post.favorite);
+    // A review fits a list when it has any of the names ticked there (e.g. New Adult or General), and every list.
+    const fits = (post) => picked.every((l) => l.chosen.some((k) => post[l.prop].includes(k))) && (!favOnly || post.favorite);
     const wanted = (post) => (show === "all" || this.postShow(post) === show) && found(post) && fits(post);
     const filtering = Boolean(q) || picked.length > 0 || favOnly;
     const filters = buttons
@@ -850,9 +858,17 @@ ${indent(listing, 4)}
     const parts = [];
     if (this.posts.length) {
       // Without JavaScript this is an ordinary form (Enter sends it); site.js filters as you type or choose.
-      const lists = picks.map((l) => `  <select class="post-pick" name="${l.param}" aria-label="${l.label}"${show === "posts" ? " hidden" : ""}>\n` +
-        `    <option value="">${l.all}</option>\n` +
-        l.options.map(([k, name]) => `    <option value="${k}"${k === l.chosen ? " selected" : ""}>${esc(name)}</option>`).join("\n") + "\n  </select>\n").join("") +
+      // Each list is a button that folds out tick boxes, so several can be chosen. "All ages" / "All genres" at
+      // the top clears the ticks (with JavaScript; it isn't sent with the form).
+      const lists = picks.map((l) => {
+        const names = l.options.filter(([k]) => l.chosen.includes(k)).map(([, name]) => esc(name));
+        return `  <details class="post-pick${names.length ? " is-chosen" : ""}" data-param="${l.param}" data-all-text="${l.all}"${show === "posts" ? " hidden" : ""}>\n` +
+          `    <summary><span class="visually-hidden">${l.label}: </span><span class="post-pick-text">${names.length ? names.join(", ") : l.all}</span></summary>\n` +
+          `    <div class="post-pick-list" role="group" aria-label="${l.label}">\n` +
+          `      <label class="post-pick-all"><input type="checkbox" data-all${names.length ? "" : " checked"}><span>${l.all}</span></label>\n` +
+          l.options.map(([k, name]) => `      <label><input type="checkbox" name="${l.param}" value="${k}"${l.chosen.includes(k) ? " checked" : ""}><span>${esc(name)}</span></label>`).join("\n") +
+          "\n    </div>\n  </details>\n";
+      }).join("") +
         (favChoice ? `  <label class="post-fav"${show === "posts" ? " hidden" : ""}><input type="checkbox" name="fav" value="1"${favOnly ? " checked" : ""}>` +
           `${dinoSvg()}<span>${esc(this.favLabel())}</span></label>\n` : "");
       const search = `<form class="post-search" action="{P}blog.html" method="get" role="search">\n` +
@@ -906,7 +922,7 @@ ${indent(back, 4)}
   post_(post, p, opts = {}) {
     const when = niceDate(post.date);
     const date = when ? `<p class="post-date"><time datetime="${esc(dateKey(post.date))}">${esc(when)}</time></p>` : "";
-    const content = markdown(post.body, "{P}");
+    const content = post.rated ? this.reviewText(post) : markdown(post.body, "{P}");
     const backTo = post.review ? "?show=reviews" : post.screen && this.screenButton() ? "?show=movies" : "";
     const back = `<p class="post-back"><a class="back-link" href="{P}blog.html${backTo}">← Back to ${esc(this.blogTitle())}</a></p>`;
     let inner;
@@ -939,7 +955,21 @@ ${indent(inner, 4)}
   </div>
 </section>
 ${comments}`;
-    return this.shell({ p, title: post.title, body, current: "blog", description: plainText(post.body, 155) });
+    const words = post.rated ? ["body", ...REVIEW_PARTS.map(([k]) => k)].map((k) => text(post[k])).filter(Boolean).join("\n\n") : post.body;
+    return this.shell({ p, title: post.title, body, current: "blog", description: plainText(words, 155) });
+  }
+
+  // A review's text: any older text first (from before reviews had a Synopsis and Thoughts, shown with no
+  // heading), then the Synopsis and the Thoughts, each under its heading. An empty part, heading and all, is left out.
+  reviewText(post) {
+    // (A box with nothing but empty lines counts as empty.)
+    const filled = (html) => /<img\b/i.test(html) || html.replace(/<[^>]*>|&nbsp;|\s/g, "") !== "";
+    const parts = REVIEW_PARTS.map(([key, label]) => {
+      const md = markdown(post[key], "{P}");
+      return filled(md) ? `<h2 class="review-part">${label}:</h2>\n${md}` : "";
+    });
+    const before = markdown(post.body, "{P}");
+    return [filled(before) ? before : "", ...parts].filter(Boolean).join("\n");
   }
 
   // Readers' comments under a post or review, then the form to leave one.

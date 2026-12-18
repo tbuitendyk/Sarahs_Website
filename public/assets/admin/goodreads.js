@@ -41,8 +41,15 @@ export function goodreadsCopy(item, data, origin) {
     parts.push(`<p><a href="${esc(base + "ratings.html")}">${esc(smartQuotes(text(page.rating_help)))}</a></p>`);
   }
 
+  // The review: any older text first, then the Synopsis and the Thoughts under their headings (as on the website).
+  // (A box with nothing but empty lines counts as empty.)
+  const filled = (html) => /<img\b/i.test(html) || html.replace(/<[^>]*>|&nbsp;|\s/g, "") !== "";
   const body = markdown(item.body, base).trim();
-  if (body) parts.push(body);
+  if (filled(body)) parts.push(body);
+  for (const [key, label] of [["synopsis", "Synopsis"], ["thoughts", "Thoughts"]]) {
+    const md = markdown(item[key], base).trim();
+    if (filled(md)) parts.push(`<p><strong>${label}</strong>:</p>\n${md}`);
+  }
   const html = parts.join("\n");
   return { html, text: goodreadsText(html) };
 }

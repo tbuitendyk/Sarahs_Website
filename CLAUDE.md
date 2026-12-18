@@ -33,11 +33,11 @@ public/                 Static files (Pages output directory)
   assets/admin/         The admin editor (no libraries):
     admin.js            the app: sections, forms, lists, uploads, saving, history, password
     schema.js           which boxes each section shows (keys must match what render.js reads)
-    editor.js           word-processor text box; converts its HTML to Markdown
+    editor.js           word-processor text box; converts its HTML to Markdown (an empty box gives "", not a lone \)
     markdown.js         Markdown -> HTML; shared by render.js and the editor
     goodreads.js        "Copy for Goodreads": a book review as Goodreads text (and HTML), laid out like her Reader's Cove posts
     tags.js             age groups and genres: the name lists, their short forms, renaming (shared with render.js)
-    dino.js             the TRI-SARAH-TOPS picks dinosaur (line-art SVG, 96 x 48; shared with render.js)
+    dino.js             the TRI-SARAH-TOPS picks dinosaur (line-art SVG, 64 x 44; shared with render.js)
     stars.js            star ratings: rating() (0–5, two decimals), ratingWords(), starFill() (shared with render.js)
     api.js              calls /api/admin/*; demo mode for previews (window.SB_DEMO)
     tar.js              builds the .tar.gz for "Download a backup now"
@@ -90,7 +90,7 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   - `show_screen` (off unless true) adds the Movie & TV Reviews filter button, named `screen_label` (default
     "Movie & TV Reviews"). Off: no button, `?show=movies` shows All, and movie/TV reviews still show under All.
   - `ages` and `genres`: Sarah's names, one on each line (text). `show_ages` / `show_genres` (on unless false) put
-    the "All ages" / "All genres" lists on the Blog page. See "Age groups and genres" under `blog`.
+    the Age group / Genre lists on the Blog page. See "Age groups and genres" under `blog`.
   - `reviews_intro` is Markdown: Sarah's rating system, from the Reader's Cove sidebar.
     - It's its own page, `/ratings.html`, titled `rating_page_title` (default "My Rating System"). `ratings` is in
       `SPECIAL_SLUGS`.
@@ -106,7 +106,7 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
 - `blog`: blog posts, book reviews and movie/TV show reviews (admin section "Blog and Reviews"). Every entry has its
   own page at `/blog/<slug>.html`.
   - **Common fields:** `type` (`post`, the default; `review`, a book review; or `screen`, a movie or TV show review),
-    `title`, `date` (yyyy-mm-dd), `body` (Markdown),
+    `title`, `date` (yyyy-mm-dd), `body` (Markdown; a post's text, see below for reviews),
     `slug` and `comments_off` (no comments section on that one).
     - The admin fills `slug` from the title on the first save (`fillPostSlugs`), so the address stays put.
     - `render.js` falls back to `slugify(title)` and de-duplicates.
@@ -115,6 +115,14 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     Personal Rating was tried in December 2026 and taken back out), `content_notes` (plain lines shown under the Content Rating, each through
     `inline()`), `favorite`, `ages`, `genres` and `faith` (shown as "Info" under the ratings), and `find_link` (no
     button when empty).
+    - **The review text is two Markdown boxes, `synopsis` and `thoughts`** (the user's request, December 2026, in
+      place of one "Your review" box). `reviewText()` in render.js shows each under its own heading,
+      `<h2 class="review-part">Synopsis:</h2>` / `Thoughts:` (styled like her old bold heading lines), Synopsis
+      first. An empty box (nothing but blank lines or line-break marks) gets no heading and shows nothing.
+    - A review's `body` is text from before the split that couldn't be split. Its admin box, "Other review text (from
+      before Synopsis and Thoughts)", shows only while it has text; on the page it comes first, with no heading.
+      New reviews start with only `synopsis` and `thoughts`. The page's description uses body, then Synopsis, then
+      Thoughts.
     - On the review's page the Personal Rating's number is under its stars (`p.rating-notes`, like the Content
       Rating's notes), e.g. "4.75" or "3.8". Cards show stars only. The Goodreads copy uses the same number.
     - A `personal_number` box (Sarah's own words for the number) was added and then removed in December 2026, at the
@@ -129,9 +137,16 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - Shown in Info ("Age group: …" / "Age groups: …", "Genre(s): …", then Faith). The card's label has the age
       groups only ("Book Review · Young Adult"; the user had genres left off the cards). Cards get `data-ages` /
       `data-genres` (short forms), so both lists still filter.
-    - The lists on the Blog page (`select.post-pick`, `blogPicks()` in render.js) offer only names that some review
-      has. `?age=` and `&genre=` filter on the server and in site.js. Both lists are hidden and ignored when Blog is
-      chosen, and blog posts never match them.
+    - The lists on the Blog page (`blogPicks()` in render.js) offer only names that some review has. Each is a
+      fold-out list of tick boxes (`details.post-pick[data-param]`, an "All ages" / "All genres" box first), so
+      several can be ticked at once (the user's request, December 2026: "new adult and general. historical and
+      romance"). The button shows the ticked names, or "All ages" / "All genres".
+      - The address repeats them (`?age=new-adult&age=general&genre=historical`; a comma list also works).
+        `functions` reads them with `getAll()`, and `query()` in render.js writes arrays as repeated keys.
+      - A review matches a list if it has ANY of its ticked names; with both lists, it must match both.
+      - `site.js` keeps one list open at a time and closes it on a click elsewhere or Escape. Without JavaScript the
+        "All" box is hidden and Enter sends the ticks.
+      - Both lists are hidden and ignored when Blog is chosen, and blog posts never match them.
     - Renaming: the names box's `onCommit` calls `applyTagRenames()` when Sarah leaves it. A line that now holds a
       different name (the old one gone, the new one not there before, or only its capitals changed) is a rename,
       and every review that had it is changed. Adding, removing or moving names renames nothing.
@@ -168,14 +183,16 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - Cards get `data-fav="1"`. The Blog page's `label.post-fav` tick box (`?fav=1`, filtered on the server and in
       site.js, kept in the page links) shows only picks. It's there only when `show_favorites` is on and some review
       is a pick; like the age and genre lists it's hidden and ignored when Blog is chosen. Blog posts are never picks.
-    - The dinosaur is a walking triceratops in the pose of a picture the user sent (a stock photo, so it was drawn
-      fresh, not traced), drawn in December 2026 in the simple, friendly style of the first drawings at the user's
-      request: their round head, scalloped frill, horns, eye and smile (tilted down, as in the picture) on a smooth
-      body with block legs. The drawing script and a solid-gold version are not in the repo.
+    - The dinosaur is the first drawing (commit 3c57837), a small friendly triceratops. Two later drawings (December
+      2026: a walking one from a stock photo the user sent, then that pose in the first drawing's style) were tried;
+      the user then chose this first one again.
     - It's drawn in lines (`currentColor`); its shapes are filled with `--dino-bg`, which must be the
       colour behind it, and `--dino-line` sets the line thickness. style.css and admin.css both have the `.dino` rules.
       The admin's list shows a "Pick" badge with it.
   - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how part stars work. Always five.
+    - The Personal Rating always shows its five stars, on the review's page and its card: with no rating they're
+      all empty (screen readers hear "Personal Rating: no rating yet") and no number shows; 0 shows "0" under them.
+      An empty Content Rating still shows nothing (only the Personal Rating was asked for).
     - Part stars (December 2026: first quarters, then, at the user's request, any number, not rounded) split the
       star's area, not its width: `starFill()` in stars.js works out how far across to fill (¼ is 8.94, ½ is 12 and
       ¾ is 15.06 of the star's 24). Screen readers hear "4¾ out of 5" or "3.85 out of 5".
@@ -195,7 +212,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
       formatting. Goodreads shows the book's cover and star rating itself, so neither is in the copy.
     - Layout, like her Reader's Cove posts: Content Rating (the stars' number) and notes, Personal Rating (the
       stars' number), Info (age group, genre, Faith),
-      the `rating_help` link (absolute, to this site's `/ratings.html`), then the body. No find link.
+      the `rating_help` link (absolute, to this site's `/ratings.html`), then the other text (`body`),
+      "**Synopsis**:" and "**Thoughts**:" with their text (each only if filled). No find link.
     - Her Goodreads reviews can only be seen when signed in, so the layout couldn't be compared with them, and pasting
       into Goodreads couldn't be tested (it needs her login).
   - **The imported reviews** came from the old review blog "Reader's Cove" (scbbooks0.wordpress.com) in
@@ -248,6 +266,17 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
         thoughts (or has none, Poison’s Dance), and goes just above her thoughts when an overview comes first
         (Undercover Superhero, The Last Fashion House in Paris, The Princess Bride, Watership Down, Some Like It
         Scott, The Slingshot Effect, The Parabaloni 2024). Checked word for word: nothing else changed.
+    - Then (December 2026) the review text was split into `synopsis` and `thoughts`, by her own heading lines: only a
+      line that is just "Synopsis" or "Thoughts" (bold or not, with or without the colon). The heading lines came
+      out, because the page now shows them. Every character else was kept, in order (checked).
+      - 88 reviews have a Thoughts heading and were split: 63 Synopsis then Thoughts, 12 the other way round (Mail
+        Order Baroness, The Trees of New Cheltenham, Once Upon a Cat, A Beautiful Disguise, Once Upon a Rose, Fierce
+        Heart + Elf Prince, So Not Okay, Operation Post Haste, Mail Order Duchess, From the Valley we Rise, Hope’s
+        Enduring Echo, A Hero’s Guide; their Synopsis now shows first) and 13 with only Thoughts. Text above the
+        first heading stayed in `body`. The Bad Beginning, Mardan’s Heir and The Guild of Thieves have "Synopsis:
+        text" on one line (not a heading line), so they count as Thoughts only and their synopsis stays in `body`.
+      - Left as they were, all in `body`: 70 reviews with no Thoughts heading (14 of them have a Synopsis heading,
+        and some have "My Thoughts", "Overview" or "Book Description", which weren't treated as parts).
     - "Info" sections moved into `faith`/`youth_appropriate`.
     - The repeated "(If there is ever any confusion with my rating system check in my bio)" paragraph was removed
       from 25 reviews, because `rating_help` now shows it.

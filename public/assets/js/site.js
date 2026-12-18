@@ -29,10 +29,28 @@
   var form = document.querySelector(".post-search");
   var box = form ? form.querySelector("input[type=search]") : null;
   var hiddenShow = form ? form.querySelector("input[name=show]") : null;
-  // The Age group and Genre lists (when Sarah has them switched on). A card lists its own in data-ages / data-genres.
+  // The Age group and Genre lists (when Sarah has them switched on): each folds out tick boxes, so readers can
+  // choose several. A card lists its own in data-ages / data-genres; it fits a list when it has any ticked one.
   var picks = [];
-  var sels = form ? form.querySelectorAll("select.post-pick") : [];
-  for (var si = 0; si < sels.length; si++) picks.push({ el: sels[si], param: sels[si].name, value: "" });
+  var folds = form ? form.querySelectorAll("details.post-pick") : [];
+  for (var si = 0; si < folds.length; si++) {
+    picks.push({ el: folds[si], param: folds[si].getAttribute("data-param"), boxes: folds[si].querySelectorAll("input[name]"),
+      all: folds[si].querySelector("input[data-all]"), text: folds[si].querySelector(".post-pick-text"),
+      allText: folds[si].getAttribute("data-all-text") || "", values: [] });
+  }
+  // Reads a list's ticks, and shows them on its button ("All ages" when none).
+  function readPick(pk) {
+    var names = [];
+    pk.values = [];
+    for (var b = 0; b < pk.boxes.length; b++) {
+      if (!pk.boxes[b].checked) continue;
+      pk.values.push(pk.boxes[b].value);
+      names.push(pk.boxes[b].parentNode.textContent.trim());
+    }
+    if (pk.all) pk.all.checked = !pk.values.length;
+    if (pk.text) pk.text.textContent = names.length ? names.join(", ") : pk.allText;
+    pk.el.classList.toggle("is-chosen", names.length > 0);
+  }
   // TRI-SARAH-TOPS picks only (a tick box, when some review is a pick). Picks have data-fav="1".
   var fav = form ? form.querySelector("input[name=fav]") : null;
   var favBox = fav && fav.closest ? fav.closest(".post-fav") : null;
@@ -44,22 +62,30 @@
   var TYPES = { posts: "post", reviews: "review", movies: "screen" };
   function hasButton(key) { return Boolean(bar.querySelector('a[data-show="' + key + '"]')); }
 
-  // Reads show, q and page from the address (also when Back or Forward is pressed).
+  // Reads show, q and page from the address (also when Back or Forward is pressed). age= and genre= can be
+  // there more than once (or as "a,b").
   function fromAddress() {
     var params = {};
+    var all = {};
     location.search.replace(/^\?/, "").split("&").forEach(function (pair) {
       var i = pair.indexOf("=");
       if (i < 1) return;
-      try { params[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, " ")); } catch (e) { /* ignore */ }
+      try {
+        var key = pair.slice(0, i), value = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, " "));
+        if (!(key in params)) params[key] = value;
+        (all[key] = all[key] || []).push(value);
+      } catch (e) { /* ignore */ }
     });
     show = TYPES[params.show] && hasButton(params.show) ? params.show : "all";
     page = Math.max(1, parseInt(params.page, 10) || 1);
     if (box) box.value = params.q || "";
     picks.forEach(function (pk) {
-      var v = params[pk.param] || "";
-      pk.el.value = v;
-      if (pk.el.value !== v) pk.el.value = "";
-      pk.value = pk.el.value;
+      var want = [];
+      (all[pk.param] || []).forEach(function (v) {
+        v.toLowerCase().split(",").forEach(function (x) { x = x.trim(); if (x) want.push(x); });
+      });
+      for (var b = 0; b < pk.boxes.length; b++) pk.boxes[b].checked = want.indexOf(pk.boxes[b].value) !== -1;
+      readPick(pk);
     });
     if (fav) fav.checked = params.fav === "1";
   }
@@ -67,7 +93,9 @@
   function address(q, n) {
     var parts = [];
     if (show !== "all") parts.push("show=" + show);
-    if (show !== "posts") picks.forEach(function (pk) { if (pk.value) parts.push(pk.param + "=" + encodeURIComponent(pk.value)); });
+    if (show !== "posts") {
+      picks.forEach(function (pk) { pk.values.forEach(function (v) { parts.push(pk.param + "=" + encodeURIComponent(v)); }); });
+    }
     if (show !== "posts" && fav && fav.checked) parts.push("fav=1");
     if (q) parts.push("q=" + encodeURIComponent(q));
     if (n > 1) parts.push("page=" + n);
@@ -108,13 +136,16 @@
     pagerNav.innerHTML = html.join("\n");
   }
 
-  // Whether a card has the age group or genre chosen in every list, and is a pick when only picks are wanted
-  // (none of these apply to blog posts).
+  // Whether a card has one of the age groups and one of the genres ticked (when any are), and is a pick when
+  // only picks are wanted (none of these apply to blog posts).
   function fits(card) {
     if (show === "posts") return true;
     for (var k = 0; k < picks.length; k++) {
+      if (!picks[k].values.length) continue;
       var have = " " + (card.getAttribute("data-" + picks[k].param + "s") || "") + " ";
-      if (picks[k].value && have.indexOf(" " + picks[k].value + " ") === -1) return false;
+      var any = false;
+      for (var v = 0; v < picks[k].values.length; v++) if (have.indexOf(" " + picks[k].values[v] + " ") !== -1) any = true;
+      if (!any) return false;
     }
     return !(fav && fav.checked) || card.getAttribute("data-fav") === "1";
   }
@@ -122,7 +153,7 @@
   // how: "" (only show), "replace" (update the address) or "push" (a new step for the Back button).
   function apply(how) {
     var q = box ? box.value.trim().toLowerCase() : "";
-    var picked = show !== "posts" && (picks.some(function (pk) { return pk.value; }) || Boolean(fav && fav.checked));
+    var picked = show !== "posts" && (picks.some(function (pk) { return pk.values.length > 0; }) || Boolean(fav && fav.checked));
     var matches = [];
     for (var i = 0; i < cards.length; i++) {
       var type = cards[i].getAttribute("data-type");
@@ -140,7 +171,7 @@
     if (none) none.hidden = matches.length > 0 || (q === "" && !picked);
     if (about) about.hidden = show === "posts";
     if (follow) follow.hidden = show !== "all" && show !== "reviews";
-    picks.forEach(function (pk) { pk.el.hidden = show === "posts"; });
+    picks.forEach(function (pk) { pk.el.hidden = show === "posts"; if (pk.el.hidden) pk.el.open = false; });
     if (favBox) favBox.hidden = show === "posts";
     var links = bar.querySelectorAll("a[data-show]");
     for (var j = 0; j < links.length; j++) {
@@ -182,7 +213,30 @@
     form.addEventListener("submit", function (e) { e.preventDefault(); page = 1; apply("replace"); });
     if (box) box.addEventListener("input", function () { page = 1; apply("replace"); });
     picks.forEach(function (pk) {
-      pk.el.addEventListener("change", function () { pk.value = pk.el.value; page = 1; apply("replace"); });
+      pk.el.addEventListener("change", function (e) {
+        // "All ages" / "All genres" clears the other ticks (and can't be unticked by itself).
+        if (e.target === pk.all) for (var b = 0; b < pk.boxes.length; b++) pk.boxes[b].checked = false;
+        readPick(pk);
+        page = 1;
+        apply("replace");
+      });
+      // One list open at a time.
+      pk.el.addEventListener("toggle", function () {
+        if (pk.el.open) picks.forEach(function (other) { if (other !== pk) other.el.open = false; });
+      });
+    });
+    // A click anywhere else, or Escape, folds an open list away again.
+    document.addEventListener("click", function (e) {
+      picks.forEach(function (pk) { if (pk.el.open && !pk.el.contains(e.target)) pk.el.open = false; });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      picks.forEach(function (pk) {
+        if (!pk.el.open) return;
+        pk.el.open = false;
+        var summary = pk.el.querySelector("summary");
+        if (summary) summary.focus();
+      });
     });
     if (fav) fav.addEventListener("change", function () { page = 1; apply("replace"); });
     if (!hiddenShow) {
