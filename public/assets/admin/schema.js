@@ -140,8 +140,8 @@ export const SECTIONS = [
     addAt: "start",
     adds: [
       { label: "Write a new post", newItem: () => ({ type: "post", title: "New post", date: today(), body: "", slug: "" }) },
-      { label: "Write a book review", newItem: () => ({ type: "review", title: "", author: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", personal_number: "", favorite: false, ages: [], genres: [], faith: "", find_link: "", date: today(), body: "", slug: "" }) },
-      { label: "Write a movie or TV show review", newItem: () => ({ type: "screen", screen_kind: "movie", title: "", year: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", personal_number: "", favorite: false, ages: [], genres: [], faith: "", find_link: "", date: today(), body: "", slug: "" }) },
+      { label: "Write a book review", newItem: () => ({ type: "review", title: "", author: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", favorite: false, ages: [], genres: [], faith: "", find_link: "", date: today(), body: "", slug: "" }) },
+      { label: "Write a movie or TV show review", newItem: () => ({ type: "screen", screen_kind: "movie", title: "", year: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", favorite: false, ages: [], genres: [], faith: "", find_link: "", date: today(), body: "", slug: "" }) },
     ],
     search: "Find a post or review by its title or author",
     summary: (p) => (p.type === "review" ? [p.title || "New book review", p.author ? `by ${p.author}` : ""].filter(Boolean).join(" ")
@@ -156,8 +156,6 @@ export const SECTIONS = [
       { key: "content_rating", label: "Content Rating", type: "stars", showIf: isRated },
       { key: "content_notes", label: "Content Rating notes", type: "text", rows: 6, showIf: isRated, help: "Short notes shown under the Content Rating, one per line, e.g. “Romance: 5 (…)”." },
       { key: "personal_rating", label: "Personal Rating", type: "stars", showIf: isRated },
-      { key: "personal_number", label: "Personal Rating number (optional)", type: "string", showIf: isRated,
-        help: "Shown under the Personal Rating’s stars on the review’s page, e.g. 4.8 or 3.5 – 4. Leave it empty to show the stars’ number (e.g. 4.5)." },
       { key: "favorite", label: "TRI-SARAH-TOPS pick: one of my favourites", type: "boolean", showIf: isRated,
         help: "Puts the little dinosaur beside the title, on the review’s card and on its page, and adds it to your picks on the Blog and Reviews page." },
       { key: "ages", label: "Info: Age group (tick any that fit)", type: "multiselect", showIf: isRated, choices: (data) => tagChoices(data, "ages"),

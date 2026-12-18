@@ -113,7 +113,7 @@ export default {
     "show_favorites": true,
     "favorite_label": "TRI-SARAH-TOPS picks",
     "rating_page_title": "My Rating System",
-    "reviews_intro": "I always have two ratings: Personal and Content. (I will have my Goodreads rating as the content as sometimes a book just doesn’t interest me even if it’s perfectly wholesome. A book like that doesn’t deserve a low rating just because I wasn’t in the mood while reading the book.)\n\nMy personal ratings are simple, really:\\\n⭐⭐⭐⭐⭐⭐: Absolute favorite\\\n⭐⭐⭐⭐⭐: Loved and not putdownable\\\n⭐⭐⭐⭐: Loved but putdownable\\\n⭐⭐⭐: Liked but not loved.\\\n⭐⭐: Didn’t like.\\\n⭐: Really Didn’t like.\\\nNone: DNF\n\nContent rating is an average of each score of each category. E.g. a book with 5 romance, 4 violence, 3 profanity, would be 4 Stars.\n\nRomance\\\n5 None to mild kissing (hand holding\\\n4 longer kissing (touching, snuggling etc.\\\n3 descriptive kissing (descriptive, neck, etc.)\\\n2 Steamy fade to black\\\n1 Spice in the page\n\nViolence\\\n5 G – Mild to None\\\n4 PG – Some Blood\\\n3 PG13 – Blood and Violence. No Gore\\\n2 R – Gory and descriptive\\\n1 NC-17 – Really, Really Gory\n\nProfanity/Language\\\n5 None/Mentioned but not written, fake words\\\n4 darn – crap etc. (more than two) (words that aren’t good, but aren’t making light of the things of God)\\\n3 o-m-g – hell- type words (more than one.)\\\n2 the b words\\\n1 f bombs and taking Jesus name in vain\n\nUnderneath the ratings I will have a section with info where I mention the Age range, genres, as well as faith content.",
+    "reviews_intro": "I always have two ratings: Personal and Content. (I will have my Goodreads rating as the content as sometimes a book just doesn’t interest me even if it’s perfectly wholesome. A book like that doesn’t deserve a low rating just because I wasn’t in the mood while reading the book.)\n\nMy personal ratings are simple, really:\\\nTRI-SARAH-TOPS: The special, golden standard for books that are my favorites\\\n⭐⭐⭐⭐⭐: One of the best I've read\\\n⭐⭐⭐⭐: Really liked it\\\n⭐⭐⭐: It was okay\\\n⭐⭐: Didn't like\\\n⭐: Really really didn't like.\\\nNone: DNF\n\nContent rating is an average of each score of each category. E.g. a book with 5 romance, 4 violence, 3 profanity, would be 4 Stars.\n\nRomance\\\n5 None to mild kissing (hand holding\\\n4 longer kissing (touching, snuggling etc.\\\n3 descriptive kissing (descriptive, neck, etc.)\\\n2 Steamy fade to black\\\n1 Spice in the page\n\nViolence\\\n5 G – Mild to None\\\n4 PG – Some Blood\\\n3 PG13 – Blood and Violence. No Gore\\\n2 R – Gory and descriptive\\\n1 NC-17 – Really, Really Gory\n\nProfanity/Language\\\n5 None/Mentioned but not written, fake words\\\n4 darn – crap etc. (more than two) (words that aren’t good, but aren’t making light of the things of God)\\\n3 o-m-g – hell- type words (more than one.)\\\n2 the b words\\\n1 f bombs and taking Jesus name in vain\n\nUnderneath the ratings I will have a section with info where I mention the Age range, genres, as well as faith content.",
     "follow_text": "I also put reviews on Goodreads at: [https://www.goodreads.com/bcs19](https://www.goodreads.com/bcs19)",
     "rating_help": "If you're confused with my rating system click here."
   },
@@ -126,7 +126,6 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5 (nothing past a kiss or hug)\nViolence: 4 (characters getting hurt, killed, etc. blood, no gore.)\nProfanity/Language: 5 (nothing is ever written out. But a bunch of characters are said to curse and swear.)",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": true,
       "ages": [
         "General",
@@ -153,7 +152,6 @@ export default {
       "content_rating": 4.5,
       "content_notes": "Romance: 4 (Forced kiss, sold to be a ‘wife’, mention of being sold to be prostitutes, women checking to see if a woman has been with a man…, kiss between husband and wife, some kissing between an unmarried couple.)\nViolence: 4.5 (some blood, killing, no gore.)\nProfanity/Language: 5",
       "personal_rating": 3,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -178,7 +176,6 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 5 (two side characters are in love but in such a sweet amazing way! One of the MCs was born out of wedlock.)\nViolence: 5 (some injuries etc. nothing described at all.)\nProfanity/Language: 5 (mention once I think, but only mentioned.)",
       "personal_rating": 4,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -201,7 +198,6 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5 (one kiss, girls crushing on a guy)\nViolence: 4 (Some blood and injuries, nothing graphic – the beginning is, in my opinion, quite creepy, death, scary visions.)\nProfanity/Language: 5",
       "personal_rating": 3,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -226,7 +222,6 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 4 (Kissing, holding, etc.)\nViolence: 5 (Some violence, nothing described at all.)\nProfanity/Language: 5",
       "personal_rating": 4,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General",
@@ -252,7 +247,6 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 5 (bearly not there mentions of a group who provided pleasure…)\nViolence: 5 (There are injuries, death, but not really any blood even.)\nProfanity/Language: 5",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -276,7 +270,6 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5\nViolence: 4 (a little bit of blood.)\nProfanity/Language: 5",
       "personal_rating": 4.5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General",
@@ -301,8 +294,7 @@ export default {
       "cover": "/assets/images/reviews/sons-of-day-and-night-by-mariposa-arsteo.jpg",
       "content_rating": 4,
       "content_notes": "Romance: 5\nViolence: 4 (blood, violence, the first description of the sickness was grim but that was the worst.)\nProfanity/Language: 3 (fake words, demon, devil.)",
-      "personal_rating": "",
-      "personal_number": "5 – 6",
+      "personal_rating": 5,
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -325,8 +317,7 @@ export default {
       "cover": "/assets/images/reviews/courageous-love-by-susan-k-marlow-a-quick-update.jpg",
       "content_rating": 5,
       "content_notes": "Romance: 5 (one kiss, bad guys making comments not written out.)\nViolence: 5 (a tiny bit of blood but not described.)\nProfanity/Language: 5 (mentioned only)",
-      "personal_rating": 5,
-      "personal_number": "4.8",
+      "personal_rating": 4.75,
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -351,7 +342,6 @@ export default {
       "content_rating": 4.5,
       "content_notes": "Romance: 5\nViolence: 5\nFaith: 3\nProfanity/Language: 4.5 (one or two uses of omg but spelled out; Jeez, Louise)\nYouth Appropriate: 5",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -375,7 +365,6 @@ export default {
       "content_rating": 4,
       "content_notes": "Romance: 5\nViolence: 4 (death, blood, war, killing oneself, no gore)\nFaith: 2.5 (false gods, seeing creepy things in the night, etc.)\nProfanity/Language: 5 (…I don’t remember if there’s anything.)\nYouth Appropriate: 3.5 (Not for middle graders… Possibly more of a slightly older teens.)",
       "personal_rating": 4.5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -396,10 +385,9 @@ export default {
       "title": "Red Berries, White Clouds, Blue Sky",
       "author": "Sandra Dallas",
       "cover": "/assets/images/reviews/red-berries-white-clouds-blue-sky-by-sandra-dallas.jpg",
-      "content_rating": 4.5,
+      "content_rating": 4.75,
       "content_notes": "4.64\nRomance: 5\nViolence: 5\nFaith: 3.2 (mention of going to church)\nProfanity/Language: 5 (heck, jeepers, and one use of Holy Smokes)\nYouth Appropriate: 5",
       "personal_rating": 4.5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -422,8 +410,7 @@ export default {
       "cover": "/assets/images/reviews/warsafe-by-lauren-smyth.jpg",
       "content_rating": 4.5,
       "content_notes": "4.4\nRomance: 5\nViolence: 4\nFaith: 4.5\nProfanity/Language: 5\nYouth Appropriate: 3.5",
-      "personal_rating": "",
-      "personal_number": "3.5 – 4",
+      "personal_rating": 3.75,
       "favorite": false,
       "ages": [
         "General"
@@ -444,7 +431,6 @@ export default {
       "content_rating": 4,
       "content_notes": "Romance: 5 (granted, there is a character that takes advantage of a never shown character, but it’s just mentioned twice.)\nViolence: 5\nFaith: 3\nProfanity/Language: 3.5 (a few uses of Lord, and good God only.)\nYouth Appropriate: 4",
       "personal_rating": 4,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General",
@@ -463,10 +449,9 @@ export default {
       "title": "A Mountain Christmas Romance",
       "author": "Misty M. Beller",
       "cover": "/assets/images/reviews/misty-m-beller-a-mountain-christmas-romance.jpg",
-      "content_rating": 4.5,
+      "content_rating": 4.25,
       "content_notes": "4.3\nRomance: 4 (kissing, hugging, all clean.)\nViolence: 4 (some blood, and violence, no gore.)\nFaith: 5\nProfanity/Language: 5\nYouth Appropriate: 3.5 (General, but young adults can enjoy it.)",
       "personal_rating": 4,
-      "personal_number": "3.9",
       "favorite": false,
       "ages": [
         "General",
@@ -485,10 +470,9 @@ export default {
       "title": "Honey Butter",
       "author": "Millie Florence",
       "cover": "/assets/images/reviews/honey-butter-by-millie-florence.jpg",
-      "content_rating": 5,
+      "content_rating": 4.75,
       "content_notes": "4.8\nRomance: 5\nViolence: 5\nFaith: 4 (Going to church)\nProfanity/Language: 5\nYouth Appropriate: 5",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -509,7 +493,6 @@ export default {
       "content_rating": 4.5,
       "content_notes": "Romance: 4.5 (There is not even kissing, but there are skimpy clothing, men who are making the MFC uncomfortable, and the king has many wives.)\nViolence: 4 (there is some blood, death, and violence, but it isn’t described.)\nFaith: 5 (It’s a retelling of Daniel, Shadrach Meshach and Abednego, and I got the feeling there were also some other Bible stories mixed in. — note that there are false gods, just like the people of Babylon in the Bible.)\nProfanity/Language: 5 (nothing except possible mention of cursing.)\nYouth Appropriate: 4",
       "personal_rating": 3,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -530,7 +513,6 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5\nViolence: 5\nFaith: 3 (while there is magic type of stuff, shrinking, growing, talking animals, etc. it’s not dark magic with witches or anything like that.)\nProfanity/Language: 5\nYouth Appropriate: 5",
       "personal_rating": 2,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -551,7 +533,6 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5\nViolence: 5 (injuries, death, but no blood.)\nFaith: 3\nProfanity/Language: 5 (One use of Hell.)\nYouth Appropriate: 5",
       "personal_rating": 4,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -569,10 +550,9 @@ export default {
       "title": "Mail-Order Lady",
       "author": "Misty M. Beller",
       "cover": "/assets/images/reviews/mail-order-lady-by-misty-m-beller.jpg",
-      "content_rating": 4,
+      "content_rating": 4.25,
       "content_notes": "4.18\nRomance: 3.9 (It’s close to describing but mostly not…I will admit I almost always jump any kisses in any book.) (longer kissing, touching, snuggling etc. [kissing on the jaw.])\nViolence: 4 (some blood, but really, it wasn’t shown.)\nFaith: 5 (clear)\nProfanity/Language: 5 (None)\nYouth Appropriate: 3 (General)",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -593,7 +573,6 @@ export default {
       "content_rating": 4,
       "content_notes": "Romance: 5.\nViolence: 5\nFaith: 3.\nProfanity/Language: 3 (damn, 5 uses of lord, God)\nYouth Appropriate: 4",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": true,
       "ages": [
         "Young Adult"
@@ -614,7 +593,6 @@ export default {
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5\nViolence: 5\nFaith: 3\nProfanity/Language: 5\nYouth Appropriate: 5",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -634,8 +612,7 @@ export default {
       "cover": "/assets/images/reviews/the-beat-i-drum-by-dusti-bowling.jpg",
       "content_rating": 4.5,
       "content_notes": "4.4 stars\nRomance: 5 (mild kissing\nViolence: 5\nFaith: 3\nProfanity/Language: 4 (oh my gosh, dang it.)\nYouth Appropriate: 5",
-      "personal_rating": 3.5,
-      "personal_number": "3.7",
+      "personal_rating": 3.75,
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -656,7 +633,6 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 2 (crushing.)\nViolence: 2\nFaith: 0 (mention of church, Jonah from the Bible,)\nProfanity/Language: 1 (a use of holy shit)\nYouth Appropriate: 2",
       "personal_rating": 3.5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -677,7 +653,6 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 2\nViolence: 2 (mention of two gory injuries, but not shown)\nFaith: 0\nProfanity/Language: 2 (egad)\nYouth Appropriate: 1.5 (it’s a bit creepy with count Olaf and the treatment of the kids.)",
       "personal_rating": 4.5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -695,10 +670,9 @@ export default {
       "title": "A Hearthful of Hatchlings",
       "author": "Gabrielle Landi",
       "cover": "/assets/images/reviews/a-hearthful-of-hatchlings-by-gabrielle-landi.jpg",
-      "content_rating": "",
-      "content_notes": "🐉🐉🐉🐉🐉\nRomance: 2 (hand-holding, and a forehead kiss.)\nViolence: 2\nFaith: (the Almighty.) 0.5 (mention of magic that is banned.)\nProfanity/Language: 2\nYouth Appropriate: 1",
-      "personal_rating": "",
-      "personal_number": "🐉🐉🐉🐉",
+      "content_rating": 5,
+      "content_notes": "5\nRomance: 2 (hand-holding, and a forehead kiss.)\nViolence: 2\nFaith: (the Almighty.) 0.5 (mention of magic that is banned.)\nProfanity/Language: 2\nYouth Appropriate: 1",
+      "personal_rating": 4,
       "favorite": false,
       "ages": [],
       "genres": [],
@@ -714,10 +688,9 @@ export default {
       "title": "A Taste of Tea and Tenderness",
       "author": "Gabrielle Landi",
       "cover": "/assets/images/reviews/a-taste-of-tea-and-tenderness-by-gabrielle-landi.jpg",
-      "content_rating": "",
-      "content_notes": "🥧🥧🥧🥧\nRomance: 2 (light kissing; hand holding; medical touching)\nViolence: 2\nFaith: -0.5 (there’s a character who makes magical potions)\nProfanity/Language: 2\nYouth Appropriate: 0.5 (written for general audience)",
-      "personal_rating": "",
-      "personal_number": "🥧🥧🥧",
+      "content_rating": 4,
+      "content_notes": "4\nRomance: 2 (light kissing; hand holding; medical touching)\nViolence: 2\nFaith: -0.5 (there’s a character who makes magical potions)\nProfanity/Language: 2\nYouth Appropriate: 0.5 (written for general audience)",
+      "personal_rating": 3,
       "favorite": false,
       "ages": [
         "General"
@@ -738,7 +711,6 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 2 saloon girls\nViolence: 2 fight, some blood, no gore;\nFaith: 2\nProfanity/Language: 2\nYouth Appropriate: 0",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -759,7 +731,6 @@ export default {
       "content_rating": 4,
       "content_notes": "Romance: 1\nViolence: 0.5\nFaith: 2\nProfanity/Language: 1.5\nYouth Appropriate: 0",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -780,7 +751,6 @@ export default {
       "content_rating": 5,
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General",
@@ -802,7 +772,6 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance: 2 (Though there is mention in the past of being forced … Body parts that shifted in wonder… Mention of gelding and seeing body parts; all in the earlier bits of the.)\nViolence: 1 wounds, injuries, scars nothing gory.\nFaith: 2\nProfanity/Language: 2\nYouth Appropriate: 0 (Adult – young adult)",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -823,7 +792,6 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance 2 (A bit longer kissing, but not described.)\nViolence 1 (Some Blood)\nFaith 2\nProfanity/Language 2 (Mention of cursing)\nYouth Appropriate 0",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -844,7 +812,6 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance 2 light kissing\nViolence 2 None\nFaith 2 Naturally Integrated\nProfanity/Language 2 None (or just mentioned)\nYouth Appropriate 1 Young Adult",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": true,
       "ages": [
         "General"
@@ -865,7 +832,6 @@ export default {
       "content_rating": 4,
       "content_notes": "4 Stars (So far both my rating and the content rating has been pretty much matching.)\nRomance 2 (lots of kissing but nothing described, + snuggling etc.)\nViolence 2 ( no blood or violence, there is a sorcerer though, an he is bad…)\nFaith -1 (sourcere, herbwitch)\nProfanity/Language 2 (None or just mentioned)\nYouth Appropriate 1",
       "personal_rating": 4,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -886,7 +852,6 @@ export default {
       "content_rating": 4,
       "content_notes": "Romance: 2 – Mild kissing.\nViolence: 1 – some blood.\nFaith 2 – I feel like it was well integrated.\nProfanity/Language 1 – blast it, lionfeathers, etc.\nYouth Appropriate 0 – General",
       "personal_rating": 5,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -907,7 +872,6 @@ export default {
       "content_rating": 5,
       "content_notes": "Romance 2 None\nViolence 2 A bit of blood but not much\nFaith 0 None\nProfanity/Language 2 None\nYouth Appropriate 1 Young Adult",
       "personal_rating": 4,
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -927,8 +891,7 @@ export default {
       "cover": "/assets/images/reviews/listening-to-the-rain-by-miriam-thor.jpg",
       "content_rating": 5,
       "content_notes": "Language/Profanity: 2 Mentioned but not written + idiot\nFaith: 2 pretty much naturally implemented.\nRomance: 2 None, but there is crushing on a guy and girlfriends/boyfriends\nViolence: 2 No violence but there are hospitals.\nYouth Appropriate: 1 Young Adult",
-      "personal_rating": "",
-      "personal_number": "3.5-4",
+      "personal_rating": 3.75,
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -949,7 +912,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -970,7 +932,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -991,7 +952,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -1019,7 +979,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1040,7 +999,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1061,7 +1019,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1082,7 +1039,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1103,7 +1059,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1124,7 +1079,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -1145,7 +1099,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1166,7 +1119,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1194,7 +1146,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1215,7 +1166,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1236,7 +1186,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General",
@@ -1258,7 +1207,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -1279,7 +1227,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -1300,7 +1247,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -1321,7 +1267,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1342,7 +1287,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -1363,7 +1307,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -1384,7 +1327,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1405,7 +1347,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -1426,7 +1367,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1447,7 +1387,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1468,7 +1407,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1489,7 +1427,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -1510,7 +1447,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -1531,7 +1467,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1552,7 +1487,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1573,7 +1507,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -1594,7 +1527,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1615,7 +1547,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1636,7 +1567,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1657,7 +1587,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -1678,7 +1607,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1699,7 +1627,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade",
@@ -1721,7 +1648,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -1742,7 +1668,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -1763,7 +1688,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade",
@@ -1785,7 +1709,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1806,7 +1729,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -1827,7 +1749,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1848,7 +1769,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -1869,7 +1789,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1890,7 +1809,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -1911,7 +1829,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -1932,7 +1849,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -1953,7 +1869,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -1974,7 +1889,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -1995,7 +1909,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2016,7 +1929,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2037,7 +1949,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2058,7 +1969,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2079,7 +1989,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2100,7 +2009,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade",
@@ -2122,7 +2030,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade",
@@ -2144,7 +2051,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2165,7 +2071,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2186,7 +2091,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2207,7 +2111,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2228,7 +2131,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2249,7 +2151,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2270,7 +2171,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2291,7 +2191,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2312,7 +2211,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2333,7 +2231,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2354,7 +2251,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2375,7 +2271,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2396,7 +2291,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2417,7 +2311,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2438,7 +2331,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2459,7 +2351,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2480,7 +2371,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2501,7 +2391,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2522,7 +2411,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2543,7 +2431,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2564,7 +2451,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2585,7 +2471,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2606,7 +2491,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2627,7 +2511,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2648,7 +2531,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2669,7 +2551,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2690,7 +2571,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2711,7 +2591,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2732,7 +2611,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2753,7 +2631,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2774,7 +2651,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2795,7 +2671,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2816,7 +2691,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2837,7 +2711,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2858,7 +2731,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General",
@@ -2880,7 +2752,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2901,7 +2772,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -2922,7 +2792,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -2943,7 +2812,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade",
@@ -2965,7 +2833,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -2986,7 +2853,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -3007,7 +2873,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -3028,7 +2893,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3049,7 +2913,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3070,7 +2933,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -3091,7 +2953,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3112,7 +2973,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -3133,7 +2993,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3154,7 +3013,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3175,7 +3033,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -3196,7 +3053,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -3217,7 +3073,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -3238,7 +3093,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3259,7 +3113,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3280,7 +3133,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3301,7 +3153,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3322,7 +3173,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3343,7 +3193,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3364,7 +3213,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"
@@ -3385,7 +3233,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -3406,7 +3253,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -3427,7 +3273,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -3448,7 +3293,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Young Adult"
@@ -3469,7 +3313,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "Middle Grade"
@@ -3490,7 +3333,6 @@ export default {
       "content_rating": "",
       "content_notes": "",
       "personal_rating": "",
-      "personal_number": "",
       "favorite": false,
       "ages": [
         "General"

@@ -50,15 +50,19 @@ function listKey(v) {
   }
   return null;
 }
-// A star rating from 0 to 5 in half stars, or null when there is none.
+// A star rating from 0 to 5 in quarter stars, or null when there is none.
 function rating(v) {
   if (v === null || v === undefined || String(v).trim() === "") return null;
   const n = Number(v);
-  return Number.isFinite(n) ? Math.min(5, Math.max(0, Math.round(n * 2) / 2)) : null;
+  return Number.isFinite(n) ? Math.min(5, Math.max(0, Math.round(n * 4) / 4)) : null;
 }
-const ratingWords = (r) => (r % 1 ? `${Math.floor(r) || ""}½` : String(r));
-// A rating as Sarah writes it: "4.5", "5".
-const ratingNumber = (r) => (r % 1 ? r.toFixed(1) : String(r));
+const PARTS = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+const ratingWords = (r) => (r % 1 ? `${Math.floor(r) || ""}${PARTS[r % 1]}` : String(r));
+// A rating as a number: "4.25", "4.5", "5".
+const ratingNumber = (r) => String(r);
+// How far across a star (0 to 24) to fill for a quarter, a half and three quarters. These split the star's
+// area (not its width), so a quarter star looks like a quarter.
+const STAR_FILL = { 0: 0, 0.25: 8.94, 0.5: 12, 0.75: 15.06 };
 // Five stars side by side in a 128 x 24 box (one path), filled up to the rating by a gradient.
 const STARS_PATH = [0, 1, 2, 3, 4].map((i) => "M" + Array.from({ length: 10 }, (_, k) => {
   const r = k % 2 ? 4.7 : 11.6, a = -Math.PI / 2 + (k * Math.PI) / 5;
@@ -726,7 +730,7 @@ ${indent(listing, 4)}
     const r = rating(value);
     if (r === null) return "";
     const id = `stars-${++this.starCount}`;
-    const at = ((Math.floor(r) * 26 + (r % 1) * 24) / 128).toFixed(4);
+    const at = ((Math.floor(r) * 26 + STAR_FILL[r % 1]) / 128).toFixed(4);
     const words = `${label}: ${ratingWords(r)} out of 5`;
     return `<svg class="stars" viewBox="0 0 128 24" width="112" height="21" role="img" aria-label="${esc(words)}">` +
       `<title>${esc(words)}</title><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="128" y2="0">` +
@@ -742,13 +746,12 @@ ${indent(listing, 4)}
       rows.push('<div class="rating">\n  <dt>Content Rating</dt>\n' +
         `  <dd>${content}${contentNotes.length ? `\n    <p class="rating-notes">${contentNotes.join("<br>\n")}</p>` : ""}</dd>\n</div>`);
     }
-    // On the review's own page the Personal Rating's number is under its stars, like the Content Rating's notes:
-    // Sarah's own (personal_number, e.g. "4.8" or "3.5 – 4") or else the stars' number.
+    // On the review's own page the Personal Rating's number is under its stars (e.g. 4.75), like the Content
+    // Rating's notes.
     const personal = this.stars(post.personal_rating, "Personal Rating");
-    const own = notes ? inline(text(post.personal_number), "{P}") : "";
     const pr = rating(post.personal_rating);
-    const number = own || (notes && pr !== null ? ratingNumber(pr) : "");
-    if (personal || number) {
+    const number = notes && pr !== null ? ratingNumber(pr) : "";
+    if (personal) {
       rows.push('<div class="rating">\n  <dt>Personal Rating</dt>\n' +
         `  <dd>${personal}${number ? `\n    <p class="rating-notes">${number}</p>` : ""}</dd>\n</div>`);
     }
@@ -919,7 +922,7 @@ ${indent(back, 4)}
     if (post.rated) {
       const find = linkUrl(post.find_link, "{P}");
       // The line about the rating system shows under the Info on reviews that have ratings or Info.
-      const rated = ["content_rating", "personal_rating", "personal_number", "content_notes", "faith"].some((k) => text(post[k])) ||
+      const rated = ["content_rating", "personal_rating", "content_notes", "faith"].some((k) => text(post[k])) ||
         post.ageTags.length > 0 || post.genreTags.length > 0;
       const help = rated && text(this.blogPage.rating_help) && this.hasRatingPage()
         ? `<p class="rating-help"><a href="{P}ratings.html">${esc(smartQuotes(text(this.blogPage.rating_help)))}</a></p>` : "";

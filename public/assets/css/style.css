@@ -278,10 +278,10 @@ p { margin: 0 0 1.1em; }
 /* Something beside the title (a TRI-SARAH-TOPS pick's dinosaur) */
 .hero-side { display: flex; align-items: center; justify-content: center; gap: 1rem 1.75rem; }
 .hero-words { min-width: 0; }
-.page-hero .dino { width: 5.75rem; color: var(--gold); --dino-bg: var(--ink); --dino-line: 2px; }
+.page-hero .dino { width: 6.5rem; color: var(--gold); --dino-bg: var(--ink); --dino-line: 2px; }
 @media (max-width: 560px) {
   .hero-side { gap: 0.9rem; }
-  .page-hero .dino { width: 4rem; --dino-line: 1.6px; }
+  .page-hero .dino { width: 4.75rem; --dino-line: 1.6px; }
 }
 
 /* ---------- Sections ---------- */
@@ -593,7 +593,7 @@ a:hover > .cover-placeholder { transform: translateY(-3px); }
 }
 .post-fav[hidden] { display: none; }
 .post-fav input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--gold-deep); cursor: pointer; }
-.post-fav .dino { width: 2.5rem; color: var(--gold-bar); --dino-bg: #fff; --dino-line: 1.3px; }
+.post-fav .dino { width: 2.9rem; color: var(--gold-bar); --dino-bg: #fff; --dino-line: 1.3px; }
 .post-fav:has(input:checked) { border-color: var(--gold-deep); background: #fdf5e4; }
 .post-fav:has(input:checked) .dino { --dino-bg: #fdf5e4; }
 .post-fav:focus-within { outline: 2px solid var(--gold-deep); outline-offset: 1px; }
@@ -695,7 +695,7 @@ a.pager-btn[aria-current]:hover { color: var(--gold); border-color: var(--ink); 
 /* A TRI-SARAH-TOPS pick: the little dinosaur to the right of the title and author */
 .post-card-head { display: flex; align-items: flex-start; gap: 0.75rem; }
 .post-card-name { flex: 1 1 auto; min-width: 0; }
-.post-card-head .dino { width: 3.6rem; margin-top: 0.1rem; color: var(--gold-bar); --dino-bg: #fff; --dino-line: 1.5px; }
+.post-card-head .dino { width: 4.2rem; margin-top: 0.1rem; color: var(--gold-bar); --dino-bg: #fff; --dino-line: 1.5px; }
 /* The dinosaur itself (assets/admin/dino.js): gold lines, its shapes filled with the colour behind it (--dino-bg) */
 .dino { display: block; flex: none; height: auto; overflow: visible; }
 .dino path, .dino circle { vector-effect: non-scaling-stroke; stroke-width: var(--dino-line, 1.6px); }

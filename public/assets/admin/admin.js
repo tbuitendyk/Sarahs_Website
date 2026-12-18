@@ -263,13 +263,15 @@ function renderField(obj, f0, onAnyChange) {
       return h("div", { class: "field" }, h("span", { class: "field-label" }, f.label), box, f.help ? h("p", { class: "help" }, f.help) : null);
     }
     case "stars": {
-      // 0 to 5 in half stars, or no rating at all.
-      const values = ["", 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
-      const words = (v) => (v === "" ? "No rating" : `${v % 1 ? `${Math.floor(v) || ""}½` : v} out of 5`);
-      const current = val === "" || val === null || val === undefined || !Number.isFinite(Number(val)) ? "" : Math.round(Number(val) * 2) / 2;
+      // 0 to 5 in quarter stars, or no rating at all.
+      const values = [""]; for (let q = 1; q <= 20; q++) values.push(q / 4);
+      const parts = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+      const words = (v) => (v === "" ? "No rating" : `${v % 1 ? `${Math.floor(v) || ""}${parts[v % 1]}` : v} out of 5`);
+      const current = val === "" || val === null || val === undefined || !Number.isFinite(Number(val)) ? ""
+        : Math.min(5, Math.max(0, Math.round(Number(val) * 4) / 4));
       const preview = h("span", { class: "star-preview", "aria-hidden": "true" });
-      const draw = (v) => preview.replaceChildren(...[1, 2, 3, 4, 5].map((i) =>
-        h("span", { class: `star ${v === "" ? "" : v >= i ? "full" : v >= i - 0.5 ? "half" : ""}` }, "★")));
+      const part = (v, i) => (v === "" ? "" : v >= i ? "full" : v >= i - 0.25 ? "q3" : v >= i - 0.5 ? "half" : v >= i - 0.75 ? "q1" : "");
+      const draw = (v) => preview.replaceChildren(...[1, 2, 3, 4, 5].map((i) => h("span", { class: `star ${part(v, i)}` }, "★")));
       const sel = h("select", { id, onchange: (e) => { const v = e.target.value === "" ? "" : Number(e.target.value); draw(v); set(v); } });
       for (const v of values) sel.append(h("option", { value: String(v), selected: v === current }, words(v)));
       draw(current);
