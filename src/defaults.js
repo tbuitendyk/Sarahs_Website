@@ -123,7 +123,7 @@ export default {
       "cover": "/assets/images/reviews/dying-to-read-by-chautona-havig.jpg",
       "content_rating": 4.5,
       "content_notes": "4.6\nRomance: 5 (nothing past a kiss or hug)\nViolence: 4 (characters getting hurt, killed, etc. blood, no gore.)\nProfanity/Language: 5 (nothing is ever written out. But a bunch of characters are said to curse and swear.)",
-      "personal_rating": "",
+      "personal_rating": 5.5,
       "ages": [
         "General",
         "New Adult"
@@ -138,7 +138,7 @@ export default {
       "youth_appropriate": "General, or new adult I think.",
       "find_link": "",
       "date": "2026-12-16",
-      "body": "Personal Rating: 5.5\n\nSynopsis:\n\n**Thoughts**:\n\nI love Chautona Havig’s books.\n\nThey are amazing.\n\nThe characters are so good.\n\nThe writing has such personality, and I can definitely see it has gotten way better than in earlier books. It was SO AMAZINGLY GOOD! There were so many places I was laughing at, or grinning at. It was just … amazing!\n\nThere were a few cons though:\n\nA teen boy has a lip and eyebrow ring. (This does change in the end.)\n\nThere are so many places that a character is mentioned to curse.\n\nThere is an old book a character is reading, with an … unfortunate cover. And people call it the p word. Yeah. Why that had to be there I don’t know. But it’s mentioned twice, but not actually spelled out what’s on the cover I don’t think.\n\nIt was a bit too long to read in one day. That didn’t stop me from doing just that, though 🫣\n\n---\n\n**Questions**:\n\nHave you ever read this book? What was your experience with it?\n\nAre you interested in reading it now, and would you buy it?",
+      "body": "Synopsis:\n\n**Thoughts**:\n\nI love Chautona Havig’s books.\n\nThey are amazing.\n\nThe characters are so good.\n\nThe writing has such personality, and I can definitely see it has gotten way better than in earlier books. It was SO AMAZINGLY GOOD! There were so many places I was laughing at, or grinning at. It was just … amazing!\n\nThere were a few cons though:\n\nA teen boy has a lip and eyebrow ring. (This does change in the end.)\n\nThere are so many places that a character is mentioned to curse.\n\nThere is an old book a character is reading, with an … unfortunate cover. And people call it the p word. Yeah. Why that had to be there I don’t know. But it’s mentioned twice, but not actually spelled out what’s on the cover I don’t think.\n\nIt was a bit too long to read in one day. That didn’t stop me from doing just that, though 🫣\n\n---\n\n**Questions**:\n\nHave you ever read this book? What was your experience with it?\n\nAre you interested in reading it now, and would you buy it?",
       "slug": "dying-to-read-by-chautona-havig"
     },
     {
@@ -550,7 +550,7 @@ export default {
       "cover": "/assets/images/reviews/northanger-abbey-by-jane-austen.jpg",
       "content_rating": 4,
       "content_notes": "Romance: 5.\nViolence: 5\nFaith: 3.\nProfanity/Language: 3 (damn, 5 uses of lord, God)\nYouth Appropriate: 4",
-      "personal_rating": "",
+      "personal_rating": 6,
       "ages": [
         "Young Adult"
       ],
@@ -777,7 +777,7 @@ export default {
       "cover": "/assets/images/reviews/the-trees-of-new-cheltenham-by-chautona-havig.jpg",
       "content_rating": 5,
       "content_notes": "Romance 2 light kissing\nViolence 2 None\nFaith 2 Naturally Integrated\nProfanity/Language 2 None (or just mentioned)\nYouth Appropriate 1 Young Adult",
-      "personal_rating": "",
+      "personal_rating": 6,
       "ages": [
         "General"
       ],
@@ -786,7 +786,7 @@ export default {
       "youth_appropriate": "",
       "find_link": "",
       "date": "2026-01-22",
-      "body": "🎄🎄🎄🎄🎄🎄\\\n**Personal Rating 6 stars**\n\n(Again, if anyone has suggestions let me know! I’m kind of stumped with how to age rate the books as they may be ‘general’ but a young adult can read it…)\n\n**Thoughts**:\\\nSO GOOD!!!!\\\nIt made me laugh, it made me cry, it made me melt with the sweetness, it made me fall in love with the whole cast of characters…\\\nI also love how it seemed to go from friends to more; they didn’t start out knowing each other, but it wasn’t the weird we just met and I want to date you… That kind is based on looks but friends to more are based on knowing the person.\\\nDaniel’s care for his family is so sweet!\\\nAnd Chautona Havig has a nack for writing characters that are relatable, realistic and natural. And I love it!\n\n**Bible Verse**\\\nMatthew 22:38-40 KJV\\\n\\[38\\] This is the first and great commandment. \\[39\\] And the second is like unto it, Thou shalt love thy neighbour as thyself. \\[40\\] On these two commandments hang all the law and the prophets.\n\n**Part of a Series**:\\\nSecond to last book in the Christmas at New Cheltenham series. The books can be read in any order, though there might be mentions hear and there about things that happen in previous books.\n\n**Synopsis**:\\\nFalling for his boss? Since when did Daniel become some romance cliche?\n\nDaniel Murray is flat worn out trying to support his mother and siblings, but an unexpected inheritance offers a reprieve. Still, his siblings are squabbling, his mother is worn out, and working two jobs might just crush him—or rather, he’s crushing on his new boss (but he’ll never admit it).\n\nSo, when his little brother finds an abandoned Christmas tree farm at the back of their new property, hope swells. Maybe they can salvage some of the trees and he can quit his extra job… or not. After all, they say to keep your enemies close and your crushes closer… right?\n\nThe Trees of New Cheltenham might do more than give one struggling family a chance at a Christmas celebration. It might just bring two hearts together as well.",
+      "body": "🎄🎄🎄🎄🎄🎄\n\n(Again, if anyone has suggestions let me know! I’m kind of stumped with how to age rate the books as they may be ‘general’ but a young adult can read it…)\n\n**Thoughts**:\\\nSO GOOD!!!!\\\nIt made me laugh, it made me cry, it made me melt with the sweetness, it made me fall in love with the whole cast of characters…\\\nI also love how it seemed to go from friends to more; they didn’t start out knowing each other, but it wasn’t the weird we just met and I want to date you… That kind is based on looks but friends to more are based on knowing the person.\\\nDaniel’s care for his family is so sweet!\\\nAnd Chautona Havig has a nack for writing characters that are relatable, realistic and natural. And I love it!\n\n**Bible Verse**\\\nMatthew 22:38-40 KJV\\\n\\[38\\] This is the first and great commandment. \\[39\\] And the second is like unto it, Thou shalt love thy neighbour as thyself. \\[40\\] On these two commandments hang all the law and the prophets.\n\n**Part of a Series**:\\\nSecond to last book in the Christmas at New Cheltenham series. The books can be read in any order, though there might be mentions hear and there about things that happen in previous books.\n\n**Synopsis**:\\\nFalling for his boss? Since when did Daniel become some romance cliche?\n\nDaniel Murray is flat worn out trying to support his mother and siblings, but an unexpected inheritance offers a reprieve. Still, his siblings are squabbling, his mother is worn out, and working two jobs might just crush him—or rather, he’s crushing on his new boss (but he’ll never admit it).\n\nSo, when his little brother finds an abandoned Christmas tree farm at the back of their new property, hope swells. Maybe they can salvage some of the trees and he can quit his extra job… or not. After all, they say to keep your enemies close and your crushes closer… right?\n\nThe Trees of New Cheltenham might do more than give one struggling family a chance at a Christmas celebration. It might just bring two hearts together as well.",
       "slug": "the-trees-of-new-cheltenham-by-chautona-havig"
     },
     {

@@ -8,11 +8,11 @@
 import { esc, text, inline, markdown, smartQuotes } from "./markdown.js";
 import { tagNames, tagsOf } from "./tags.js";
 
-// 0–5 in halves, or null (the same rule as the website's stars).
-function rating(v) {
+// 0–5 (0–6 for the Personal Rating) in halves, or null (the same rule as the website's stars).
+function rating(v, max = 5) {
   if (v === null || v === undefined || String(v).trim() === "") return null;
   const n = Number(v);
-  return Number.isFinite(n) ? Math.min(5, Math.max(0, Math.round(n * 2) / 2)) : null;
+  return Number.isFinite(n) ? Math.min(max, Math.max(0, Math.round(n * 2) / 2)) : null;
 }
 // Her posts write ratings as numbers: "4.5", "5".
 const number = (r) => (r % 1 ? r.toFixed(1) : String(r));
@@ -29,7 +29,7 @@ export function goodreadsCopy(item, data, origin) {
   if (content !== null || notes.length) {
     parts.push(`<p><strong>Content Rating</strong>${content !== null ? `: ${number(content)}` : ""}${notes.length ? "<br>" + notes.join("<br>") : ""}</p>`);
   }
-  const personal = rating(item.personal_rating);
+  const personal = rating(item.personal_rating, 6);
   if (personal !== null) parts.push(`<p><strong>Personal Rating</strong>: ${number(personal)}</p>`);
   // Info, as on the website: the age group, the genre and Faith.
   const page = data && typeof data === "object" && data.blog_page && typeof data.blog_page === "object" ? data.blog_page : {};

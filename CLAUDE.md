@@ -106,7 +106,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     `slug` and `comments_off` (no comments section on that one).
     - The admin fills `slug` from the title on the first save (`fillPostSlugs`), so the address stays put.
     - `render.js` falls back to `slugify(title)` and de-duplicates.
-  - **Review fields:** `author`, `cover`, `content_rating` and `personal_rating` (0–5 in halves, or "" for none),
+  - **Review fields:** `author`, `cover`, `content_rating` (0–5 in halves) and `personal_rating` (0–6 in halves:
+    her rating system has six stars for her absolute favorites; added in December 2026), or "" for none,
     `content_notes` (plain lines shown under the Content Rating, each through `inline()`), `ages`, `genres` and
     `faith` (shown as "Info" under the ratings), and `find_link` (no button when empty).
     - `youth_appropriate` is no longer shown or edited: the user had it cut (December 2026) because it repeated the
@@ -151,7 +152,10 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - A review card shows only the cover, "Book Review" with its age groups and genres, the title, the author,
       both ratings and Read more.
     - A post card shows the date, title, an excerpt and Read more.
-  - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how half stars work.
+  - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how half stars work. Five stars show;
+    the Personal Rating (`max` 6) goes up to 6, and its sixth star shows only for a rating above 5 (the user's
+    wish): class `stars-6`, a wider box with stars the same size. The admin's `stars` field takes `max: 6` the
+    same way (its preview adds the sixth star the same), and the Goodreads copy allows 6.
   - **Admin:** list sections support `adds` (several add buttons), `search` (find by title), `showIf` on list-item
     fields, labels that depend on the item, a `stars` field type, `rows` on text fields, and `onCommit` on text
     fields (runs when the box is left after a change; its message shows under the box).
@@ -174,6 +178,9 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
         the post's featured image (a phone screenshot, cropped).
     - Ratings that weren't 0–5 in halves (4.64, 6, "3.5 – 4", emoji) kept Sarah's exact line. For Content it's in the
       notes; for Personal it's in the review text.
+    - When Personal Rating became six stars, three reviews got their stars, following the import's rule (a plain
+      rating line comes out of the review; one with a comment stays): Dying to Read (5.5) and The Trees of New
+      Cheltenham (6) lost their plain line (the row of 🎄 stays), Northanger Abbey (6) keeps its line.
     - "Info" sections moved into `faith`/`youth_appropriate`.
     - The repeated "(If there is ever any confusion with my rating system check in my bio)" paragraph was removed
       from 25 reviews, because `rating_help` now shows it.
@@ -350,8 +357,8 @@ This writes the site plus `admin-login.html` and `admin.html` (a practice admin 
 - **Imported reviews, things Sarah may want to finish in the admin:**
   - 9 reviews from August 2024 have no cover; their pictures were on scbstories.wordpress.com, which refuses
     downloads. They show the dark cover with the title and author instead.
-  - 8 reviews have a rating that doesn't fit the stars (above 5, a range, emoji, or the pie/dragon ratings), so those
-    stars are empty.
+  - 5 reviews have a rating that doesn't fit the stars (a personal rating range such as "3.5 – 4", or the pie/dragon
+    ratings), so those stars are empty.
   - Only 12 reviews had genres on the old blog, so most reviews have none yet. Sarah can tick them in the admin.
 - **Visitor counting and comments are built, but not switched on.** They need the D1 database and `STATS` binding from SETUP.md step 9.
   The user can do that at launch or any time later.

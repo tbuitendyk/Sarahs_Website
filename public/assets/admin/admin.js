@@ -262,12 +262,15 @@ function renderField(obj, f0, onAnyChange) {
       return h("div", { class: "field" }, h("span", { class: "field-label" }, f.label), box, f.help ? h("p", { class: "help" }, f.help) : null);
     }
     case "stars": {
-      // 0 to 5 in half stars, or no rating at all.
-      const values = ["", 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
-      const words = (v) => (v === "" ? "No rating" : `${v % 1 ? `${Math.floor(v) || ""}½` : v} out of 5`);
-      const current = val === "" || val === null || val === undefined || !Number.isFinite(Number(val)) ? "" : Math.round(Number(val) * 2) / 2;
+      // 0 to 5 (or f.max, 6 for the Personal Rating) in half stars, or no rating at all.
+      // As on the website, a sixth star only shows when the rating is above 5.
+      const max = f.max === 6 ? 6 : 5;
+      const values = ["", ...Array.from({ length: max * 2 }, (_, i) => (i + 1) / 2)];
+      const num = (v) => (v % 1 ? `${Math.floor(v) || ""}½` : String(v));
+      const words = (v) => (v === "" ? "No rating" : max === 6 ? `${num(v)} ${v === 1 || v === 0.5 ? "star" : "stars"}` : `${num(v)} out of 5`);
+      const current = val === "" || val === null || val === undefined || !Number.isFinite(Number(val)) ? "" : Math.min(max, Math.max(0, Math.round(Number(val) * 2) / 2));
       const preview = h("span", { class: "star-preview", "aria-hidden": "true" });
-      const draw = (v) => preview.replaceChildren(...[1, 2, 3, 4, 5].map((i) =>
+      const draw = (v) => preview.replaceChildren(...Array.from({ length: v !== "" && v > 5 ? 6 : 5 }, (_, k) => k + 1).map((i) =>
         h("span", { class: `star ${v === "" ? "" : v >= i ? "full" : v >= i - 0.5 ? "half" : ""}` }, "★")));
       const sel = h("select", { id, onchange: (e) => { const v = e.target.value === "" ? "" : Number(e.target.value); draw(v); set(v); } });
       for (const v of values) sel.append(h("option", { value: String(v), selected: v === current }, words(v)));

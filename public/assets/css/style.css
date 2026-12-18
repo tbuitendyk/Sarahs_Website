@@ -681,6 +681,7 @@ a.pager-btn[aria-current]:hover { color: var(--gold); border-color: var(--ink); 
 }
 .rating dd { margin: 0; }
 .stars { display: block; width: 112px; height: auto; }
+.stars-6 { width: 135px; } /* six stars, the same size as five */
 .stars .star-on { stop-color: var(--gold-bar); }
 .stars .star-off { stop-color: #dfd3bf; }
 .rating-notes { margin: 0.45rem 0 0; font-size: 0.97rem; }
@@ -696,6 +697,7 @@ a.pager-btn[aria-current]:hover { color: var(--gold); border-color: var(--ink); 
 .review-details .ratings { gap: 1.1rem; }
 .review-details .rating dt { font-size: 0.75rem; }
 .review-details .stars { width: 140px; }
+.review-details .stars-6 { width: 168px; }
 .review-details .btn-row { margin-top: 1.75rem; }
 .post-body { margin: 0 auto; }
 .post-body .post-date { margin: 0 0 1.5rem; }

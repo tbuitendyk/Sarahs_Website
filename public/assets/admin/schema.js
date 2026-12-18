@@ -153,7 +153,7 @@ export const SECTIONS = [
         help: (p) => (p.type === "screen" ? "A tall picture, like a movie poster, fits best. Leave empty for a dark cover with the title and year." : "Leave empty for a dark cover with the title and author.") },
       { key: "content_rating", label: "Content Rating", type: "stars", showIf: isRated },
       { key: "content_notes", label: "Content Rating notes", type: "text", rows: 6, showIf: isRated, help: "Short notes shown under the Content Rating, one per line, e.g. “Romance: 5 (…)”." },
-      { key: "personal_rating", label: "Personal Rating", type: "stars", showIf: isRated },
+      { key: "personal_rating", label: "Personal Rating", type: "stars", max: 6, showIf: isRated },
       { key: "ages", label: "Info: Age group (tick any that fit)", type: "multiselect", showIf: isRated, choices: (data) => tagChoices(data, "ages"),
         help: "Shown under the ratings, after “Info”, and on the review’s card. The age groups are under Page settings at the top of this section." },
       { key: "genres", label: "Info: Genre (tick any that fit)", type: "multiselect", showIf: isRated, choices: (data) => tagChoices(data, "genres"),
