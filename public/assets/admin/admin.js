@@ -4,7 +4,7 @@ import { createRichEditor } from "./editor.js";
 import { api } from "./api.js";
 import { assetUrl } from "./markdown.js";
 import { tarGz } from "./tar.js";
-import { wordpressCopy, wordpressTitle } from "./wpcopy.js";
+import { goodreadsCopy } from "./goodreads.js";
 
 const app = document.getElementById("app");
 const state = {
@@ -155,23 +155,20 @@ async function copyToClipboard(html, plain) {
   } catch { return false; }
 }
 
-// "Copy for Reader's Cove" on a review: its title, and the review laid out like her old posts there.
-function wordpressCopyField(obj, f, id) {
+// "Copy for Goodreads" on a book review: the review laid out like her Reader's Cove posts, as Goodreads text.
+function goodreadsCopyField(obj, f, id) {
   const status = h("p", { class: "pic-status", role: "status" });
-  const copy = async (what) => {
-    const ok = what === "title"
-      ? await copyToClipboard(null, wordpressTitle(obj))
-      : await copyToClipboard(...((c) => [c.html, c.text])(wordpressCopy(obj, state.data, location.origin)));
+  const copy = async () => {
+    const c = goodreadsCopy(obj, state.data, location.origin);
+    const ok = await copyToClipboard(c.html, c.text);
     status.textContent = !ok ? "Your browser didn’t allow copying. Please try again, or try another browser."
-      : what === "title" ? `Copied “${wordpressTitle(obj)}”. Paste it into the title of a new post on Reader’s Cove.`
-      : "Copied the review. Click in the new post’s text on Reader’s Cove and paste it.";
+      : "Copied the review. On Goodreads, click in the review box for this book and paste it.";
   };
-  const titleBtn = h("button", { type: "button", class: "btn", onclick: () => copy("title") }, "Copy the title");
-  const reviewBtn = h("button", { type: "button", class: "btn", onclick: () => copy("review") }, "Copy the review");
+  const btn = h("button", { type: "button", class: "btn", onclick: copy }, "Copy the review");
   const help = f.help ? h("p", { class: "help", id: `${id}-help` }, f.help) : null;
-  if (help) { titleBtn.setAttribute("aria-describedby", `${id}-help`); reviewBtn.setAttribute("aria-describedby", `${id}-help`); }
-  return h("div", { class: "field wpcopy", role: "group", "aria-labelledby": `${id}-label` },
-    h("p", { class: "field-label", id: `${id}-label` }, f.label), h("div", { class: "btn-row" }, titleBtn, reviewBtn), status, help);
+  if (help) btn.setAttribute("aria-describedby", `${id}-help`);
+  return h("div", { class: "field grcopy", role: "group", "aria-labelledby": `${id}-label` },
+    h("p", { class: "field-label", id: `${id}-label` }, f.label), h("div", { class: "btn-row" }, btn), status, help);
 }
 
 function renderField(obj, f0, onAnyChange) {
@@ -278,7 +275,7 @@ function renderField(obj, f0, onAnyChange) {
       return fieldRow(f, h("div", { class: "stars-field" }, sel, preview), id);
     }
     case "image": return fieldRow(f, pictureField(obj, f, set), id);
-    case "wpcopy": return wordpressCopyField(obj, f, id);
+    case "grcopy": return goodreadsCopyField(obj, f, id);
     case "file": return fieldRow(f, fileField(obj, f, set), id);
     case "group": {
       if (!obj[f.key] || typeof obj[f.key] !== "object") obj[f.key] = {};

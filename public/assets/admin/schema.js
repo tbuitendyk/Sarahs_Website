@@ -117,7 +117,7 @@ export const SECTIONS = [
     intro: "Blog posts, book reviews, and movie and TV show reviews. The Blog and Reviews page shows them newest date first, three in a row, with buttons for All, Blog and Book Reviews (and Movie & TV Reviews once you switch that button on under Page settings), lists to choose an age group or a genre, and a search box. Each one also gets its own page.",
     // Shown above the list, folded away until opened.
     settings: {
-      key: "blog_page", label: "Page settings: the page’s name, how many to a page, the Movie & TV Reviews button, age groups and genres, your rating system page, the line about getting emails for new reviews, and the line under each review’s Info",
+      key: "blog_page", label: "Page settings: the page’s name, how many to a page, the Movie & TV Reviews button, age groups and genres, your rating system page, the line under its button, and the line under each review’s Info",
       fields: [
         { key: "title", label: "Page name (also used in the menu)", type: "string", help: "e.g. Blog and Reviews" },
         { key: "per_page", label: "How many posts and reviews on each page", type: "number", min: 0, step: 1, help: "The rest go on page 2, 3 and so on, with page numbers under them. On a computer they’re three in a row, so 9, 12 or 15 fill every row. 0 shows them all on one page. Empty means 10." },
@@ -131,7 +131,7 @@ export const SECTIONS = [
           onCommit: (before, after, data) => applyTagRenames(data, "genres", before, after) },
         { key: "rating_page_title", label: "Name of the rating system page (also its button)", type: "string", help: "e.g. My Rating System. The button is on the Blog and Reviews page, beside the reviews (not when only Blog is chosen)." },
         { key: "reviews_intro", label: "Rating system page: how my reviews and ratings work", type: "rich", help: "Its own page, so it isn’t in the way of the reviews. Leave it empty to have no rating system page or button." },
-        { key: "follow_text", label: "Line about getting emails when you post a review", type: "rich", help: "Shown on the Blog and Reviews page under the rating system button, when All or Book Reviews is chosen (not when only Blog or Movie & TV Reviews is chosen). Leave it empty to leave it out." },
+        { key: "follow_text", label: "Line under the rating system button (e.g. where else you put your reviews)", type: "rich", help: "Shown on the Blog and Reviews page under the rating system button, when All or Book Reviews is chosen (not when only Blog or Movie & TV Reviews is chosen). Leave it empty to leave it out." },
         { key: "rating_help", label: "Line under the Info on every review", type: "text", rows: 2, help: "Shown on each review that has ratings or Info, as a link to the rating system page. Leave it empty to leave it out." },
       ],
     },
@@ -164,8 +164,8 @@ export const SECTIONS = [
       { key: "date", label: "Date", type: "date" },
       { key: "body", label: (p) => (isRated(p) ? "Your review" : "Post"), type: "rich", help: RICH_HELP },
       { key: "comments_off", label: (p) => (isRated(p) ? "No comments on this review" : "No comments on this post"), type: "boolean", help: "Hides the comments and the comment form here. The comments are kept, and come back if you untick this." },
-      { key: "wp_copy", label: "Copy for Reader’s Cove", type: "wpcopy", showIf: isRated,
-        help: "To put this review on your Reader’s Cove blog too: start a new post there, then “Copy the title” and paste it into the title, and “Copy the review” and paste it into the post. It comes out like your old Reader’s Cove posts: the cover, the ratings and Info, then your review. The cover comes from this website; on WordPress you can make it smaller or move it. Choose the categories there as usual. Nothing is sent to WordPress unless you paste it." },
+      { key: "goodreads_copy", label: "Copy for Goodreads", type: "grcopy", showIf: isReview,
+        help: "To put this review on Goodreads too: find the book on Goodreads and choose your stars there, then press “Copy the review” and paste it into the review box. It comes out like your Reader’s Cove posts: the ratings and Info, then your review (Goodreads shows the book’s own cover). Nothing is sent to Goodreads unless you paste it." },
       { key: "slug", label: "Web address name", type: "slug", help: "Used in this page’s address, e.g. my-first-post gives blog/my-first-post.html. Filled in from the title when you save. Don’t change it once people have the link (its comments are kept under this name too)." },
     ],
     pageUrl: (item, slugify) => `/blog/${slugify(item.slug || item.title)}.html`,

@@ -35,7 +35,7 @@ public/                 Static files (Pages output directory)
     schema.js           which boxes each section shows (keys must match what render.js reads)
     editor.js           word-processor text box; converts its HTML to Markdown
     markdown.js         Markdown -> HTML; shared by render.js and the editor
-    wpcopy.js           "Copy for Reader's Cove": a review as HTML + plain text, laid out like her old WordPress posts
+    goodreads.js        "Copy for Goodreads": a book review as Goodreads text (and HTML), laid out like her Reader's Cove posts
     tags.js             age groups and genres: the name lists, their short forms, renaming (shared with render.js)
     api.js              calls /api/admin/*; demo mode for previews (window.SB_DEMO)
     tar.js              builds the .tar.gz for "Download a backup now"
@@ -96,8 +96,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
       `site.js` toggles it.
   - `rating_help` ("If you're confused with my rating system click here.") is shown under the Info on each review
     that has ratings or Info. It links to `/ratings.html`, and only appears when `reviews_intro` is set.
-  - `follow_text` (Markdown, empty means none): Sarah's line about getting emails when she posts a book review (a link
-    to Reader's Cove, where readers can follow by email). It's `div#review-follow`, under the rating system button,
+  - `follow_text` (Markdown, empty means none): Sarah's line under the rating system button, now "I also put reviews
+    on Goodreads at:" and her Goodreads link (before that, a Reader's Cove email line). It's `div#review-follow`,
     shown only when All or Book Reviews is chosen (`site.js` toggles it). The About page has the same line in its body.
 - `blog`: blog posts, book reviews and movie/TV show reviews (admin section "Blog and Reviews"). Every entry has its
   own page at `/blog/<slug>.html`.
@@ -155,15 +155,18 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   - **Admin:** list sections support `adds` (several add buttons), `search` (find by title), `showIf` on list-item
     fields, labels that depend on the item, a `stars` field type, `rows` on text fields, and `onCommit` on text
     fields (runs when the box is left after a change; its message shows under the box).
-  - **Copy for Reader's Cove** (`wp_copy`, field type `wpcopy`, on book and movie/TV reviews): "Copy the title" and
-    "Copy the review" buttons put the review on the clipboard (HTML and plain text, built by `wpcopy.js`) for Sarah to
-    paste into a new post on her WordPress.com blog. Nothing is sent to WordPress; the user chose this over a
-    WordPress login connection.
-    - Layout of her latest old posts: the cover (an absolute link to this site, so it only shows once the site is
-      live), Content Rating and notes, Personal Rating, Info (age group, genre, Faith), the `rating_help` link, the
-      find/watch link, then the body.
-    - The title is "Title by Author" for book reviews, like her old posts. Tested by pasting into the WordPress block
-      editor (it becomes an Image block plus paragraphs).
+  - **Copy for Goodreads** (`goodreads_copy`, field type `grcopy`, on book reviews only): a "Copy the review" button
+    puts the review on the clipboard (built by `goodreads.js`) for Sarah to paste into the review box for that book on
+    Goodreads (her profile: goodreads.com/bcs19). Nothing is sent to Goodreads.
+    - In December 2026 the user had it replace "Copy for Reader's Cove" (WordPress; title and review buttons, with
+      the cover). That code is in git history (`wpcopy.js`).
+    - Goodreads' review box is plain text that keeps line breaks and takes "some html": `<b>`, `<i>`, `<a href>`,
+      `<blockquote>`. So the plain-text copy is that (`goodreadsText()`); the HTML copy is for editors that take
+      formatting. Goodreads shows the book's cover and star rating itself, so neither is in the copy.
+    - Layout, like her Reader's Cove posts: Content Rating and notes, Personal Rating, Info (age group, genre, Faith),
+      the `rating_help` link (absolute, to this site's `/ratings.html`), then the body. No find link.
+    - Her Goodreads reviews can only be seen when signed in, so the layout couldn't be compared with them, and pasting
+      into Goodreads couldn't be tested (it needs her login).
   - **The imported reviews** came from the old review blog "Reader's Cove" (scbbooks0.wordpress.com) in
     December 2026. That's 158 reviews and 2 cover-reveal posts, checked word for word against the original.
     - Covers are in `public/assets/images/reviews/`.

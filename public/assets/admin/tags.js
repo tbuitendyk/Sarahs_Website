@@ -1,4 +1,4 @@
-// Age groups and genres on reviews. Shared by the website (src/render.js), the admin and wpcopy.js.
+// Age groups and genres on reviews. Shared by the website (src/render.js), the admin and goodreads.js.
 //
 // Sarah keeps the names under Blog and Reviews → Page settings: blog_page.ages and blog_page.genres, one name
 // on each line. Each review keeps the names it has ticked: ages and genres, lists of names.
