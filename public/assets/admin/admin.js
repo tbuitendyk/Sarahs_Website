@@ -265,6 +265,7 @@ function renderField(obj, f0, onAnyChange) {
     }
     case "stars": {
       // Any number from 0 to 5, as Sarah writes it (4, 4.5, 3.8), or empty for no rating. Not rounded.
+      // Like the website: no rating shows no stars; 0 shows five empty stars.
       const preview = h("span", { class: "star-preview", "aria-hidden": "true" });
       const words = h("span", { class: "star-words" });
       const draw = (v) => {
@@ -279,7 +280,8 @@ function renderField(obj, f0, onAnyChange) {
           }
           return star;
         }));
-        words.textContent = v === null ? "No rating" : `${ratingWords(v)} out of 5`;
+        preview.hidden = v === null;
+        words.textContent = v === null ? "No rating: left off the website" : `${ratingWords(v)} out of 5`;
       };
       const start = rating(val);
       const box = h("input", {

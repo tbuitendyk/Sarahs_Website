@@ -721,14 +721,14 @@ ${indent(listing, 4)}
 
   // -- blog posts and book reviews ----------------------------------------------
 
-  // Five stars filled up to the rating (part stars too, e.g. 3.8); "" when there's no rating, unless
-  // always is set: then five empty stars (the Personal Rating always shows its stars).
-  stars(value, label, always = false) {
+  // Five stars filled up to the rating (part stars too, e.g. 3.8; 0 is five empty stars); "" when there's no
+  // rating, so it's left off. The Content and Personal Ratings work the same way.
+  stars(value, label) {
     const r = rating(value);
-    if (r === null && !always) return "";
+    if (r === null) return "";
     const id = `stars-${++this.starCount}`;
-    const at = r === null ? "0" : ((Math.floor(r) * 26 + starFill(r % 1)) / 128).toFixed(4);
-    const words = r === null ? `${label}: no rating yet` : `${label}: ${ratingWords(r)} out of 5`;
+    const at = ((Math.floor(r) * 26 + starFill(r % 1)) / 128).toFixed(4);
+    const words = `${label}: ${ratingWords(r)} out of 5`;
     return `<svg class="stars" viewBox="0 0 128 24" width="112" height="21" role="img" aria-label="${esc(words)}">` +
       `<title>${esc(words)}</title><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="128" y2="0">` +
       `<stop offset="${at}" class="star-on"/><stop offset="${at}" class="star-off"/></linearGradient></defs>` +
@@ -744,8 +744,8 @@ ${indent(listing, 4)}
         `  <dd>${content}${contentNotes.length ? `\n    <p class="rating-notes">${contentNotes.join("<br>\n")}</p>` : ""}</dd>\n</div>`);
     }
     // On the review's own page the Personal Rating's number is under its stars (e.g. 4.75), like the Content
-    // Rating's notes. With no Personal Rating, its five stars still show, all empty (and no number).
-    const personal = this.stars(post.personal_rating, "Personal Rating", true);
+    // Rating's notes. With no Personal Rating it's left off (like the Content Rating); 0 shows five empty stars.
+    const personal = this.stars(post.personal_rating, "Personal Rating");
     const pr = rating(post.personal_rating);
     const number = notes && pr !== null ? ratingNumber(pr) : "";
     if (personal) {

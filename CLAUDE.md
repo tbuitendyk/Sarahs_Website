@@ -190,9 +190,11 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
       colour behind it, and `--dino-line` sets the line thickness. style.css and admin.css both have the `.dino` rules.
       The admin's list shows a "Pick" badge with it.
   - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how part stars work. Always five.
-    - The Personal Rating always shows its five stars, on the review's page and its card: with no rating they're
-      all empty (screen readers hear "Personal Rating: no rating yet") and no number shows; 0 shows "0" under them.
-      An empty Content Rating still shows nothing (only the Personal Rating was asked for).
+    - The Content and Personal Ratings work the same way (the user's request, December 2026): no rating (an empty
+      box) leaves it off the review's page and card; 0 shows five empty stars (the Personal Rating with "0" under
+      them). A Content Rating's notes still show without stars. Both admin boxes say so in their help, and the
+      admin's preview shows no stars and "No rating: left off the website" for an empty box.
+      - Before that, for one round, an empty Personal Rating showed five empty stars; the user had it taken back.
     - Part stars (December 2026: first quarters, then, at the user's request, any number, not rounded) split the
       star's area, not its width: `starFill()` in stars.js works out how far across to fill (¼ is 8.94, ½ is 12 and
       ¾ is 15.06 of the star's 24). Screen readers hear "4¾ out of 5" or "3.85 out of 5".
