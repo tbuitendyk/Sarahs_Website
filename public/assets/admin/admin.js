@@ -194,7 +194,19 @@ function renderField(obj, f0, onAnyChange) {
     case "text": {
       const ta = h("textarea", { id, rows: String(f.rows || 3), oninput: (e) => set(e.target.value) });
       ta.value = val ?? "";
-      return fieldRow(f, ta, id);
+      if (!f.onCommit) return fieldRow(f, ta, id);
+      // When the box is left after a change (e.g. renaming an age group), onCommit can change other things and say so.
+      let before = ta.value;
+      const note = h("p", { class: "pic-status", role: "status" });
+      ta.addEventListener("focus", () => { before = ta.value; });
+      ta.addEventListener("change", () => {
+        const msg = f.onCommit(before, ta.value, state.data);
+        before = ta.value;
+        if (msg) { note.textContent = msg; changed(); }
+      });
+      const row = fieldRow(f, ta, id);
+      row.insertBefore(note, ta.nextSibling);
+      return row;
     }
     case "rich": {
       const ed = createRichEditor(val ?? "", (md) => { if (md !== (obj[f.key] ?? "")) set(md); }, { id });
@@ -1173,6 +1185,10 @@ function upgradeContent(data) {
     // The Movie & TV Reviews button is off until Sarah ticks it; its name is filled in ready for then.
     if (data.blog_page.show_screen === undefined) data.blog_page.show_screen = false;
     if (data.blog_page.screen_label === undefined) data.blog_page.screen_label = "Movie & TV Reviews";
+    if (data.blog_page.show_ages === undefined) data.blog_page.show_ages = true;
+    if (data.blog_page.ages === undefined) data.blog_page.ages = "";
+    if (data.blog_page.show_genres === undefined) data.blog_page.show_genres = true;
+    if (data.blog_page.genres === undefined) data.blog_page.genres = "";
   }
   for (const p of Array.isArray(data?.pages) ? data.pages : []) {
     if (p && typeof p === "object" && p.book_list === "own" && !p.list_id) p.list_id = p.slug || "";

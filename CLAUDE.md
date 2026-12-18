@@ -36,6 +36,7 @@ public/                 Static files (Pages output directory)
     editor.js           word-processor text box; converts its HTML to Markdown
     markdown.js         Markdown -> HTML; shared by render.js and the editor
     wpcopy.js           "Copy for Reader's Cove": a review as HTML + plain text, laid out like her old WordPress posts
+    tags.js             age groups and genres: the name lists, their short forms, renaming (shared with render.js)
     api.js              calls /api/admin/*; demo mode for previews (window.SB_DEMO)
     tar.js              builds the .tar.gz for "Download a backup now"
   _routes.json          /assets/css|js|images|admin are served directly; everything else (incl. downloads) goes to the function
@@ -85,6 +86,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     of the grid shows. The admin's `upgradeContent` fills in 10 so the box isn't empty.
   - `show_screen` (off unless true) adds the Movie & TV Reviews filter button, named `screen_label` (default
     "Movie & TV Reviews"). Off: no button, `?show=movies` shows All, and movie/TV reviews still show under All.
+  - `ages` and `genres`: Sarah's names, one on each line (text). `show_ages` / `show_genres` (on unless false) put
+    the "All ages" / "All genres" lists on the Blog page. See "Age groups and genres" under `blog`.
   - `reviews_intro` is Markdown: Sarah's rating system, from the Reader's Cove sidebar.
     - It's its own page, `/ratings.html`, titled `rating_page_title` (default "My Rating System"). `ratings` is in
       `SPECIAL_SLUGS`.
@@ -100,8 +103,25 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - The admin fills `slug` from the title on the first save (`fillPostSlugs`), so the address stays put.
     - `render.js` falls back to `slugify(title)` and de-duplicates.
   - **Review fields:** `author`, `cover`, `content_rating` and `personal_rating` (0–5 in halves, or "" for none),
-    `content_notes` (plain lines shown under the Content Rating, each through `inline()`), `faith` and
-    `youth_appropriate` (shown as "Info" under the ratings), and `find_link` (no button when empty).
+    `content_notes` (plain lines shown under the Content Rating, each through `inline()`), `ages`, `genres` and
+    `faith` (shown as "Info" under the ratings), and `find_link` (no button when empty).
+    - `youth_appropriate` is no longer shown or edited: the user had it cut (December 2026) because it repeated the
+      age group. The 9 old values are still in the content, so they could be brought back.
+  - **Age groups and genres** (`ages` / `genres` on book and movie/TV reviews: lists of names, ticked in the admin):
+    - The names come from `blog_page.ages` / `blog_page.genres`. `tags.js` has `tagNames()` (the lines, trimmed, no
+      repeats), `tagKey()` (short form, e.g. `young-adult`; capitals and accents don't matter) and `tagsOf()`.
+    - Only names still on the list are shown, in the list's order, so taking a name off the list takes it off the
+      site. The ticks stay stored.
+    - Shown in Info ("Age group: …" / "Age groups: …", "Genre(s): …", then Faith) and on the card's label
+      ("Book Review · Young Adult · Romance"). Cards get `data-ages` / `data-genres` (short forms).
+    - The lists on the Blog page (`select.post-pick`, `blogPicks()` in render.js) offer only names that some review
+      has. `?age=` and `&genre=` filter on the server and in site.js. Both lists are hidden and ignored when Blog is
+      chosen, and blog posts never match them.
+    - Renaming: the names box's `onCommit` calls `applyTagRenames()` when Sarah leaves it. A line that now holds a
+      different name (the old one gone, the new one not there before, or only its capitals changed) is a rename,
+      and every review that had it is changed. Adding, removing or moving names renames nothing.
+    - From the old Reader's Cove: its age categories (157 of the 158 reviews; A Hearthful of Hatchlings had none)
+      and its genre tags (only 12 reviews had them) were filled in, and those names start the two lists.
   - **Movie/TV review fields** (`type: "screen"`): the same as a book review, but `screen_kind` (`movie`, the default,
     or `tv`) and `year` (free text, e.g. "Season 2 (2021)", shown where a book shows "by" the author) instead of
     `author`. `cover` is the poster. The page and card say "Movie Review" or "TV Show Review", and `find_link` is a
@@ -110,25 +130,31 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     `data-type="screen"`; the filter is `?show=movies` (`TYPES` in site.js).
   - **The Blog page** is a grid (3 / 2 / 1 columns) with All · Blog · Book Reviews filters (· Movie & TV Reviews
     when `show_screen` is on).
-    - `?show=posts|reviews` and `&q=` (search by title or author, using the card's `data-search`) are filtered by
-      the server (cards get `hidden`); `site.js` does both instantly and updates the address.
+    - `?show=posts|reviews`, `&age=`, `&genre=` and `&q=` (search by title or author, using the card's
+      `data-search`) are filtered by the server (cards get `hidden`); `site.js` does them all instantly and updates
+      the address.
+    - The search box just says "Search". There's no Search button, because the list changes as you type and Enter
+      does the same. Without JavaScript a `<noscript>` Search button sends the form.
     - **Page numbers:** `&page=N` shows that page of the matches (out of range is clamped). All cards are still in
       the HTML (hidden), so `site.js` switches pages instantly, using `data-per-page` on the grid.
       - The pager (`nav.pager`, below the grid) is built by `pager()` in render.js and again by `buildPager()` in
         site.js. Keep their markup and `pageList()` rule the same: always 7 places, e.g. 1 … 7 8 9 … 16.
       - Changing the filter or the search goes back to page 1. Page clicks use `pushState`, so the Back button
         goes to the previous page; coming back from a review lands on the same page.
-    - A review card shows only the cover, "Book Review", the title, the author, both ratings and Read more.
+    - A review card shows only the cover, "Book Review" with its age groups and genres, the title, the author,
+      both ratings and Read more.
     - A post card shows the date, title, an excerpt and Read more.
   - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how half stars work.
   - **Admin:** list sections support `adds` (several add buttons), `search` (find by title), `showIf` on list-item
-    fields, labels that depend on the item, a `stars` field type and `rows` on text fields.
+    fields, labels that depend on the item, a `stars` field type, `rows` on text fields, and `onCommit` on text
+    fields (runs when the box is left after a change; its message shows under the box).
   - **Copy for Reader's Cove** (`wp_copy`, field type `wpcopy`, on book and movie/TV reviews): "Copy the title" and
     "Copy the review" buttons put the review on the clipboard (HTML and plain text, built by `wpcopy.js`) for Sarah to
     paste into a new post on her WordPress.com blog. Nothing is sent to WordPress; the user chose this over a
     WordPress login connection.
     - Layout of her latest old posts: the cover (an absolute link to this site, so it only shows once the site is
-      live), Content Rating and notes, Personal Rating, Info, the `rating_help` link, the find/watch link, then the body.
+      live), Content Rating and notes, Personal Rating, Info (age group, genre, Faith), the `rating_help` link, the
+      find/watch link, then the body.
     - The title is "Title by Author" for book reviews, like her old posts. Tested by pasting into the WordPress block
       editor (it becomes an Image block plus paragraphs).
   - **The imported reviews** came from the old review blog "Reader's Cove" (scbbooks0.wordpress.com) in
@@ -243,7 +269,7 @@ Addresses:
 - `/` is home; `/blog.html`, `/contact.html` and `/in-progress.html` are built in.
 - `/<slug>.html` is a page.
 - `/books/<id>.html` is a book's page; it exists only if the book has a description or at least one download.
-- `/blog/<slug>.html` is a blog post or book review. `/blog.html?show=posts|reviews|movies&q=…&page=N` opens the Blog and Reviews page filtered, on page N.
+- `/blog/<slug>.html` is a blog post or book review. `/blog.html?show=posts|reviews|movies&age=…&genre=…&q=…&page=N` opens the Blog and Reviews page filtered, on page N.
 - `/files/<name>` serves an upload.
 
 Menu positions: Home 10, Blog 20, Contact 40, In Progress 50, About 30, My Books 60. Pages "under My Books" hang off the page with slug `books`.
@@ -314,7 +340,6 @@ This writes the site plus `admin-login.html` and `admin.html` (a practice admin 
     downloads. They show the dark cover with the title and author instead.
   - 8 reviews have a rating that doesn't fit the stars (above 5, a range, emoji, or the pie/dragon ratings), so those
     stars are empty.
-  - The old blog's age categories (Middle Grade, Young Adult, General (Adult), New Adult) weren't carried over. A
-    category field and filter were offered.
+  - Only 12 reviews had genres on the old blog, so most reviews have none yet. Sarah can tick them in the admin.
 - **Visitor counting and comments are built, but not switched on.** They need the D1 database and `STATS` binding from SETUP.md step 9.
   The user can do that at launch or any time later.

@@ -28,6 +28,10 @@
   var form = document.querySelector(".post-search");
   var box = form ? form.querySelector("input[type=search]") : null;
   var hiddenShow = form ? form.querySelector("input[name=show]") : null;
+  // The Age group and Genre lists (when Sarah has them switched on). A card lists its own in data-ages / data-genres.
+  var picks = [];
+  var sels = form ? form.querySelectorAll("select.post-pick") : [];
+  for (var si = 0; si < sels.length; si++) picks.push({ el: sels[si], param: sels[si].name, value: "" });
   var per = grid ? parseInt(grid.getAttribute("data-per-page"), 10) : 0;
   if (!(per > 0)) per = 0;
   var show = "all";
@@ -47,11 +51,18 @@
     show = TYPES[params.show] && hasButton(params.show) ? params.show : "all";
     page = Math.max(1, parseInt(params.page, 10) || 1);
     if (box) box.value = params.q || "";
+    picks.forEach(function (pk) {
+      var v = params[pk.param] || "";
+      pk.el.value = v;
+      if (pk.el.value !== v) pk.el.value = "";
+      pk.value = pk.el.value;
+    });
   }
 
   function address(q, n) {
     var parts = [];
     if (show !== "all") parts.push("show=" + show);
+    if (show !== "posts") picks.forEach(function (pk) { if (pk.value) parts.push(pk.param + "=" + encodeURIComponent(pk.value)); });
     if (q) parts.push("q=" + encodeURIComponent(q));
     if (n > 1) parts.push("page=" + n);
     return location.pathname + (parts.length ? "?" + parts.join("&") : "");
@@ -92,13 +103,24 @@
   }
 
   // how: "" (only show), "replace" (update the address) or "push" (a new step for the Back button).
+  // Whether a card has the age group or genre chosen in every list (the lists don't apply to blog posts).
+  function fits(card) {
+    if (show === "posts") return true;
+    for (var k = 0; k < picks.length; k++) {
+      var have = " " + (card.getAttribute("data-" + picks[k].param + "s") || "") + " ";
+      if (picks[k].value && have.indexOf(" " + picks[k].value + " ") === -1) return false;
+    }
+    return true;
+  }
+
   function apply(how) {
     var q = box ? box.value.trim().toLowerCase() : "";
+    var picked = show !== "posts" && picks.some(function (pk) { return pk.value; });
     var matches = [];
     for (var i = 0; i < cards.length; i++) {
       var type = cards[i].getAttribute("data-type");
       var ok = (show === "all" || TYPES[show] === type) &&
-        (!q || (cards[i].getAttribute("data-search") || "").indexOf(q) !== -1);
+        (!q || (cards[i].getAttribute("data-search") || "").indexOf(q) !== -1) && fits(cards[i]);
       if (ok) matches.push(cards[i]);
       else cards[i].hidden = true;
     }
@@ -107,9 +129,10 @@
     for (var k = 0; k < matches.length; k++) {
       matches[k].hidden = per ? k < (page - 1) * per || k >= page * per : false;
     }
-    if (empty) empty.hidden = matches.length > 0 || q !== "";
-    if (none) none.hidden = matches.length > 0 || q === "";
+    if (empty) empty.hidden = matches.length > 0 || q !== "" || picked;
+    if (none) none.hidden = matches.length > 0 || (q === "" && !picked);
     if (about) about.hidden = show === "posts";
+    picks.forEach(function (pk) { pk.el.hidden = show === "posts"; });
     var links = bar.querySelectorAll("a[data-show]");
     for (var j = 0; j < links.length; j++) {
       if (links[j].getAttribute("data-show") === show) links[j].setAttribute("aria-current", "true");
@@ -149,6 +172,9 @@
   if (form) {
     form.addEventListener("submit", function (e) { e.preventDefault(); page = 1; apply("replace"); });
     if (box) box.addEventListener("input", function () { page = 1; apply("replace"); });
+    picks.forEach(function (pk) {
+      pk.el.addEventListener("change", function () { pk.value = pk.el.value; page = 1; apply("replace"); });
+    });
     if (!hiddenShow) {
       hiddenShow = document.createElement("input");
       hiddenShow.type = "hidden"; hiddenShow.name = "show";

@@ -2,6 +2,7 @@
 // posts (the cover, then the ratings and Info, then her review), ready to paste into a new WordPress post.
 // Nothing is sent anywhere: it only goes on the clipboard, when Sarah presses the button.
 import { esc, text, inline, markdown, smartQuotes, assetUrl } from "./markdown.js";
+import { tagNames, tagsOf } from "./tags.js";
 
 // 0–5 in halves, or null (the same rule as the website's stars).
 function rating(v) {
@@ -39,13 +40,17 @@ export function wordpressCopy(item, data, origin) {
   }
   const personal = rating(item.personal_rating);
   if (personal !== null) parts.push(`<p><strong>Personal Rating</strong>: ${number(personal)}</p>`);
-  const info = [["Faith", item.faith], ["Youth Appropriate", item.youth_appropriate]]
-    .filter(([, v]) => text(v)).map(([k, v]) => `${k}: ${inline(text(v), base)}`);
+  // Info, as on the website: the age group, the genre and Faith.
+  const page = data && typeof data === "object" && data.blog_page && typeof data.blog_page === "object" ? data.blog_page : {};
+  const ages = tagsOf(item, "ages", tagNames(page.ages));
+  const genres = tagsOf(item, "genres", tagNames(page.genres));
+  const tagLine = (one, many, names) => (names.length ? `${names.length > 1 ? many : one}: ${names.map(esc).join(", ")}` : "");
+  const info = [tagLine("Age group", "Age groups", ages), tagLine("Genre", "Genres", genres),
+    text(item.faith) ? `Faith: ${inline(text(item.faith), base)}` : ""].filter(Boolean);
   if (info.length) parts.push(`<p><strong>Info</strong>:<br>${info.join("<br>")}</p>`);
 
   // The same line as under the Info on the website, linking to the rating system page there.
-  const page = data && typeof data === "object" && data.blog_page && typeof data.blog_page === "object" ? data.blog_page : {};
-  const rated = ["content_rating", "personal_rating", "content_notes", "faith", "youth_appropriate"].some((k) => text(item[k]));
+  const rated = ["content_rating", "personal_rating", "content_notes", "faith"].some((k) => text(item[k])) || ages.length > 0 || genres.length > 0;
   if (rated && text(page.rating_help) && text(page.reviews_intro)) {
     parts.push(`<p><a href="${esc(base + "ratings.html")}">${esc(smartQuotes(text(page.rating_help)))}</a></p>`);
   }

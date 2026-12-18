@@ -1,7 +1,13 @@
 // What the admin shows: each section of the sidebar and the boxes in it.
 // Field keys must match what src/render.js reads from the content.
 
+import { tagNames, applyTagRenames } from "./tags.js";
+
 const today = () => new Date().toISOString().slice(0, 10);
+
+// Age groups and genres: the names Sarah keeps under Page settings become tick boxes on each review.
+const tagChoices = (data, key) => tagNames(data?.blog_page?.[key]).map((n) => ({ value: n, label: n }));
+const tagListHelp = (aWord) => `These are the choices in that list and the tick boxes on each review. You can add more or change their order. If you rename one, the reviews that had it change too. Taking one off this list takes it off the website. ${aWord} shows in the list once at least one review has it ticked.`;
 
 const LIST_CHOICES = [
   { value: "my-books", label: "My Books" },
@@ -108,15 +114,21 @@ export const SECTIONS = [
   },
   {
     id: "blog", label: "Blog and Reviews", kind: "list", key: "blog",
-    intro: "Blog posts, book reviews, and movie and TV show reviews. The Blog and Reviews page shows them newest date first, three in a row, with buttons for All, Blog and Book Reviews (and Movie & TV Reviews once you switch that button on under Page settings) and a search box. Each one also gets its own page.",
+    intro: "Blog posts, book reviews, and movie and TV show reviews. The Blog and Reviews page shows them newest date first, three in a row, with buttons for All, Blog and Book Reviews (and Movie & TV Reviews once you switch that button on under Page settings), lists to choose an age group or a genre, and a search box. Each one also gets its own page.",
     // Shown above the list, folded away until opened.
     settings: {
-      key: "blog_page", label: "Page settings: the page’s name, how many to a page, the Movie & TV Reviews button, your rating system page, and the line under each review’s Info",
+      key: "blog_page", label: "Page settings: the page’s name, how many to a page, the Movie & TV Reviews button, age groups and genres, your rating system page, and the line under each review’s Info",
       fields: [
         { key: "title", label: "Page name (also used in the menu)", type: "string", help: "e.g. Blog and Reviews" },
         { key: "per_page", label: "How many posts and reviews on each page", type: "number", min: 0, step: 1, help: "The rest go on page 2, 3 and so on, with page numbers under them. On a computer they’re three in a row, so 9, 12 or 15 fill every row. 0 shows them all on one page. Empty means 10." },
         { key: "show_screen", label: "Show a button for movie and TV show reviews on the Blog and Reviews page", type: "boolean", help: "Tick this when you start writing movie and TV show reviews. Until then the button isn’t on the page. (Any movie or TV review you write still shows under All.)" },
         { key: "screen_label", label: "Name of that button", type: "string", showIf: (bp) => bp && bp.show_screen === true, help: "e.g. Movie & TV Reviews" },
+        { key: "show_ages", label: "Show the age group list on the Blog and Reviews page", type: "boolean", help: "Readers can choose an age group to see only those reviews. Untick it to take the list off the page. (Each review still shows its age group in its Info and on its card.)" },
+        { key: "ages", label: "Age groups (one on each line)", type: "text", rows: 5, help: tagListHelp("An age group"),
+          onCommit: (before, after, data) => applyTagRenames(data, "ages", before, after) },
+        { key: "show_genres", label: "Show the genre list on the Blog and Reviews page", type: "boolean", help: "Readers can choose a genre to see only those reviews. Untick it to take the list off the page. (Each review still shows its genres in its Info and on its card.)" },
+        { key: "genres", label: "Genres (one on each line)", type: "text", rows: 10, help: tagListHelp("A genre"),
+          onCommit: (before, after, data) => applyTagRenames(data, "genres", before, after) },
         { key: "rating_page_title", label: "Name of the rating system page (also its button)", type: "string", help: "e.g. My Rating System. The button is on the Blog and Reviews page, beside the reviews (not when only Blog is chosen)." },
         { key: "reviews_intro", label: "Rating system page: how my reviews and ratings work", type: "rich", help: "Its own page, so it isn’t in the way of the reviews. Leave it empty to have no rating system page or button." },
         { key: "rating_help", label: "Line under the Info on every review", type: "text", rows: 2, help: "Shown on each review that has ratings or Info, as a link to the rating system page. Leave it empty to leave it out." },
@@ -125,8 +137,8 @@ export const SECTIONS = [
     addAt: "start",
     adds: [
       { label: "Write a new post", newItem: () => ({ type: "post", title: "New post", date: today(), body: "", slug: "" }) },
-      { label: "Write a book review", newItem: () => ({ type: "review", title: "", author: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", faith: "", youth_appropriate: "", find_link: "", date: today(), body: "", slug: "" }) },
-      { label: "Write a movie or TV show review", newItem: () => ({ type: "screen", screen_kind: "movie", title: "", year: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", faith: "", youth_appropriate: "", find_link: "", date: today(), body: "", slug: "" }) },
+      { label: "Write a book review", newItem: () => ({ type: "review", title: "", author: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", ages: [], genres: [], faith: "", find_link: "", date: today(), body: "", slug: "" }) },
+      { label: "Write a movie or TV show review", newItem: () => ({ type: "screen", screen_kind: "movie", title: "", year: "", cover: "", content_rating: "", content_notes: "", personal_rating: "", ages: [], genres: [], faith: "", find_link: "", date: today(), body: "", slug: "" }) },
     ],
     search: "Find a post or review by its title or author",
     summary: (p) => (p.type === "review" ? [p.title || "New book review", p.author ? `by ${p.author}` : ""].filter(Boolean).join(" ")
@@ -141,8 +153,11 @@ export const SECTIONS = [
       { key: "content_rating", label: "Content Rating", type: "stars", showIf: isRated },
       { key: "content_notes", label: "Content Rating notes", type: "text", rows: 6, showIf: isRated, help: "Short notes shown under the Content Rating, one per line, e.g. “Romance: 5 (…)”." },
       { key: "personal_rating", label: "Personal Rating", type: "stars", showIf: isRated },
+      { key: "ages", label: "Info: Age group (tick any that fit)", type: "multiselect", showIf: isRated, choices: (data) => tagChoices(data, "ages"),
+        help: "Shown under the ratings, after “Info”, and on the review’s card. The age groups are under Page settings at the top of this section." },
+      { key: "genres", label: "Info: Genre (tick any that fit)", type: "multiselect", showIf: isRated, choices: (data) => tagChoices(data, "genres"),
+        help: "Shown under the ratings, after “Info”, and on the review’s card. The genres are under Page settings at the top of this section." },
       { key: "faith", label: "Info: Faith", type: "string", showIf: isRated, help: "Shown under the ratings, after “Info”." },
-      { key: "youth_appropriate", label: "Info: Youth Appropriate", type: "string", showIf: isRated },
       { key: "find_link", label: (p) => (p.type === "screen" ? "Where to watch it (link)" : "Where to find the book (link)"), type: "url", showIf: isRated,
         help: (p) => (p.type === "screen" ? "Optional. Shown as a “Where to watch” button. Leave it empty and nothing shows on the website." : "Optional. Leave it empty and nothing shows on the website.") },
       { key: "date", label: "Date", type: "date" },

@@ -2,6 +2,7 @@
 // The same design as before; all words come from the content object.
 
 import { esc, text, assetUrl, linkUrl, inline, markdown, smartQuotes } from "../public/assets/admin/markdown.js";
+import { tagKey, tagNames, tagsOf } from "../public/assets/admin/tags.js";
 
 const FONTS_BASE = "family=Cinzel:wght@400;600;700" +
   "&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500" +
@@ -146,6 +147,9 @@ export class Site {
     this.progress = c.progress;
     this.blogPage = obj(c.blog_page);
     this.commentSettings = obj(c.comments);
+    // The age groups and genres Sarah keeps under Page settings (one on each line), before the posts use them.
+    this.ageNames = tagNames(this.blogPage.ages);
+    this.genreNames = tagNames(this.blogPage.genres);
     this.posts = this.preparePosts(arr(c.blog));
     this.starCount = 0;
     this.pages = [];
@@ -196,6 +200,11 @@ export class Site {
       const post = { ...raw, title: text(raw.title), review: type === "review", screen: type === "screen", order };
       post.rated = post.review || post.screen;
       post.tv = post.screen && squash(raw.screen_kind) === "tv";
+      // The age groups and genres it has ticked (only names still on Sarah's lists), and their short forms.
+      post.ageTags = post.rated ? tagsOf(raw, "ages", this.ageNames) : [];
+      post.genreTags = post.rated ? tagsOf(raw, "genres", this.genreNames) : [];
+      post.ageKeys = post.ageTags.map(tagKey);
+      post.genreKeys = post.genreTags.map(tagKey);
       let slug = slugify(text(raw.slug) || post.title);
       while (seen.has(slug)) slug += "-2";
       seen.add(slug);
@@ -724,9 +733,14 @@ ${indent(listing, 4)}
     }
     const personal = this.stars(post.personal_rating, "Personal Rating");
     if (personal) rows.push(`<div class="rating">\n  <dt>Personal Rating</dt>\n  <dd>${personal}</dd>\n</div>`);
-    // Info (Faith, Youth Appropriate) is under the ratings on the review's own page.
-    const info = notes ? [["Faith", post.faith], ["Youth Appropriate", post.youth_appropriate]]
-      .filter(([, v]) => text(v)).map(([k, v]) => `${k}: ${inline(text(v), "{P}")}`) : [];
+    // Info (age group, genre and Faith) is under the ratings on the review's own page.
+    // (The old "Youth Appropriate" line is no longer shown: it repeated the age group.)
+    const tagLine = (one, many, names) => (names.length ? `${names.length > 1 ? many : one}: ${names.map(esc).join(", ")}` : "");
+    const info = notes ? [
+      tagLine("Age group", "Age groups", post.ageTags || []),
+      tagLine("Genre", "Genres", post.genreTags || []),
+      text(post.faith) ? `Faith: ${inline(text(post.faith), "{P}")}` : "",
+    ].filter(Boolean) : [];
     if (info.length) rows.push(`<div class="rating rating-info">\n  <dt>Info</dt>\n  <dd><p class="rating-notes">${info.join("<br>\n")}</p></dd>\n</div>`);
     return rows.length ? `<dl class="ratings">\n${indent(rows.join("\n"), 2)}\n</dl>` : "";
   }
@@ -744,12 +758,14 @@ ${indent(listing, 4)}
   postCard(post, hidden) {
     const href = `{P}blog/${post.slug}.html`;
     const type = post.review ? "review" : post.screen ? "screen" : "post";
-    const attrs = `class="post-card ${post.rated ? "is-review" : "is-post"}${post.screen ? " is-screen" : ""}" data-type="${type}" data-search="${esc(this.postWords(post))}"${hidden ? " hidden" : ""}`;
+    const attrs = `class="post-card ${post.rated ? "is-review" : "is-post"}${post.screen ? " is-screen" : ""}" data-type="${type}" data-search="${esc(this.postWords(post))}"` +
+      (post.ageKeys.length ? ` data-ages="${post.ageKeys.join(" ")}"` : "") + (post.genreKeys.length ? ` data-genres="${post.genreKeys.join(" ")}"` : "") +
+      (hidden ? " hidden" : "");
     if (post.rated) {
       const byline = this.postByline(post);
       return `<li ${attrs}>\n` +
         `  <a class="cover-link" href="${href}" tabindex="-1" aria-hidden="true">\n${indent(this.reviewCover(post, true), 4)}\n  </a>\n` +
-        `  <p class="post-kind">${this.postKind(post)}</p>\n` +
+        `  <p class="post-kind">${this.postKind(post)}${[...post.ageTags, ...post.genreTags].map((n) => " · " + esc(n)).join("")}</p>\n` +
         `  <h2 class="post-card-title"><a href="${href}">${esc(post.title)}</a></h2>\n` +
         (byline ? `  <p class="post-card-author">${esc(byline)}</p>\n` : "") +
         ((r) => (r ? r + "\n" : ""))(this.ratings(post)) +
@@ -764,16 +780,40 @@ ${indent(listing, 4)}
       `  <div class="btn-row"><a class="btn btn-outline" href="${href}" aria-label="Read more: ${esc(post.title)}">Read more</a></div>\n</li>`;
   }
 
+  // The Age group and Genre lists on Blog and Reviews (each can be switched off under Page settings).
+  // Only names that at least one review has ticked are offered. chosen is the picked name's short form, or "".
+  blogPicks(opts = {}) {
+    const lists = [];
+    const add = (param, on, names, prop, all, label) => {
+      if (!truthy(on ?? true) || !names.length) return;
+      const used = new Set();
+      for (const post of this.posts) for (const k of post[prop]) used.add(k);
+      const options = names.filter((n) => used.has(tagKey(n))).map((n) => [tagKey(n), n]);
+      if (!options.length) return;
+      const want = text(opts[param]).toLowerCase();
+      lists.push({ param, prop, all, label, options, chosen: options.some(([k]) => k === want) ? want : "" });
+    };
+    add("age", this.blogPage.show_ages, this.ageNames, "ageKeys", "All ages", "Age group");
+    add("genre", this.blogPage.show_genres, this.genreNames, "genreKeys", "All genres", "Genre");
+    return lists;
+  }
+
   // The Blog page: every post and review as a grid, with All / Blog / Book Reviews buttons, and
-  // Movie & TV Reviews when Sarah has switched that button on.
-  // opts.show ("posts", "reviews" or "movies") picks the starting filter; site.js switches it without reloading.
+  // Movie & TV Reviews when Sarah has switched that button on; then the Age group and Genre lists and the search box.
+  // opts.show ("posts", "reviews" or "movies"), opts.age, opts.genre, opts.q and opts.page pick what's shown first;
+  // site.js does the same without reloading.
   blog_(p, opts = {}) {
     const buttons = [["all", "All", "blog.html"], ["posts", "Blog", "blog.html?show=posts"], ["reviews", "Book Reviews", "blog.html?show=reviews"]];
     if (this.screenButton()) buttons.push(["movies", esc(this.screenLabel()), "blog.html?show=movies"]);
     const show = buttons.some(([key]) => key !== "all" && key === opts.show) ? opts.show : "all";
     const q = text(opts.q).toLowerCase().slice(0, 100);
     const found = (post) => !q || this.postWords(post).includes(q);
-    const wanted = (post) => (show === "all" || this.postShow(post) === show) && found(post);
+    // The age group and genre lists only apply to reviews, so they're left out (and hidden) when Blog is chosen.
+    const picks = this.blogPicks(opts);
+    const picked = show === "posts" ? [] : picks.filter((l) => l.chosen);
+    const fits = (post) => picked.every((l) => post[l.prop].includes(l.chosen));
+    const wanted = (post) => (show === "all" || this.postShow(post) === show) && found(post) && fits(post);
+    const filtering = Boolean(q) || picked.length > 0;
     const filters = buttons
       .map(([key, label, href]) => `  <a class="filter-btn" href="{P}${href}" data-show="${key}"${key === show ? ' aria-current="true"' : ""}>${label}</a>`);
     const visible = this.posts.filter(wanted).length;
@@ -790,11 +830,14 @@ ${indent(listing, 4)}
     };
     const parts = [];
     if (this.posts.length) {
-      // Without JavaScript the search box is an ordinary form; site.js filters as you type.
+      // Without JavaScript this is an ordinary form (Enter sends it); site.js filters as you type or choose.
+      const lists = picks.map((l) => `  <select class="post-pick" name="${l.param}" aria-label="${l.label}"${show === "posts" ? " hidden" : ""}>\n` +
+        `    <option value="">${l.all}</option>\n` +
+        l.options.map(([k, name]) => `    <option value="${k}"${k === l.chosen ? " selected" : ""}>${esc(name)}</option>`).join("\n") + "\n  </select>\n").join("");
       const search = `<form class="post-search" action="{P}blog.html" method="get" role="search">\n` +
-        (show !== "all" ? `  <input type="hidden" name="show" value="${show}">\n` : "") +
-        `  <input type="search" name="q" value="${esc(opts.q || "")}" placeholder="Search by title or author" aria-label="Search by title or author">\n` +
-        '  <button type="submit" class="btn btn-outline">Search</button>\n</form>';
+        (show !== "all" ? `  <input type="hidden" name="show" value="${show}">\n` : "") + lists +
+        `  <input type="search" name="q" value="${esc(opts.q || "")}" placeholder="Search" aria-label="Search by title or author">\n` +
+        '  <noscript><button type="submit" class="btn btn-outline">Search</button></noscript>\n</form>';
       parts.push('<div class="post-tools">\n<nav class="post-filter" aria-label="Show">\n' + filters.join("\n") + "\n</nav>\n" + search + "\n</div>");
       // A button to the rating system page: with the reviews, but not when only blog posts are shown.
       if (this.hasRatingPage()) {
@@ -802,10 +845,11 @@ ${indent(listing, 4)}
       }
       // (Not indented: with 160 reviews that would be most of the work of building this page.)
       parts.push(`<ul class="post-grid" data-per-page="${per}">\n` + this.posts.map((post) => this.postCard(post, !onPage(post))).join("\n") + "\n</ul>");
-      parts.push(pager(page, pages, (n) => "{P}blog.html" + query({ show: show === "all" ? "" : show, q, page: n > 1 ? n : "" })));
+      const chosen = Object.fromEntries(picked.map((l) => [l.param, l.chosen]));
+      parts.push(pager(page, pages, (n) => "{P}blog.html" + query({ show: show === "all" ? "" : show, age: chosen.age, genre: chosen.genre, q, page: n > 1 ? n : "" })));
     }
-    parts.push(`<p class="coming-soon post-empty"${visible || q ? " hidden" : ""}>Coming soon…</p>`);
-    parts.push(`<p class="post-none"${q && !visible ? "" : " hidden"}>Nothing matches your search.</p>`);
+    parts.push(`<p class="coming-soon post-empty"${visible || filtering ? " hidden" : ""}>Coming soon…</p>`);
+    parts.push(`<p class="post-none"${filtering && !visible ? "" : " hidden"}>Nothing matches your search.</p>`);
     const body = this.pageHero(this.blogTitle()) + `
 
 <section class="section">
@@ -845,7 +889,8 @@ ${indent(back, 4)}
     if (post.rated) {
       const find = linkUrl(post.find_link, "{P}");
       // The line about the rating system shows under the Info on reviews that have ratings or Info.
-      const rated = ["content_rating", "personal_rating", "content_notes", "faith", "youth_appropriate"].some((k) => text(post[k]));
+      const rated = ["content_rating", "personal_rating", "content_notes", "faith"].some((k) => text(post[k])) ||
+        post.ageTags.length > 0 || post.genreTags.length > 0;
       const help = rated && text(this.blogPage.rating_help) && this.hasRatingPage()
         ? `<p class="rating-help"><a href="{P}ratings.html">${esc(smartQuotes(text(this.blogPage.rating_help)))}</a></p>` : "";
       const details = [date, this.ratings(post, { notes: true }), help,
@@ -1042,7 +1087,7 @@ ${indent(content + extra, 8)}
     const p = "../".repeat(depth);
     path = path.replace(/^\/+/, "").replace(/\.html$/, "");
     if (path === "" || path === "index") return { status: 200, html: this.home_(p) };
-    if (path === "blog") return { status: 200, html: this.blog_(p, { show: opts.show, q: opts.q, page: opts.page }) };
+    if (path === "blog") return { status: 200, html: this.blog_(p, { show: opts.show, age: opts.age, genre: opts.genre, q: opts.q, page: opts.page }) };
     if (path === "ratings" && this.hasRatingPage()) return { status: 200, html: this.ratings_(p) };
     const pm = path.match(/^blog\/([a-z0-9-]+)$/);
     if (pm) {
