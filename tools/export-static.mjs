@@ -1,7 +1,8 @@
 // Saves a plain copy of the website (and a practice version of the admin) into a folder,
 // for previews. The real site doesn't use this; Cloudflare runs functions/[[path]].js.
 // In the copy, nothing is sent to Kit (a practice script shows Kit's messages), any
-// subscriber password opens "Subscribers only" pages (they are saved as *.unlocked.html too),
+// subscriber password opens "Subscribers only" pages (they are saved as *.unlocked.html too;
+// when the content has no subscriber password, a stand-in is used so the password boxes show),
 // the comment form under posts and reviews only shows its thank-you message, and every page's
 // footer links to the practice admin.
 //
@@ -25,7 +26,11 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, "public", "assets"), path.join(OUT, "assets"), { recursive: true });
 
-const site = new Site(content);
+// The password boxes (on locked pages and the "Already a subscriber?" box) only appear when a subscriber
+// password is set. Here any password opens the pages, so without one the pages are built with a stand-in.
+// (Only for building the pages: demo-content.json keeps the content as it is.)
+const hasPassword = String(content.newsletter?.subscriber_password ?? "").trim() !== "";
+const site = new Site(hasPassword ? content : { ...content, newsletter: { ...content.newsletter, subscriber_password: "practice" } });
 // Comments: an empty list, and a form that goes nowhere (comments-practice.js shows the thank-you message).
 const cs = content.comments || {};
 const thanks = site.approveFirst() ? cs.waiting_message || "Thank you! Your comment will show here once it has been approved."

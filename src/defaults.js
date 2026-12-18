@@ -107,11 +107,12 @@ export default {
     "show_screen": false,
     "screen_label": "Movie & TV Reviews",
     "show_ages": true,
-    "ages": "Middle Grade\nYoung Adult\nNew Adult\nGeneral (Adult)",
+    "ages": "Middle Grade\nYoung Adult\nNew Adult\nGeneral",
     "show_genres": true,
     "genres": "1900s Time\nAdventure and Suspense\nClassic\nContemporary\nHistorical\nMystery\nRomance\nSlice of Life\nSpeculative Fiction",
     "rating_page_title": "My Rating System",
-    "reviews_intro": "I always have two ratings: Personal and Content. (I will have my Goodreads rating as the content as sometimes a book just doesn’t interest me even if it’s perfectly wholesome. A book like that doesn’t deserve a low rating just because I wasn’t in the mood while reading the book.)\n\nMy personal ratings are simple, really:\\\n⭐⭐⭐⭐⭐⭐: Absolute favorite\\\n⭐⭐⭐⭐⭐: Loved and not putdownable\\\n⭐⭐⭐⭐: Loved but putdownable\\\n⭐⭐⭐: Liked but not loved.\\\n⭐⭐: Didn’t like.\\\n⭐: Really Didn’t like.\\\nNone: DNF\n\nContent rating is an average of each score of each category. E.g. a book with 5 romance, 4 violence, 3 profanity, would be 4 Stars.\n\nRomance\\\n5 None to mild kissing (hand holding\\\n4 longer kissing (touching, snuggling etc.\\\n3 descriptive kissing (descriptive, neck, etc.)\\\n2 Steamy fade to black\\\n1 Spice in the page\n\nViolence\\\n5 G – Mild to None\\\n4 PG – Some Blood\\\n3 PG13 – Blood and Violence. No Gore\\\n2 R – Gory and descriptive\\\n1 NC-17 – Really, Really Gory\n\nProfanity/Language\\\n5 None/Mentioned but not written, fake words\\\n4 darn – crap etc. (more than two) (words that aren’t good, but aren’t making light of the things of God)\\\n3 o-m-g – hell- type words (more than one.)\\\n2 the b words\\\n1 f bombs and taking Jesus name in vain\n\nUnderneath the ratings I will have a section with info where I mention the Youth Appropriateness as well as faith content.",
+    "reviews_intro": "I always have two ratings: Personal and Content. (I will have my Goodreads rating as the content as sometimes a book just doesn’t interest me even if it’s perfectly wholesome. A book like that doesn’t deserve a low rating just because I wasn’t in the mood while reading the book.)\n\nMy personal ratings are simple, really:\\\n⭐⭐⭐⭐⭐⭐: Absolute favorite\\\n⭐⭐⭐⭐⭐: Loved and not putdownable\\\n⭐⭐⭐⭐: Loved but putdownable\\\n⭐⭐⭐: Liked but not loved.\\\n⭐⭐: Didn’t like.\\\n⭐: Really Didn’t like.\\\nNone: DNF\n\nContent rating is an average of each score of each category. E.g. a book with 5 romance, 4 violence, 3 profanity, would be 4 Stars.\n\nRomance\\\n5 None to mild kissing (hand holding\\\n4 longer kissing (touching, snuggling etc.\\\n3 descriptive kissing (descriptive, neck, etc.)\\\n2 Steamy fade to black\\\n1 Spice in the page\n\nViolence\\\n5 G – Mild to None\\\n4 PG – Some Blood\\\n3 PG13 – Blood and Violence. No Gore\\\n2 R – Gory and descriptive\\\n1 NC-17 – Really, Really Gory\n\nProfanity/Language\\\n5 None/Mentioned but not written, fake words\\\n4 darn – crap etc. (more than two) (words that aren’t good, but aren’t making light of the things of God)\\\n3 o-m-g – hell- type words (more than one.)\\\n2 the b words\\\n1 f bombs and taking Jesus name in vain\n\nUnderneath the ratings I will have a section with info where I mention the Age range, genres, as well as faith content.",
+    "follow_text": "If you want emails each time I post a book review go to:\\\n[scbbooks0.wordpress.com](https://scbbooks0.wordpress.com)",
     "rating_help": "If you're confused with my rating system click here."
   },
   "blog": [
@@ -124,7 +125,8 @@ export default {
       "content_notes": "4.6\nRomance: 5 (nothing past a kiss or hug)\nViolence: 4 (characters getting hurt, killed, etc. blood, no gore.)\nProfanity/Language: 5 (nothing is ever written out. But a bunch of characters are said to curse and swear.)",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General",
+        "New Adult"
       ],
       "genres": [
         "Adventure and Suspense",
@@ -148,7 +150,7 @@ export default {
       "content_notes": "Romance: 4 (Forced kiss, sold to be a ‘wife’, mention of being sold to be prostitutes, women checking to see if a woman has been with a man…, kiss between husband and wife, some kissing between an unmarried couple.)\nViolence: 4.5 (some blood, killing, no gore.)\nProfanity/Language: 5",
       "personal_rating": 3,
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [
         "Adventure and Suspense",
@@ -215,7 +217,8 @@ export default {
       "content_notes": "4.6\nRomance: 4 (Kissing, holding, etc.)\nViolence: 5 (Some violence, nothing described at all.)\nProfanity/Language: 5",
       "personal_rating": 4,
       "ages": [
-        "General (Adult)"
+        "General",
+        "New Adult"
       ],
       "genres": [
         "Adventure and Suspense",
@@ -260,7 +263,7 @@ export default {
       "content_notes": "4.6\nRomance: 5\nViolence: 4 (a little bit of blood.)\nProfanity/Language: 5",
       "personal_rating": 4.5,
       "ages": [
-        "General (Adult)",
+        "General",
         "New Adult"
       ],
       "genres": [
@@ -351,7 +354,7 @@ export default {
       "content_notes": "Romance: 5\nViolence: 4 (death, blood, war, killing oneself, no gore)\nFaith: 2.5 (false gods, seeing creepy things in the night, etc.)\nProfanity/Language: 5 (…I don’t remember if there’s anything.)\nYouth Appropriate: 3.5 (Not for middle graders… Possibly more of a slightly older teens.)",
       "personal_rating": 4.5,
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [
         "Classic",
@@ -395,7 +398,7 @@ export default {
       "content_notes": "4.4\nRomance: 5\nViolence: 4\nFaith: 4.5\nProfanity/Language: 5\nYouth Appropriate: 3.5",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -414,7 +417,7 @@ export default {
       "content_notes": "Romance: 5 (granted, there is a character that takes advantage of a never shown character, but it’s just mentioned twice.)\nViolence: 5\nFaith: 3\nProfanity/Language: 3.5 (a few uses of Lord, and good God only.)\nYouth Appropriate: 4",
       "personal_rating": 4,
       "ages": [
-        "General (Adult)",
+        "General",
         "Young Adult"
       ],
       "genres": [],
@@ -434,7 +437,7 @@ export default {
       "content_notes": "4.3\nRomance: 4 (kissing, hugging, all clean.)\nViolence: 4 (some blood, and violence, no gore.)\nFaith: 5\nProfanity/Language: 5\nYouth Appropriate: 3.5 (General, but young adults can enjoy it.)",
       "personal_rating": 4,
       "ages": [
-        "General (Adult)",
+        "General",
         "Young Adult"
       ],
       "genres": [],
@@ -530,7 +533,7 @@ export default {
       "content_notes": "4.18\nRomance: 3.9 (It’s close to describing but mostly not…I will admit I almost always jump any kisses in any book.) (longer kissing, touching, snuggling etc. [kissing on the jaw.])\nViolence: 4 (some blood, but really, it wasn’t shown.)\nFaith: 5 (clear)\nProfanity/Language: 5 (None)\nYouth Appropriate: 3 (General)",
       "personal_rating": 5,
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -661,7 +664,7 @@ export default {
       "content_notes": "🥧🥧🥧🥧\nRomance: 2 (light kissing; hand holding; medical touching)\nViolence: 2\nFaith: -0.5 (there’s a character who makes magical potions)\nProfanity/Language: 2\nYouth Appropriate: 0.5 (written for general audience)",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -680,7 +683,7 @@ export default {
       "content_notes": "Romance: 2 saloon girls\nViolence: 2 fight, some blood, no gore;\nFaith: 2\nProfanity/Language: 2\nYouth Appropriate: 0",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -699,7 +702,7 @@ export default {
       "content_notes": "Romance: 1\nViolence: 0.5\nFaith: 2\nProfanity/Language: 1.5\nYouth Appropriate: 0",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -718,7 +721,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)",
+        "General",
         "Young Adult"
       ],
       "genres": [],
@@ -738,7 +741,7 @@ export default {
       "content_notes": "Romance: 2 (Though there is mention in the past of being forced … Body parts that shifted in wonder… Mention of gelding and seeing body parts; all in the earlier bits of the.)\nViolence: 1 wounds, injuries, scars nothing gory.\nFaith: 2\nProfanity/Language: 2\nYouth Appropriate: 0 (Adult – young adult)",
       "personal_rating": 5,
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -757,7 +760,7 @@ export default {
       "content_notes": "Romance 2 (A bit longer kissing, but not described.)\nViolence 1 (Some Blood)\nFaith 2\nProfanity/Language 2 (Mention of cursing)\nYouth Appropriate 0",
       "personal_rating": 5,
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -776,7 +779,7 @@ export default {
       "content_notes": "Romance 2 light kissing\nViolence 2 None\nFaith 2 Naturally Integrated\nProfanity/Language 2 None (or just mentioned)\nYouth Appropriate 1 Young Adult",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -795,7 +798,7 @@ export default {
       "content_notes": "4 Stars (So far both my rating and the content rating has been pretty much matching.)\nRomance 2 (lots of kissing but nothing described, + snuggling etc.)\nViolence 2 ( no blood or violence, there is a sorcerer though, an he is bad…)\nFaith -1 (sourcere, herbwitch)\nProfanity/Language 2 (None or just mentioned)\nYouth Appropriate 1",
       "personal_rating": 4,
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -814,7 +817,7 @@ export default {
       "content_notes": "Romance: 2 – Mild kissing.\nViolence: 1 – some blood.\nFaith 2 – I feel like it was well integrated.\nProfanity/Language 1 – blast it, lionfeathers, etc.\nYouth Appropriate 0 – General",
       "personal_rating": 5,
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -871,7 +874,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -890,7 +893,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -935,7 +938,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -954,7 +957,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -973,7 +976,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -992,7 +995,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1011,7 +1014,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1049,7 +1052,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1068,7 +1071,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1094,7 +1097,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1113,7 +1116,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1132,7 +1135,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)",
+        "General",
         "Young Adult"
       ],
       "genres": [],
@@ -1209,7 +1212,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1266,7 +1269,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1304,7 +1307,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1323,7 +1326,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1342,7 +1345,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1399,7 +1402,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1418,7 +1421,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1456,7 +1459,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1475,7 +1478,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1494,7 +1497,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1532,7 +1535,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1629,7 +1632,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1667,7 +1670,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1705,7 +1708,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1743,7 +1746,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1857,7 +1860,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -1973,7 +1976,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2030,7 +2033,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2087,7 +2090,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2106,7 +2109,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2125,7 +2128,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2144,7 +2147,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2163,7 +2166,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2239,7 +2242,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2334,7 +2337,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2372,7 +2375,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2429,7 +2432,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2524,7 +2527,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2600,7 +2603,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)",
+        "General",
         "Young Adult"
       ],
       "genres": [],
@@ -2620,7 +2623,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2658,7 +2661,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2754,7 +2757,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2773,7 +2776,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2811,7 +2814,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2849,7 +2852,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2868,7 +2871,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2944,7 +2947,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2963,7 +2966,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -2982,7 +2985,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -3001,7 +3004,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -3020,7 +3023,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -3039,7 +3042,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -3058,7 +3061,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -3172,7 +3175,7 @@ export default {
       "content_notes": "",
       "personal_rating": "",
       "ages": [
-        "General (Adult)"
+        "General"
       ],
       "genres": [],
       "faith": "",
@@ -3194,7 +3197,7 @@ export default {
       "intro": "",
       "photo": "/assets/images/sarah.jpg",
       "photo_description": "Sarah Buitendyk",
-      "body": "### Hi!\n\nI’m Sarah Buitendyk, a young author who writes clean, contemporary, suspense, and fantasy with romance woven into the stories. My books feature Epic Adventures, close friendships, and common people thrust into uncommon situations. I hope you enjoy your visit to this little corner of the Internet that is mine.\n\nI have ideas floating around my head all the time, and have a whole document dedicated to the random ideas that may or may not turn into full blown series in the future. That is essentially what happened with a whole overarching world idea that I have. It all started with a prompt: You are in an elevator and strangers get in with you. One of them hits the emergency stop button and turns to you saying “I bet you’re wondering what is going on.”\n\n## A little more about who I am.\n\nI live in Mexico with my family on a small ‘farm’ and have some chickens, a dog, two cats, and (in the future) some sheep. Being in the country is, honestly, the place that I am the happiest. I love the fresh air, the birds, the general quiet. The chance to enjoy being outside without having concrete and cars all around.\n\nWhen I’m not writing (or learning about writing, or practicing editing) I usually am reading, doing any number of crafts, or trying to glean every last scrap of information on the latest thing that has caught my attention. (be it a Youtube channel, a movie or tv series, or some random thing).\n\nMy strongest passion though is following God, learning about him, and growing to walk in his ways.\n\n### This defines me.\n\n> If you would like to see my book reviews go to:\\\n> [scbbooks0.wordpress.com](https://scbbooks0.wordpress.com)",
+      "body": "### Hi!\n\nI’m Sarah Buitendyk, a young author who writes clean, contemporary, suspense, and fantasy with romance woven into the stories. My books feature Epic Adventures, close friendships, and common people thrust into uncommon situations. I hope you enjoy your visit to this little corner of the Internet that is mine.\n\nI have ideas floating around my head all the time, and have a whole document dedicated to the random ideas that may or may not turn into full blown series in the future. That is essentially what happened with a whole overarching world idea that I have. It all started with a prompt: You are in an elevator and strangers get in with you. One of them hits the emergency stop button and turns to you saying “I bet you’re wondering what is going on.”\n\n## A little more about who I am.\n\nI live in Mexico with my family on a small ‘farm’ and have some chickens, a dog, two cats, and (in the future) some sheep. Being in the country is, honestly, the place that I am the happiest. I love the fresh air, the birds, the general quiet. The chance to enjoy being outside without having concrete and cars all around.\n\nWhen I’m not writing (or learning about writing, or practicing editing) I usually am reading, doing any number of crafts, or trying to glean every last scrap of information on the latest thing that has caught my attention. (be it a Youtube channel, a movie or tv series, or some random thing).\n\nMy strongest passion though is following God, learning about him, and growing to walk in his ways.\n\n### This defines me.\n\n> If you want emails each time I post a book review go to:\\\n> [scbbooks0.wordpress.com](https://scbbooks0.wordpress.com)",
       "book_list": "none",
       "book_list_heading": "",
       "hide_card_downloads": false,

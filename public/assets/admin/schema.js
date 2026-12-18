@@ -117,7 +117,7 @@ export const SECTIONS = [
     intro: "Blog posts, book reviews, and movie and TV show reviews. The Blog and Reviews page shows them newest date first, three in a row, with buttons for All, Blog and Book Reviews (and Movie & TV Reviews once you switch that button on under Page settings), lists to choose an age group or a genre, and a search box. Each one also gets its own page.",
     // Shown above the list, folded away until opened.
     settings: {
-      key: "blog_page", label: "Page settings: the page’s name, how many to a page, the Movie & TV Reviews button, age groups and genres, your rating system page, and the line under each review’s Info",
+      key: "blog_page", label: "Page settings: the page’s name, how many to a page, the Movie & TV Reviews button, age groups and genres, your rating system page, the line about getting emails for new reviews, and the line under each review’s Info",
       fields: [
         { key: "title", label: "Page name (also used in the menu)", type: "string", help: "e.g. Blog and Reviews" },
         { key: "per_page", label: "How many posts and reviews on each page", type: "number", min: 0, step: 1, help: "The rest go on page 2, 3 and so on, with page numbers under them. On a computer they’re three in a row, so 9, 12 or 15 fill every row. 0 shows them all on one page. Empty means 10." },
@@ -126,11 +126,12 @@ export const SECTIONS = [
         { key: "show_ages", label: "Show the age group list on the Blog and Reviews page", type: "boolean", help: "Readers can choose an age group to see only those reviews. Untick it to take the list off the page. (Each review still shows its age group in its Info and on its card.)" },
         { key: "ages", label: "Age groups (one on each line)", type: "text", rows: 5, help: tagListHelp("An age group"),
           onCommit: (before, after, data) => applyTagRenames(data, "ages", before, after) },
-        { key: "show_genres", label: "Show the genre list on the Blog and Reviews page", type: "boolean", help: "Readers can choose a genre to see only those reviews. Untick it to take the list off the page. (Each review still shows its genres in its Info and on its card.)" },
+        { key: "show_genres", label: "Show the genre list on the Blog and Reviews page", type: "boolean", help: "Readers can choose a genre to see only those reviews. Untick it to take the list off the page. (Each review still shows its genres in its Info.)" },
         { key: "genres", label: "Genres (one on each line)", type: "text", rows: 10, help: tagListHelp("A genre"),
           onCommit: (before, after, data) => applyTagRenames(data, "genres", before, after) },
         { key: "rating_page_title", label: "Name of the rating system page (also its button)", type: "string", help: "e.g. My Rating System. The button is on the Blog and Reviews page, beside the reviews (not when only Blog is chosen)." },
         { key: "reviews_intro", label: "Rating system page: how my reviews and ratings work", type: "rich", help: "Its own page, so it isn’t in the way of the reviews. Leave it empty to have no rating system page or button." },
+        { key: "follow_text", label: "Line about getting emails when you post a review", type: "rich", help: "Shown on the Blog and Reviews page under the rating system button, when All or Book Reviews is chosen (not when only Blog or Movie & TV Reviews is chosen). Leave it empty to leave it out." },
         { key: "rating_help", label: "Line under the Info on every review", type: "text", rows: 2, help: "Shown on each review that has ratings or Info, as a link to the rating system page. Leave it empty to leave it out." },
       ],
     },
@@ -156,7 +157,7 @@ export const SECTIONS = [
       { key: "ages", label: "Info: Age group (tick any that fit)", type: "multiselect", showIf: isRated, choices: (data) => tagChoices(data, "ages"),
         help: "Shown under the ratings, after “Info”, and on the review’s card. The age groups are under Page settings at the top of this section." },
       { key: "genres", label: "Info: Genre (tick any that fit)", type: "multiselect", showIf: isRated, choices: (data) => tagChoices(data, "genres"),
-        help: "Shown under the ratings, after “Info”, and on the review’s card. The genres are under Page settings at the top of this section." },
+        help: "Shown under the ratings, after “Info”. (Not on the review’s card, which shows only its age group.) The genres are under Page settings at the top of this section." },
       { key: "faith", label: "Info: Faith", type: "string", showIf: isRated, help: "Shown under the ratings, after “Info”." },
       { key: "find_link", label: (p) => (p.type === "screen" ? "Where to watch it (link)" : "Where to find the book (link)"), type: "url", showIf: isRated,
         help: (p) => (p.type === "screen" ? "Optional. Shown as a “Where to watch” button. Leave it empty and nothing shows on the website." : "Optional. Leave it empty and nothing shows on the website.") },

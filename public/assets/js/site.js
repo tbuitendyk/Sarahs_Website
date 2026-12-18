@@ -24,6 +24,7 @@
   var empty = document.querySelector(".post-empty");
   var none = document.querySelector(".post-none");
   var about = document.getElementById("rating-system-link");
+  var follow = document.getElementById("review-follow");
   var pagerNav = document.querySelector(".pager");
   var form = document.querySelector(".post-search");
   var box = form ? form.querySelector("input[type=search]") : null;
@@ -132,6 +133,7 @@
     if (empty) empty.hidden = matches.length > 0 || q !== "" || picked;
     if (none) none.hidden = matches.length > 0 || (q === "" && !picked);
     if (about) about.hidden = show === "posts";
+    if (follow) follow.hidden = show !== "all" && show !== "reviews";
     picks.forEach(function (pk) { pk.el.hidden = show === "posts"; });
     var links = bar.querySelectorAll("a[data-show]");
     for (var j = 0; j < links.length; j++) {

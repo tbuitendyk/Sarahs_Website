@@ -42,7 +42,8 @@ public/                 Static files (Pages output directory)
   _routes.json          /assets/css|js|images|admin are served directly; everything else (incl. downloads) goes to the function
 tools/dev-server.mjs    Local copy of Cloudflare (Node 18+), with KV kept in .dev/kv.json
 tools/export-static.mjs Saves a static copy of the site plus a practice admin, for previews
-                        (Kit replaced by tools/preview/kit-practice.js; locked pages get *.unlocked.html copies;
+                        (Kit replaced by tools/preview/kit-practice.js; locked pages get *.unlocked.html copies,
+                        and a stand-in subscriber password is used when none is set, so the password boxes show;
                         the comment form only shows its thank-you message, via tools/preview/comments-practice.js)
 tools/nas/               NAS scripts (POSIX sh; tested with BusyBox and dash): backup, restore, qnap-install
                         (schedule via /etc/config/crontab), nas-check (prints the NAS's system and tools)
@@ -95,6 +96,9 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
       `site.js` toggles it.
   - `rating_help` ("If you're confused with my rating system click here.") is shown under the Info on each review
     that has ratings or Info. It links to `/ratings.html`, and only appears when `reviews_intro` is set.
+  - `follow_text` (Markdown, empty means none): Sarah's line about getting emails when she posts a book review (a link
+    to Reader's Cove, where readers can follow by email). It's `div#review-follow`, under the rating system button,
+    shown only when All or Book Reviews is chosen (`site.js` toggles it). The About page has the same line in its body.
 - `blog`: blog posts, book reviews and movie/TV show reviews (admin section "Blog and Reviews"). Every entry has its
   own page at `/blog/<slug>.html`.
   - **Common fields:** `type` (`post`, the default; `review`, a book review; or `screen`, a movie or TV show review),
@@ -112,8 +116,9 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
       repeats), `tagKey()` (short form, e.g. `young-adult`; capitals and accents don't matter) and `tagsOf()`.
     - Only names still on the list are shown, in the list's order, so taking a name off the list takes it off the
       site. The ticks stay stored.
-    - Shown in Info ("Age group: …" / "Age groups: …", "Genre(s): …", then Faith) and on the card's label
-      ("Book Review · Young Adult · Romance"). Cards get `data-ages` / `data-genres` (short forms).
+    - Shown in Info ("Age group: …" / "Age groups: …", "Genre(s): …", then Faith). The card's label has the age
+      groups only ("Book Review · Young Adult"; the user had genres left off the cards). Cards get `data-ages` /
+      `data-genres` (short forms), so both lists still filter.
     - The lists on the Blog page (`select.post-pick`, `blogPicks()` in render.js) offer only names that some review
       has. `?age=` and `&genre=` filter on the server and in site.js. Both lists are hidden and ignored when Blog is
       chosen, and blog posts never match them.
@@ -122,6 +127,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
       and every review that had it is changed. Adding, removing or moving names renames nothing.
     - From the old Reader's Cove: its age categories (157 of the 158 reviews; A Hearthful of Hatchlings had none)
       and its genre tags (only 12 reviews had them) were filled in, and those names start the two lists.
+      At the user's request, "General (Adult)" was then renamed "General", and New Adult was also ticked on
+      Dying to Read and Mail-Order Marchioness.
   - **Movie/TV review fields** (`type: "screen"`): the same as a book review, but `screen_kind` (`movie`, the default,
     or `tv`) and `year` (free text, e.g. "Season 2 (2021)", shown where a book shows "by" the author) instead of
     `author`. `cover` is the poster. The page and card say "Movie Review" or "TV Show Review", and `find_link` is a
@@ -160,6 +167,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   - **The imported reviews** came from the old review blog "Reader's Cove" (scbbooks0.wordpress.com) in
     December 2026. That's 158 reviews and 2 cover-reveal posts, checked word for word against the original.
     - Covers are in `public/assets/images/reviews/`.
+      - Mortal Sight's picture on the old blog pointed at Nova and the Lost Stars' cover; its real cover came from
+        the post's featured image (a phone screenshot, cropped).
     - Ratings that weren't 0–5 in halves (4.64, 6, "3.5 – 4", emoji) kept Sarah's exact line. For Content it's in the
       notes; for Personal it's in the review text.
     - "Info" sections moved into `faith`/`youth_appropriate`.

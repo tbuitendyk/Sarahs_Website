@@ -765,7 +765,7 @@ ${indent(listing, 4)}
       const byline = this.postByline(post);
       return `<li ${attrs}>\n` +
         `  <a class="cover-link" href="${href}" tabindex="-1" aria-hidden="true">\n${indent(this.reviewCover(post, true), 4)}\n  </a>\n` +
-        `  <p class="post-kind">${this.postKind(post)}${[...post.ageTags, ...post.genreTags].map((n) => " · " + esc(n)).join("")}</p>\n` +
+        `  <p class="post-kind">${this.postKind(post)}${post.ageTags.map((n) => " · " + esc(n)).join("")}</p>\n` +
         `  <h2 class="post-card-title"><a href="${href}">${esc(post.title)}</a></h2>\n` +
         (byline ? `  <p class="post-card-author">${esc(byline)}</p>\n` : "") +
         ((r) => (r ? r + "\n" : ""))(this.ratings(post)) +
@@ -843,6 +843,9 @@ ${indent(listing, 4)}
       if (this.hasRatingPage()) {
         parts.push(`<p class="rating-system-link" id="rating-system-link"${show === "posts" ? " hidden" : ""}><a class="btn" href="{P}ratings.html">${esc(this.ratingTitle())}</a></p>`);
       }
+      // Sarah's line about getting emails when she posts a book review: with All and Book Reviews only.
+      const follow = markdown(this.blogPage.follow_text, "{P}");
+      if (follow) parts.push(`<div class="review-follow" id="review-follow"${show === "all" || show === "reviews" ? "" : " hidden"}>\n${indent(follow, 2)}\n</div>`);
       // (Not indented: with 160 reviews that would be most of the work of building this page.)
       parts.push(`<ul class="post-grid" data-per-page="${per}">\n` + this.posts.map((post) => this.postCard(post, !onPage(post))).join("\n") + "\n</ul>");
       const chosen = Object.fromEntries(picked.map((l) => [l.param, l.chosen]));
