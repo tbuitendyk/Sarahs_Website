@@ -38,6 +38,7 @@ public/                 Static files (Pages output directory)
     goodreads.js        "Copy for Goodreads": a book review as Goodreads text (and HTML), laid out like her Reader's Cove posts
     tags.js             age groups and genres: the name lists, their short forms, renaming (shared with render.js)
     dino.js             the TRI-SARAH-TOPS picks dinosaur (line-art SVG, 96 x 48; shared with render.js)
+    stars.js            star ratings: rating() (0–5, two decimals), ratingWords(), starFill() (shared with render.js)
     api.js              calls /api/admin/*; demo mode for previews (window.SB_DEMO)
     tar.js              builds the .tar.gz for "Download a backup now"
   _routes.json          /assets/css|js|images|admin are served directly; everything else (incl. downloads) goes to the function
@@ -109,15 +110,15 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     `slug` and `comments_off` (no comments section on that one).
     - The admin fills `slug` from the title on the first save (`fillPostSlugs`), so the address stays put.
     - `render.js` falls back to `slugify(title)` and de-duplicates.
-  - **Review fields:** `author`, `cover`, `content_rating` and `personal_rating` (0–5 in quarters, or "" for none;
-    other numbers round to the nearest quarter; no rating goes above five stars: a six-star Personal Rating was tried
-    in December 2026 and taken back out), `content_notes` (plain lines shown under the Content Rating, each through
+  - **Review fields:** `author`, `cover`, `content_rating` and `personal_rating` (any number from 0 to 5,
+    kept to two decimals and not rounded, e.g. 4, 4.5, 3.8, 3.85; or "" for none; above 5 counts as 5: a six-star
+    Personal Rating was tried in December 2026 and taken back out), `content_notes` (plain lines shown under the Content Rating, each through
     `inline()`), `favorite`, `ages`, `genres` and `faith` (shown as "Info" under the ratings), and `find_link` (no
     button when empty).
     - On the review's page the Personal Rating's number is under its stars (`p.rating-notes`, like the Content
-      Rating's notes), e.g. "4.75". Cards show stars only. The Goodreads copy uses the same number.
+      Rating's notes), e.g. "4.75" or "3.8". Cards show stars only. The Goodreads copy uses the same number.
     - A `personal_number` box (Sarah's own words for the number) was added and then removed in December 2026, at the
-      user's request; its numbers became quarter stars. An old one left in content is ignored.
+      user's request; its numbers became stars. An old one left in content is ignored.
     - `youth_appropriate` is no longer shown or edited: the user had it cut (December 2026) because it repeated the
       age group. The 9 old values are still in the content, so they could be brought back.
   - **Age groups and genres** (`ages` / `genres` on book and movie/TV reviews: lists of names, ticked in the admin):
@@ -167,15 +168,20 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - Cards get `data-fav="1"`. The Blog page's `label.post-fav` tick box (`?fav=1`, filtered on the server and in
       site.js, kept in the page links) shows only picks. It's there only when `show_favorites` is on and some review
       is a pick; like the age and genre lists it's hidden and ignored when Blog is chosen. Blog posts are never picks.
-    - The dinosaur is a walking triceratops, redrawn in December 2026 in the pose of a picture the user sent (a stock
-      photo, so it was drawn fresh, not traced). The drawing script and a solid-gold version are not in the repo.
+    - The dinosaur is a walking triceratops in the pose of a picture the user sent (a stock photo, so it was drawn
+      fresh, not traced), drawn in December 2026 in the simple, friendly style of the first drawings at the user's
+      request: their round head, scalloped frill, horns, eye and smile (tilted down, as in the picture) on a smooth
+      body with block legs. The drawing script and a solid-gold version are not in the repo.
     - It's drawn in lines (`currentColor`); its shapes are filled with `--dino-bg`, which must be the
       colour behind it, and `--dino-line` sets the line thickness. style.css and admin.css both have the `.dino` rules.
       The admin's list shows a "Pick" badge with it.
   - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how part stars work. Always five.
-    - Quarter stars (the user's request, December 2026): ¼, ½ and ¾ split the star's area, not its width, so the
-      gradient stops at 8.94, 12 and 15.06 of the star's 24 (`STAR_FILL` in render.js). Screen readers hear
-      "4¾ out of 5". The admin's `stars` box offers ¼ to 5 with a preview (`q1` / `half` / `q3` in admin.css).
+    - Part stars (December 2026: first quarters, then, at the user's request, any number, not rounded) split the
+      star's area, not its width: `starFill()` in stars.js works out how far across to fill (¼ is 8.94, ½ is 12 and
+      ¾ is 15.06 of the star's 24). Screen readers hear "4¾ out of 5" or "3.85 out of 5".
+    - The admin's `stars` box is a text box with the number keypad (`input.stars-input`, so a half-typed "4." isn't
+      thrown away; "4,5" reads as 4.5), with a preview of the stars (`.star.part` gets its gradient from admin.js)
+      and "3.8 out of 5" beside it. Leaving the box tidies it (7 becomes 5; nonsense becomes empty).
   - **Admin:** list sections support `adds` (several add buttons), `search` (find by title), `showIf` on list-item
     fields, labels that depend on the item, a `stars` field type, `rows` on text fields, and `onCommit` on text
     fields (runs when the box is left after a change; its message shows under the box).
@@ -216,9 +222,32 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
         White Clouds, Blue Sky 4.75 (4.64), A Mountain Christmas Romance 4.25 (4.3), Honey Butter 4.75 (4.8),
         Mail-Order Lady 4.25 (4.18). The notes keep her numbers.
       - The emoji notes lines became numbers: Hatchlings "🐉🐉🐉🐉🐉" → "5", Tea "🥧🥧🥧🥧" → "4" (stars 5 and 4).
-      - The Trees of New Cheltenham's row of 🎄 in its review text was left alone.
+      - The Trees of New Cheltenham's row of 🎄 in its review text was left alone (it moved later, see below).
       - The rating system's personal ratings part was replaced with Sarah's new text (TRI-SARAH-TOPS, five to one
         star, None: DNF), word for word.
+    - Then (December 2026), at the user's request ("Change the numbers in the notes to match the star rating", "put
+      the emojies in the reviews below my thoughts and put the number rating in the personal rating do not round"):
+      - The Content notes' first-line numbers now match the stars: Red Berries 4.75, A Mountain Christmas Romance
+        4.25, Honey Butter 4.75, Mail-Order Lady 4.25; 4.6 became 4.5 on The Vile Village, Mortal Sight, Mail-Order
+        Marchioness, Fool’s Gold, Dying to Read, Breath of Bones and Alice’s Adventures in Wonderland; Warsafe 4.4 →
+        4.5 and The Beat I Drum "4.4 stars" → "4.5 stars".
+      - 98 more reviews got a Personal Rating (132 now have one), from Sarah's written rating line, exactly: e.g.
+        Crown and the Crucible 3.8, Friend and Faux 4.8, Kingdom’s Dawn 3.7, The Bad Beginning 3.25. Ranges use their
+        middle and keep their line (So Not Okay 3.85, Curly Hair 2.75, Black Out 4.25, Mardan’s Mark 4.25). With no
+        written number, the emojis were counted (a different last emoji is a half). Where the line and the emojis
+        disagree, the line wins (Some Like It Scott 3.5 under ⭐⭐⭐⭐). Series reviews follow their emoji row (Red Rock
+        5, Thirteen 4, Minnesota Marshalls 5). A rating only in a sentence (e.g. "A four point five-star read") gave
+        stars and the sentence stays. Faith’s Mountain Home "(Over five stars)" became 5 and a pick, its line kept.
+        Left empty (undecided): Keeper of the Lost Cities: Stellarlune, The Candymakers, The Christmas Gathering
+        (anthology), Eager Star & Midnight Mystery (two books), Mooses With Bazookas, and the ones with no rating.
+      - Plain rating lines came out ("**Rating**: Four Stars", "**Five Stars**", "**Recomindation**: Four Stars.",
+        "Rating: Four stars!!"…); ones with her comments stay (e.g. "Rating: Five Stars. The movie is better.").
+      - Every emoji rating row went to the first line under her "Thoughts" heading, in that heading's style
+        (`Thoughts:\` then `⭐⭐⭐⭐\`; a heading with a blank line gets the row as its own paragraph; "Thoughts: text"
+        was split onto lines). With no Thoughts heading, the row stays at the top when the review starts with her
+        thoughts (or has none, Poison’s Dance), and goes just above her thoughts when an overview comes first
+        (Undercover Superhero, The Last Fashion House in Paris, The Princess Bride, Watership Down, Some Like It
+        Scott, The Slingshot Effect, The Parabaloni 2024). Checked word for word: nothing else changed.
     - "Info" sections moved into `faith`/`youth_appropriate`.
     - The repeated "(If there is ever any confusion with my rating system check in my bio)" paragraph was removed
       from 25 reviews, because `rating_help` now shows it.
@@ -345,7 +374,7 @@ Menu positions: Home 10, Blog 20, Contact 40, In Progress 50, About 30, My Books
   - Never link to hidden pages (`hidden: true`); they and hidden books get `noindex`.
 - **Free-plan limits:** about 10 ms of CPU per request (so PBKDF2 uses 20,000 rounds), KV allows 1,000 writes a day, and uploads are limited to 10 MB.
   - **Content size:** about 440 KB with the 160 reviews.
-    - Reading it takes about 1 ms. The whole Blog page takes about 4 ms, so keep the grid cheap: no `indent()` over
+    - Reading it takes about 1 ms. The whole Blog page takes about 4.5 ms, so keep the grid cheap: no `indent()` over
       it, and excerpts format only the start of a post.
     - Undo & history keeps at most 100 versions (`trimHistory` in store.js), so 1 GB of KV can't fill up.
     - `MAX_CONTENT_BYTES` is 2 MB.

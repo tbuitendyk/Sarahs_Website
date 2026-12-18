@@ -282,10 +282,10 @@ a { color: var(--gold-deep); }
 .star-preview { display: inline-flex; gap: 2px; font-size: 1.35rem; line-height: 1; }
 .star-preview .star { color: #dfd3bf; }
 .star-preview .star.full { color: #a86c10; }
-.star-preview .star.half, .star-preview .star.q1, .star-preview .star.q3 { background: linear-gradient(90deg, #a86c10 50%, #dfd3bf 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* A quarter and three quarters of the star's area (not its width), as on the website */
-.star-preview .star.q1 { background-image: linear-gradient(90deg, #a86c10 37%, #dfd3bf 37%); }
-.star-preview .star.q3 { background-image: linear-gradient(90deg, #a86c10 63%, #dfd3bf 63%); }
+/* A part star: admin.js sets the gold-to-grey gradient (by the star's area, as on the website) */
+.star-preview .star.part { -webkit-background-clip: text; background-clip: text; color: transparent; }
+.field .stars-field input.stars-input { width: 6.5rem; max-width: 6.5rem; }
+.star-words { color: var(--muted); font-size: 0.92rem; }
 .list-settings { margin: 0.5rem 0 1rem; }
 .list-settings > summary { cursor: pointer; font-weight: 600; color: var(--gold-deep); padding: 0.4rem 0; }
 .list-settings > .group { margin-top: 0.5rem; }

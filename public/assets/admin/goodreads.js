@@ -7,14 +7,9 @@
 // Nothing is sent anywhere: it only goes on the clipboard, when Sarah presses the button.
 import { esc, text, inline, markdown, smartQuotes } from "./markdown.js";
 import { tagNames, tagsOf } from "./tags.js";
+import { rating } from "./stars.js";
 
-// 0–5 in quarters, or null (the same rule as the website's stars).
-function rating(v) {
-  if (v === null || v === undefined || String(v).trim() === "") return null;
-  const n = Number(v);
-  return Number.isFinite(n) ? Math.min(5, Math.max(0, Math.round(n * 4) / 4)) : null;
-}
-// Her posts write ratings as numbers: "4.5", "5" (and now "4.25", "4.75").
+// Her posts write ratings as numbers: "4.5", "5", "3.8" (0–5, the same rule as the website's stars).
 const number = (r) => String(r);
 
 // { html, text } for one review. data is the whole content (for the age groups, genres and the rating system

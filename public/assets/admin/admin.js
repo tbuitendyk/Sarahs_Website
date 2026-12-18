@@ -6,6 +6,7 @@ import { assetUrl } from "./markdown.js";
 import { tarGz } from "./tar.js";
 import { goodreadsCopy } from "./goodreads.js";
 import { dinoSvg } from "./dino.js";
+import { rating, ratingWords, starFill } from "./stars.js";
 
 const app = document.getElementById("app");
 const state = {
@@ -263,19 +264,34 @@ function renderField(obj, f0, onAnyChange) {
       return h("div", { class: "field" }, h("span", { class: "field-label" }, f.label), box, f.help ? h("p", { class: "help" }, f.help) : null);
     }
     case "stars": {
-      // 0 to 5 in quarter stars, or no rating at all.
-      const values = [""]; for (let q = 1; q <= 20; q++) values.push(q / 4);
-      const parts = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
-      const words = (v) => (v === "" ? "No rating" : `${v % 1 ? `${Math.floor(v) || ""}${parts[v % 1]}` : v} out of 5`);
-      const current = val === "" || val === null || val === undefined || !Number.isFinite(Number(val)) ? ""
-        : Math.min(5, Math.max(0, Math.round(Number(val) * 4) / 4));
+      // Any number from 0 to 5, as Sarah writes it (4, 4.5, 3.8), or empty for no rating. Not rounded.
       const preview = h("span", { class: "star-preview", "aria-hidden": "true" });
-      const part = (v, i) => (v === "" ? "" : v >= i ? "full" : v >= i - 0.25 ? "q3" : v >= i - 0.5 ? "half" : v >= i - 0.75 ? "q1" : "");
-      const draw = (v) => preview.replaceChildren(...[1, 2, 3, 4, 5].map((i) => h("span", { class: `star ${part(v, i)}` }, "★")));
-      const sel = h("select", { id, onchange: (e) => { const v = e.target.value === "" ? "" : Number(e.target.value); draw(v); set(v); } });
-      for (const v of values) sel.append(h("option", { value: String(v), selected: v === current }, words(v)));
-      draw(current);
-      return fieldRow(f, h("div", { class: "stars-field" }, sel, preview), id);
+      const words = h("span", { class: "star-words" });
+      const draw = (v) => {
+        preview.replaceChildren(...[1, 2, 3, 4, 5].map((i) => {
+          const star = h("span", { class: `star${v !== null && v >= i ? " full" : ""}` }, "★");
+          const part = v === null ? 0 : v - (i - 1);
+          // A part star: gold up to the same point as on the website (by area, not width).
+          if (part > 0 && part < 1) {
+            const at = ((starFill(part) / 24) * 100).toFixed(1);
+            star.classList.add("part");
+            star.style.backgroundImage = `linear-gradient(90deg, #a86c10 ${at}%, #dfd3bf ${at}%)`;
+          }
+          return star;
+        }));
+        words.textContent = v === null ? "No rating" : `${ratingWords(v)} out of 5`;
+      };
+      const start = rating(val);
+      const box = h("input", {
+        // A text box (with the number keypad on phones), so a half-typed "4." isn't thrown away by the browser.
+        id, type: "text", inputmode: "decimal", autocomplete: "off", spellcheck: "false", class: "stars-input",
+        value: start === null ? "" : String(start),
+        oninput: (e) => { const v = rating(e.target.value); draw(v); set(v === null ? "" : v); },
+        // Leaving the box tidies it to what's kept (e.g. 7 becomes 5).
+        onchange: (e) => { const v = rating(e.target.value); e.target.value = v === null ? "" : String(v); },
+      });
+      draw(start);
+      return fieldRow(f, h("div", { class: "stars-field" }, box, preview, words), id);
     }
     case "image": return fieldRow(f, pictureField(obj, f, set), id);
     case "grcopy": return goodreadsCopyField(obj, f, id);

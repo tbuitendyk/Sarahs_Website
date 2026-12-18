@@ -4,6 +4,7 @@
 import { esc, text, assetUrl, linkUrl, inline, markdown, smartQuotes } from "../public/assets/admin/markdown.js";
 import { tagKey, tagNames, tagsOf } from "../public/assets/admin/tags.js";
 import { dinoSvg } from "../public/assets/admin/dino.js";
+import { rating, ratingWords, starFill } from "../public/assets/admin/stars.js";
 
 const FONTS_BASE = "family=Cinzel:wght@400;600;700" +
   "&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500" +
@@ -50,19 +51,9 @@ function listKey(v) {
   }
   return null;
 }
-// A star rating from 0 to 5 in quarter stars, or null when there is none.
-function rating(v) {
-  if (v === null || v === undefined || String(v).trim() === "") return null;
-  const n = Number(v);
-  return Number.isFinite(n) ? Math.min(5, Math.max(0, Math.round(n * 4) / 4)) : null;
-}
-const PARTS = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
-const ratingWords = (r) => (r % 1 ? `${Math.floor(r) || ""}${PARTS[r % 1]}` : String(r));
-// A rating as a number: "4.25", "4.5", "5".
+// Star ratings (any number from 0 to 5, not rounded) are in stars.js: rating(), ratingWords() and starFill().
+// A rating as a number: "4.25", "4.5", "3.8", "5".
 const ratingNumber = (r) => String(r);
-// How far across a star (0 to 24) to fill for a quarter, a half and three quarters. These split the star's
-// area (not its width), so a quarter star looks like a quarter.
-const STAR_FILL = { 0: 0, 0.25: 8.94, 0.5: 12, 0.75: 15.06 };
 // Five stars side by side in a 128 x 24 box (one path), filled up to the rating by a gradient.
 const STARS_PATH = [0, 1, 2, 3, 4].map((i) => "M" + Array.from({ length: 10 }, (_, k) => {
   const r = k % 2 ? 4.7 : 11.6, a = -Math.PI / 2 + (k * Math.PI) / 5;
@@ -725,12 +716,12 @@ ${indent(listing, 4)}
 
   // -- blog posts and book reviews ----------------------------------------------
 
-  // Five stars filled up to the rating (half stars too); "" when there's no rating.
+  // Five stars filled up to the rating (part stars too, e.g. 3.8); "" when there's no rating.
   stars(value, label) {
     const r = rating(value);
     if (r === null) return "";
     const id = `stars-${++this.starCount}`;
-    const at = ((Math.floor(r) * 26 + STAR_FILL[r % 1]) / 128).toFixed(4);
+    const at = ((Math.floor(r) * 26 + starFill(r % 1)) / 128).toFixed(4);
     const words = `${label}: ${ratingWords(r)} out of 5`;
     return `<svg class="stars" viewBox="0 0 128 24" width="112" height="21" role="img" aria-label="${esc(words)}">` +
       `<title>${esc(words)}</title><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="128" y2="0">` +
