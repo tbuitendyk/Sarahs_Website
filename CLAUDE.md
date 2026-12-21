@@ -245,6 +245,11 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
       - The Trees of New Cheltenham's row of 🎄 in its review text was left alone (it moved later, see below).
       - The rating system's personal ratings part was replaced with Sarah's new text (TRI-SARAH-TOPS, five to one
         star, None: DNF), word for word.
+      - Later (December 2026) its content rating part, from "Content rating is an average…" to the end, was
+        replaced with Sarah's new text, word for word (the user's request: "keep the all caps"): the NEVER / RARE
+        EXCEPTION line, then Romance / Sexual Content, Violence / Dark Events and Language, each a heading line, a
+        blank line and five lines (5 to 1) with hard line breaks, then "I will also put info on the book's age
+        range, genre, and the level of faith." The old example ("E.g. a book with 5 romance…") went with it.
     - Then (December 2026), at the user's request ("Change the numbers in the notes to match the star rating", "put
       the emojies in the reviews below my thoughts and put the number rating in the personal rating do not round"):
       - The Content notes' first-line numbers now match the stars: Red Berries 4.75, A Mountain Christmas Romance
@@ -285,7 +290,7 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - **At Sarah's request, these typos were then corrected** (titles, slugs and picture names too):
       - Hitler, Thief, Princess, Treader, Poppins, Devotions, Blue Sky, Sons of Day and Night, Hope’s, Melanie
         Dickerson, profanity, gory;
-      - in the rating system: profanity, Steamy, Gory, NC-17.
+      - in the rating system: profanity, Steamy, Gory, NC-17 (in its old content rating part, since replaced).
       - So those words no longer match the old blog word for word, on purpose.
 - `comments`: `allow` and `approve_first` (both on unless set to false; the admin's `upgradeContent` fills them in),
   `heading` (default "Comments"), `intro` (optional line above the form, through `inline()`), `waiting_message` and
