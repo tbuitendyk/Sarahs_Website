@@ -249,7 +249,9 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
         replaced with Sarah's new text, word for word (the user's request: "keep the all caps"): the NEVER / RARE
         EXCEPTION line, then Romance / Sexual Content, Violence / Dark Events and Language, each a heading line, a
         blank line and five lines (5 to 1) with hard line breaks, then "I will also put info on the book's age
-        range, genre, and the level of faith." The old example ("E.g. a book with 5 romance…") went with it.
+        range, genre, and the level of faith." At the user's request the old example sentence ("E.g. a book with
+        5 romance, 4 violence, 3 profanity, would be 4 Stars.") was then put back after the first sentence, and the
+        NC-17 line's "1 --    " became "1 - " like the others.
     - Then (December 2026), at the user's request ("Change the numbers in the notes to match the star rating", "put
       the emojies in the reviews below my thoughts and put the number rating in the personal rating do not round"):
       - The Content notes' first-line numbers now match the stars: Red Berries 4.75, A Mountain Christmas Romance
