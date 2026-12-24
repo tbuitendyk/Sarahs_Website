@@ -731,6 +731,8 @@ a.pager-btn[aria-current]:hover { color: var(--gold); border-color: var(--ink); 
 .post-card-head .dino { width: 3.6rem; margin-top: 0.1rem; color: var(--gold-bar); --dino-bg: #fff; --dino-line: 1.5px; }
 /* The dinosaur itself (assets/admin/dino.js): gold lines, its shapes filled with the colour behind it (--dino-bg) */
 .dino { display: block; flex: none; height: auto; overflow: visible; }
+/* Sarah's own picture in place of the dinosaur (Blog and Reviews page settings): shrunk into the dinosaur's space */
+img.dino-pic { aspect-ratio: 64 / 44; object-fit: contain; }
 .dino path, .dino circle { vector-effect: non-scaling-stroke; stroke-width: var(--dino-line, 1.6px); }
 .dino .dino-fill { fill: var(--dino-bg, #fff); }
 .dino .dino-dot { fill: currentColor; stroke: none; }

@@ -173,11 +173,26 @@ function goodreadsCopyField(obj, f, id) {
     h("p", { class: "field-label", id: `${id}-label` }, f.label), h("div", { class: "btn-row" }, btn), status, help);
 }
 
+// A "Pick" badge: the picks' picture Sarah chose (Blog and Reviews page settings), or else the little dinosaur.
+function fillPickBadge(pick) {
+  pick.title = String(state.data?.blog_page?.favorite_label ?? "").trim() || "TRI-SARAH-TOPS picks";
+  const pic = String(state.data?.blog_page?.favorite_image ?? "").trim();
+  if (pic) pick.replaceChildren(h("img", { class: "dino dino-pic", src: preview(pic), alt: "" }));
+  else pick.innerHTML = dinoSvg();
+  pick.append(" Pick");
+  return pick;
+}
+
 function renderField(obj, f0, onAnyChange) {
   // A box's label or help can depend on the item (e.g. "Book title" for a review, "Title" for a post).
   const f = { ...f0, label: typeof f0.label === "function" ? f0.label(obj) : f0.label, help: typeof f0.help === "function" ? f0.help(obj) : f0.help };
   const id = nextId(f.key);
-  const set = (v) => { obj[f.key] = v; f.onSet?.(obj, v, state.data); onAnyChange?.(f.key); changed(); };
+  const set = (v) => {
+    obj[f.key] = v; f.onSet?.(obj, v, state.data); onAnyChange?.(f.key);
+    // The picks' name or picture changed: the Pick badges in the list below show it straight away.
+    if (f.pickBadges) document.querySelectorAll(".badge-fav").forEach(fillPickBadge);
+    changed();
+  };
   const choices = typeof f.choices === "function" ? f.choices(state.data) : f.choices;
   const val = obj[f.key];
 
@@ -461,12 +476,8 @@ function listEditor(arr, cfg, sectionCfg) {
       const kind = item.type === "review" ? "Book review" : item.type === "screen" ? (item.screen_kind === "tv" ? "TV show review" : "Movie review") : "Blog post";
       out.push(h("span", { class: item.type === "review" ? "badge badge-review" : item.type === "screen" ? "badge badge-screen" : "badge" }, kind));
       if (item.favorite === true && item.type !== "post" && item.type) {
-        // A TRI-SARAH-TOPS pick: the same little dinosaur as on the website.
-        const name = String(state.data?.blog_page?.favorite_label ?? "").trim() || "TRI-SARAH-TOPS picks";
-        const pick = h("span", { class: "badge badge-fav", title: name });
-        pick.innerHTML = dinoSvg();
-        pick.append(" Pick");
-        out.push(pick);
+        // A TRI-SARAH-TOPS pick: the same mark as on the website.
+        out.push(fillPickBadge(h("span", { class: "badge badge-fav" })));
       }
       if (item.date) out.push(h("span", { class: "badge badge-muted" }, item.date));
     }

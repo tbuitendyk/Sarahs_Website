@@ -101,8 +101,9 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
   - `follow_text` (Markdown, empty means none): Sarah's line under the rating system button, now "I also put reviews
     on Goodreads at:" and her Goodreads link (before that, a Reader's Cove email line). It's `div#review-follow`,
     shown only when All or Book Reviews is chosen (`site.js` toggles it). The About page has the same line in its body.
-  - `show_favorites` (on unless false) and `favorite_label` (default "TRI-SARAH-TOPS picks"): the picks tick box on
-    the Blog page. See "TRI-SARAH-TOPS picks" under `blog`.
+  - `show_favorites` (on unless false), `favorite_label` (default "TRI-SARAH-TOPS picks") and `favorite_image` (a
+    picture in place of the dinosaur; empty means the drawing): the picks tick box on the Blog page. See
+    "TRI-SARAH-TOPS picks" under `blog`.
 - `blog`: blog posts, book reviews and movie/TV show reviews (admin section "Blog and Reviews"). Every entry has its
   own page at `/blog/<slug>.html`.
   - **Common fields:** `type` (`post`, the default; `review`, a book review; or `screen`, a movie or TV show review),
@@ -189,6 +190,12 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
     - It's drawn in lines (`currentColor`); its shapes are filled with `--dino-bg`, which must be the
       colour behind it, and `--dino-line` sets the line thickness. style.css and admin.css both have the `.dino` rules.
       The admin's list shows a "Pick" badge with it.
+    - **Sarah can swap it for her own picture** (`blog_page.favorite_image`, an image box under Page settings, the
+      user's request, December 2026). Empty means the drawing. `favMark(label)` in render.js gives
+      `<img class="dino dino-pic">` (alt and title = the picks' name; alt "" beside the tick box's words) or
+      `dinoSvg()`, on the cards, the review page's top panel and the tick box. `img.dino-pic` keeps the drawing's
+      64 × 44 space (`object-fit: contain`), so any picture fits. The admin's Pick badges use it too
+      (`fillPickBadge()`), and change as soon as the picture or name changes (`pickBadges: true` on those boxes).
   - **Stars** are one SVG path filled by a gradient (`Site.stars()`), which is how part stars work. Always five.
     - The Content and Personal Ratings work the same way (the user's request, December 2026): no rating (an empty
       box) leaves it off the review's page and card; 0 shows five empty stars (the Personal Rating with "0" under
@@ -295,6 +302,8 @@ KV key `content` = `{ data, version, savedAt }`, where `data` has:
         Dickerson, profanity, gory;
       - in the rating system: profanity, Steamy, Gory, NC-17 (in its old content rating part, since replaced).
       - So those words no longer match the old blog word for word, on purpose.
+    - **Removed at the user's request** (December 2026): The Longest Dawn by Jill Penrod (the review and its cover),
+      so 157 reviews remain (131 with a Personal Rating). It was one of the 13 "only Thoughts" reviews above.
 - `comments`: `allow` and `approve_first` (both on unless set to false; the admin's `upgradeContent` fills them in),
   `heading` (default "Comments"), `intro` (optional line above the form, through `inline()`), `waiting_message` and
   `posted_message` (the thank-you after sending, while it waits / when it shows straight away). See "Comments" below.
@@ -412,7 +421,7 @@ Menu positions: Home 10, Blog 20, Contact 40, In Progress 50, About 30, My Books
   - Uploads are limited to the extensions in `store.js` (no html or svg).
   - Never link to hidden pages (`hidden: true`); they and hidden books get `noindex`.
 - **Free-plan limits:** about 10 ms of CPU per request (so PBKDF2 uses 20,000 rounds), KV allows 1,000 writes a day, and uploads are limited to 10 MB.
-  - **Content size:** about 440 KB with the 160 reviews.
+  - **Content size:** about 440 KB with the 157 reviews.
     - Reading it takes about 1 ms. The whole Blog page takes about 4.5 ms, so keep the grid cheap: no `indent()` over
       it, and excerpts format only the start of a post.
     - Undo & history keeps at most 100 versions (`trimHistory` in store.js), so 1 GB of KV can't fill up.

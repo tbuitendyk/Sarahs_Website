@@ -112,6 +112,7 @@ export default {
     "genres": "1900s Time\nAdventure and Suspense\nClassic\nContemporary\nHistorical\nMystery\nRomance\nSlice of Life\nSpeculative Fiction",
     "show_favorites": true,
     "favorite_label": "TRI-SARAH-TOPS picks",
+    "favorite_image": "",
     "rating_page_title": "My Rating System",
     "reviews_intro": "I always have two ratings: Personal and Content. (I will have my Goodreads rating as the content as sometimes a book just doesn’t interest me even if it’s perfectly wholesome. A book like that doesn’t deserve a low rating just because I wasn’t in the mood while reading the book.)\n\nMy personal ratings are simple, really:\\\nTRI-SARAH-TOPS: The special, golden standard for books that are my favorites\\\n⭐⭐⭐⭐⭐: One of the best I've read\\\n⭐⭐⭐⭐: Really liked it\\\n⭐⭐⭐: It was okay\\\n⭐⭐: Didn't like\\\n⭐: Really really didn't like.\\\nNone: DNF\n\nContent rating is an average of each score of each category. E.g. a book with 5 romance, 4 violence, 3 language, would be 4 Stars. I am NEVER going past 3 in romance, I might go past 3 on the violence as a RARE EXCEPTION, and NEVER past 2 on language.\n\nRomance / Sexual Content\n\n5 - None to mild: hand holding, a hug, a quick peck. Clean hugs or sitting together with others in the room etc.\\\n4 - Longer kissing, snuggling, touching face or hair.\\\n3 - Descriptive kissing + neck, jaw, lingering physical tension, or mention of a past relationship that went too far.\\\n2 - Fade to black, or clearly implied that people \"slept together\"\\\n1 - Explicit on page, or detailed content in the past.\n\nViolence / Dark Events\n\n5 - G: None to cartoon-style conflict. No on-page deaths. Mention of blood, but not shown.\\\n4 - PG: Some blood or injuries, fights, an on-page death with no detail, or a past loss only mentioned or shown with no gore.\\\n3 - PG-13: Blood and battle violence, on-page deaths, or abuse, war, or trauma shown but not graphic. No gore.\\\n2 - R: Gory, descriptive violence, or detailed torture, abuse, or assault.\\\n1 - NC-17: Extreme, graphic gore, or sustained torture.\n\nLanguage\n\n5 - None, or cursing mentioned but not written (or made-up words).\\\n4 -  Words like \"darn\" and \"crap,\" used more than twice.\\\n3 - \"Hell\" and \"OMG\" type, more than once.\\\n2 - The \"b\" words, or similar words.\\\n1 - F-bombs or taking Jesus' name in vain.\n\nI will also put info on the book's age range, genre, and the level of faith.",
     "follow_text": "I also put reviews on Goodreads at: [https://www.goodreads.com/bcs19](https://www.goodreads.com/bcs19)",
@@ -823,28 +824,6 @@ export default {
       "synopsis": "",
       "thoughts": "",
       "slug": "undercover-superhero-by-jill-penrod"
-    },
-    {
-      "type": "review",
-      "title": "The Longest Dawn",
-      "author": "Jill Penrod",
-      "cover": "/assets/images/reviews/the-longest-dawn-by-jill-penrod.jpg",
-      "content_rating": 5,
-      "content_notes": "Romance: 2 (Though there is mention in the past of being forced … Body parts that shifted in wonder… Mention of gelding and seeing body parts; all in the earlier bits of the.)\nViolence: 1 wounds, injuries, scars nothing gory.\nFaith: 2\nProfanity/Language: 2\nYouth Appropriate: 0 (Adult – young adult)",
-      "personal_rating": 5,
-      "favorite": false,
-      "ages": [
-        "General"
-      ],
-      "genres": [],
-      "faith": "",
-      "youth_appropriate": "",
-      "find_link": "",
-      "date": "2026-03-04",
-      "body": "",
-      "synopsis": "",
-      "thoughts": "☀️☀️☀️☀️☀️\\\nImmediately I started crying with only being the first page in.\\\nI loved this book!!! It drew me in, connected me to the characters, put me through the wringer and then at the end satisfied with a AWESOME ending!\\\nIt deals with the dark reality of the Balia world a world where the followers of the moon gods, beast gods and such are violent … And how the TrueGod is the goodness in the world.\\\nI love how the friendships grow and how Tak gained the loyalty of all those around him.\n\nJill Penrod creates amazing characters, and winds them up in an intricate world.\n\nThank you Jill Penrod for the ARC copy of this book!!",
-      "slug": "the-longest-dawn-by-jill-penrod"
     },
     {
       "type": "review",

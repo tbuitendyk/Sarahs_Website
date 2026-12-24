@@ -174,6 +174,14 @@ export class Site {
   // The choice on the Blog and Reviews page is on unless she switches it off (and only once there is a pick).
   favLabel() { return text(this.blogPage.favorite_label) || "TRI-SARAH-TOPS picks"; }
   favChoice() { return truthy(this.blogPage.show_favorites ?? true) && this.posts.some((p) => p.favorite); }
+  // The picks' mark: the picture Sarah chose in the admin (favorite_image), or else the drawn dinosaur.
+  // With a label it's named (alt text and tooltip); without one it's decoration beside the words that say it.
+  favMark(label = "") {
+    const pic = text(this.blogPage.favorite_image);
+    if (!pic) return dinoSvg(label);
+    const name = String(label ?? "").trim();
+    return `<img class="dino dino-pic" src="${esc(assetUrl(pic, "{P}"))}" alt="${esc(name)}"${name ? ` title="${esc(name)}"` : ""} decoding="async">`;
+  }
   // What a post is called: its card's label and its page's small heading.
   postKind(post) { return post.review ? "Book Review" : post.screen ? (post.tv ? "TV Show Review" : "Movie Review") : "Blog"; }
   // The line under a review's title: "by" the author for a book; the year or season for a movie or show.
@@ -789,7 +797,7 @@ ${indent(listing, 4)}
         (post.favorite ? '  <div class="post-card-head">\n  <div class="post-card-name">\n' : "") +
         `  <h2 class="post-card-title"><a href="${href}">${esc(post.title)}</a></h2>\n` +
         (byline ? `  <p class="post-card-author">${esc(byline)}</p>\n` : "") +
-        (post.favorite ? `  </div>\n  ${dinoSvg(this.favLabel())}\n  </div>\n` : "") +
+        (post.favorite ? `  </div>\n  ${this.favMark(this.favLabel())}\n  </div>\n` : "") +
         ((r) => (r ? r + "\n" : ""))(this.ratings(post)) +
         `  <div class="btn-row"><a class="btn btn-outline" href="${href}" aria-label="Read more: ${esc(post.title)}">Read more</a></div>\n</li>`;
     }
@@ -870,7 +878,7 @@ ${indent(listing, 4)}
           "\n    </div>\n  </details>\n";
       }).join("") +
         (favChoice ? `  <label class="post-fav"${show === "posts" ? " hidden" : ""}><input type="checkbox" name="fav" value="1"${favOnly ? " checked" : ""}>` +
-          `${dinoSvg()}<span>${esc(this.favLabel())}</span></label>\n` : "");
+          `${this.favMark()}<span>${esc(this.favLabel())}</span></label>\n` : "");
       const search = `<form class="post-search" action="{P}blog.html" method="get" role="search">\n` +
         (show !== "all" ? `  <input type="hidden" name="show" value="${show}">\n` : "") + lists +
         `  <input type="search" name="q" value="${esc(opts.q || "")}" placeholder="Search" aria-label="Search by title or author">\n` +
@@ -947,7 +955,7 @@ ${indent(back, 4)}
     }
     const lede = esc(this.postByline(post));
     const comments = this.commentsSection(post, opts.comments);
-    const body = this.pageHero(post.title, this.postKind(post), lede, post.favorite ? dinoSvg(this.favLabel()) : "") + `
+    const body = this.pageHero(post.title, this.postKind(post), lede, post.favorite ? this.favMark(this.favLabel()) : "") + `
 
 <section class="section">
   <div class="wrap">

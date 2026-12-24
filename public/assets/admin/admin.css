@@ -275,6 +275,7 @@ a { color: var(--gold-deep); }
 /* A TRI-SARAH-TOPS pick (the same little dinosaur as on the website) */
 .badge-fav { display: inline-flex; align-items: center; gap: 0.2rem; background: #fdf0d5; color: #8a5a12; }
 .badge-fav .dino { display: block; width: 2.3em; height: auto; overflow: visible; --dino-bg: #fdf0d5; --dino-line: 1.1px; }
+.badge-fav img.dino-pic { aspect-ratio: 64 / 44; object-fit: contain; }
 .dino path, .dino circle { vector-effect: non-scaling-stroke; stroke-width: var(--dino-line, 1.6px); }
 .dino .dino-fill { fill: var(--dino-bg, #fff); }
 .dino .dino-dot { fill: currentColor; stroke: none; }
